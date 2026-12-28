@@ -2,7 +2,7 @@
 
 Your love life, x-rayed. A free, satirical mobile web app: tap (or talk) through your exes, get a diagnosis, a love score, a yearly love rewind, an obscurity score and a 3D story clip to share. 18+. No sign-up, aliases only, data stays on the device.
 
-Live: https://ex-ray.shubhambhiwapurkar.workers.dev/
+Live: https://ex-ray.online/ (also https://ex-ray.shubhambhiwapurkar.workers.dev/)
 
 ## What's in here
 
