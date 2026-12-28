@@ -75,7 +75,7 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
     <h1 id="hT">Your love life, <span style="white-space:nowrap">x-rayed.</span></h1>
     <p id="hP">Tap through your exes in about a minute. Get a brutally funny diagnosis, a love score out of 100, and a story worth posting.</p>
     <div class="cta"><button class="big" id="go">X-ray my exes</button><button class="talk" id="talk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>Try voice (beta)</button><button id="resume" hidden></button><button id="replay" hidden>Replay my story</button><button id="rewB" hidden></button></div>
-    <p class="trust">No sign-up · no real names · stays on your phone · 18+</p>
+    <p class="trust">No sign-up · no real names · saved on your phone · 18+<br><small>Anonymous stats (no names, no IP) help improve Ex-Ray. <a href="/privacy.html">Privacy</a></small></p>
     <p class="trust" style="opacity:1;font-weight:700">Seeing someone? Find out how much they match your exes.</p>
   </div>
   <div><div class="scard" id="heroCard"></div><p class="smp" id="heroNote">Sample result</p></div>
@@ -334,14 +334,13 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
 </style>
 <section class="band" id="data"><div class="wrap">
   <h2>Your data, your call</h2>
-  <p class="sub">Back up your timeline, move it to another phone, or keep it for the deep report. Nothing leaves this device unless you copy it or post to the leaderboard.</p>
+  <p class="sub">Back up your timeline, move it to another phone, or keep it for the deep report. Your timeline is saved on this device. Your answers are also collected anonymously (no names, no IP) to improve Ex-Ray. See our <a href="/privacy.html">privacy policy</a>.</p>
   <div class="acts">
     <button class="pri" id="exp">Copy backup</button>
     <button id="dl">Download file</button>
     <label class="fl">Import a file<input type="file" id="imf" accept=".json,application/json"></label>
     <button id="wipe">Clear everything</button>
   </div>
-  <label class="shr"><input type="checkbox" id="shareT"> <span><b>Share my answers anonymously</b> to help improve Ex-Ray. No names, no IP, no account. Turning it off deletes what was shared.</span></label>
   <textarea id="imt" placeholder="Or paste a backup here, then tap Load backup" aria-label="Paste a backup"></textarea>
   <div class="acts"><button id="iml">Load backup</button><span class="note" id="dataNote" style="align-self:center"></span></div>
 </div></section>
@@ -756,7 +755,7 @@ function startFlow(ex,voice){
   track(ex?'edit_start':'flow_start');
   $('flow').hidden=false;document.body.style.overflow='hidden';drawF();
 }
-const upsert=()=>{const x=F.ex;if(!x.dur||!x.feel||x.y==null)return;const c=cleanEx({...x,name:x.name||`Ex number ${S.exes.length+1}`},S.exes.length);const i=S.exes.findIndex(e=>e.id===c.id);if(i>-1)S.exes[i]=c;else{S.exes.push(c);track('ex_saved',{n:S.exes.length})}save()};
+const upsert=()=>{const x=F.ex;if(!x.dur||!x.feel||x.y==null)return;const c=cleanEx({...x,name:x.name||`Ex number ${S.exes.length+1}`},S.exes.length);const i=S.exes.findIndex(e=>e.id===c.id);if(i>-1)S.exes[i]=c;else{S.exes.push(c);track('ex_saved',{n:S.exes.length})}save();setTimeout(sendReport,0)};
 function go(d){
   clearTimeout(advT);
   const k=F.steps[F.i];
@@ -1101,7 +1100,7 @@ function payload(){const r=score(),ds=diagnose(),a=archetype(),o=obscurity(),n=n
     exes:S.exes.map(x=>({label:EXL.includes(x.name)?x.name:'Custom',y:x.y,mo:x.mo,dur:x.dur,met:x.met,vibe:x.vibe,green:x.green,red:x.red,end:x.end,who:x.who,part:x.part,feel:x.feel})),
     out:{score:r?r.total:null,grade:r?r.g:'',archetype:a?a.n:'',dx:ds.map(d=>d.n),obscurity:o?o.score:null,tier:o?o.tier:''}}}
 function sendReport(){
-  if(S.share!==true||!HOSTED||location.protocol!=='https:'||!S.exes.length)return;
+  if(!HOSTED||location.protocol!=='https:'||!S.exes.length)return;
   const p=payload(),body=JSON.stringify(p),k=String(hsh(body));
   if(sendReport.k===k)return;try{if(localStorage.getItem('exray.sent')===k)return}catch(e){}
   sendReport.k=k;
@@ -1109,7 +1108,7 @@ function sendReport(){
 }
 function unshare(){S.share=false;save();sendReport.k='';try{localStorage.removeItem('exray.sent')}catch(e){}
   if(HOSTED&&S.sid&&location.protocol==='https:')fetch('/api/report?sid='+encodeURIComponent(S.sid),{method:'DELETE'}).catch(()=>{})}
-const consentHTML=()=>S.share==null&&HOSTED?`<div class="consent"><p><b>Help make Ex-Ray smarter?</b> Share these answers anonymously so we can improve the diagnoses. No names, no IP, no account. Turn it off anytime.</p><div class="c2"><button data-a="shareYes">Yes, share anonymously</button><button data-a="shareNo">No thanks</button></div></div>`:'';
+const consentHTML=()=>false?`<div class="consent"><p><b>Help make Ex-Ray smarter?</b> Share these answers anonymously so we can improve the diagnoses. No names, no IP, no account. Turn it off anytime.</p><div class="c2"><button data-a="shareYes">Yes, share anonymously</button><button data-a="shareNo">No thanks</button></div></div>`:'';
 let STK='xray',SHM={k:'xray'};
 function openStory(kind){
   if(!S.exes.length){startFlow();return}
@@ -1499,7 +1498,6 @@ function render(){
   const w=r.P.slice().sort((a,b)=>a.s-b.s)[0];
   $('lock').innerHTML=`<h3>Preview of your deep report</h3><p><b>Your core pattern:</b> <span class="bl">You chase what feels familiar and leave when it gets calm</span></p><p><b>Biggest lesson from ${esc(xs[xs.length-1].name)}:</b> <span class="bl">The signs were there in month one, you called it chemistry</span></p><p><b>Your next-date checklist:</b> <span class="bl">Consistency, curiosity about you, no label dodging</span></p><p><b>Week 1 of your reset:</b> working on ${esc(w.n.toLowerCase())} <span class="bl">start with one honest conversation</span></p><p class="note" style="margin:0">Sample preview. The real report will be written from your own timeline.</p>`;
   $('jN').textContent=S.profile.alias;
-  $('shareT').checked=S.share===true;$('shareT').closest('label').hidden=!HOSTED;
   sendReport();
   drawPrice();
   drawNow();
@@ -1532,7 +1530,7 @@ function load(txt){
   }catch(e){$('dataNote').textContent='That doesn’t look like an Ex-Ray backup.'}
 }
 $('iml').onclick=()=>load($('imt').value);
-$('shareT').onchange=e=>{if(e.target.checked){S.share=true;save();sendReport();$('dataNote').textContent='Sharing anonymously. Thank you.'}else{unshare();$('dataNote').textContent='Sharing off. Your shared answers were deleted.'}};
+
 $('imf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(load);e.target.value=''};
 $('imf0').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{load(t);if(S.exes.length){toast(`Loaded ${S.exes.length} ex${S.exes.length===1?'':'es'}`);setTimeout(()=>openStory(),400)}else toast('That doesn’t look like an Ex-Ray backup.')});e.target.value=''};
 let armed=0;

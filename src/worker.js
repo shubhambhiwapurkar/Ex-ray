@@ -39,12 +39,6 @@ export default {
           .bind(sid, now, country, c.exes.length, c.out.score, c.out.archetype, c.out.dx[0] || '', c.out.obscurity, c.now.status, c.profile.age, JSON.stringify(c)).run();
         return json({ ok: true });
       }
-      if (request.method === 'DELETE') {
-        const sid = str(url.searchParams.get('sid'), 40);
-        if (!SID.test(sid)) return json({ ok: false }, 400);
-        await env.DB.prepare('DELETE FROM reports WHERE sid=?1').bind(sid).run();
-        return json({ ok: true });
-      }
       return json({ ok: false }, 405);
     }
     return env.ASSETS.fetch(request);
