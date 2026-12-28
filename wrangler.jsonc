@@ -1,9 +1,14 @@
 {
-  // Cloudflare Workers config: serves everything in ./public as a static site.
   "name": "ex-ray",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "exray", "database_id": "9e8511c2-61ce-4825-9705-31852ff5ea87" }
+  ]
 }

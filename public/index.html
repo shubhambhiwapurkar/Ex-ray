@@ -89,6 +89,8 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
 .dxs{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
 .dxs span{border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;background:var(--card)}
 .how h2{font-size:clamp(24px,4vw,34px);margin-top:34px}
+.ld0 input{position:absolute;opacity:0;width:1px;height:1px}
+.ld0{position:relative;display:inline;border:0;padding:0;min-height:0;background:none;text-decoration:underline;font-weight:700;cursor:pointer;color:inherit}
 </style>
 <section class="band how" id="how">
   <div class="wrap">
@@ -97,6 +99,7 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
     <div class="step"><h3>Post</h3><p>Share the story card, then send friends a link to beat your score.</p></div>
   </div>
   <div class="wrap"><h2>Which one will you get?</h2><div class="dxs" id="dxs"></div></div>
+  <div class="wrap"><p class="note" style="margin-top:18px">Have an Ex-Ray backup file? <label class="fl ld0">Load it here<input type="file" id="imf0" accept=".json,application/json"></label></p></div>
 </section>
 
 <main id="rep" hidden>
@@ -163,6 +166,7 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
   <p class="sub" id="dxS"></p>
   <div class="tone"><span class="note">Roast level</span><span class="chips" id="toneChips"></span></div>
   <div class="cards" id="dxG"></div>
+  <p class="care2" id="care" hidden></p>
   <div class="obs2" id="obsB"></div>
 </div></section>
 
@@ -214,9 +218,15 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
 .three h3{font-size:18px;margin-bottom:12px}
 .k2 i{background:var(--blue)!important}.k3 i{background:var(--hot)!important}.k4 i{background:var(--sun)!important}
 .addd{margin-top:18px}
+#patTwo ol{padding-left:20px;margin:8px 0 0}#patTwo li{margin-bottom:10px}
+.exc{margin-top:12px}.exc .card h3{margin-bottom:4px}.exc .meta{font-size:14px;color:var(--soft);margin:0 0 8px}.exc p{margin:0 0 6px;font-size:15px}.exc .v{font-weight:700;margin-top:8px}
+.care2{margin-top:18px;max-width:760px;background:#fff1bf;color:#5c4600;border-radius:16px;padding:14px 16px;font-size:15px}
 </style>
 <section class="band" id="pat"><div class="wrap">
   <h2>Your type, your wins, your mess</h2>
+  <div class="two" id="patTwo"><div class="card"><h3>Your patterns</h3><ul id="patL"></ul></div><div class="card"><h3>Your 2027 plan</h3><ol id="planL"></ol></div></div>
+  <h3 style="margin-top:26px">Ex by ex</h3>
+  <div class="cards exc" id="exG"></div>
   <div class="three" id="three"></div>
   <p class="addd note" id="patNote"></p>
 </div></section>
@@ -331,6 +341,7 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
     <label class="fl">Import a file<input type="file" id="imf" accept=".json,application/json"></label>
     <button id="wipe">Clear everything</button>
   </div>
+  <label class="shr"><input type="checkbox" id="shareT"> <span><b>Share my answers anonymously</b> to help improve Ex-Ray. No names, no IP, no account. Turning it off deletes what was shared.</span></label>
   <textarea id="imt" placeholder="Or paste a backup here, then tap Load backup" aria-label="Paste a backup"></textarea>
   <div class="acts"><button id="iml">Load backup</button><span class="note" id="dataNote" style="align-self:center"></span></div>
 </div></section>
@@ -366,6 +377,7 @@ footer .fl a{color:var(--onred);font-weight:700;min-height:32px;display:inline-f
 .opt{border:2px solid rgba(255,255,255,.32);background:transparent;color:var(--nink);font-weight:500;font-size:17px;padding:10px 16px;min-height:50px}
 .opt[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1d1013;font-weight:700}
 .opt.small{font-size:15px;min-height:44px}
+.opt.more{border-style:dashed;opacity:.85;margin-top:10px}
 .feel{display:grid;gap:12px}
 .feel .opt{border-radius:22px;min-height:92px;text-align:left;padding:16px 20px;display:grid;gap:2px}
 .feel .opt b{font:800 22px Unbounded,sans-serif}
@@ -451,6 +463,17 @@ footer .fl a{color:var(--onred);font-weight:700;min-height:32px;display:inline-f
 .slide .sbtn{display:grid;gap:10px;margin-top:16px}
 .slide .sbtn button{min-height:54px;font-size:17px;border-color:currentColor;background:transparent;color:inherit}
 .slide .sbtn .pri{background:var(--sun);color:#1d1013;border-color:var(--sun)}
+.slide .snav{display:flex;gap:8px;margin:0 0 14px}
+.slide .consent{border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.slide .consent p{margin:0 0 10px}.slide .consent .c2{display:flex;gap:8px}.slide .consent button{flex:1;min-height:44px;font-size:14px;border:2px solid currentColor;background:transparent;color:inherit}
+.slide .consent button[data-a=shareYes]{background:#ffd23f;color:#1d1013;border-color:#ffd23f}
+.shr{display:flex;gap:10px;align-items:flex-start;margin:14px 0;max-width:760px;font-size:15px}.shr input{width:22px;height:22px;margin-top:2px;flex:none}
+.slide .snav button{flex:1;min-height:48px;font-size:15px;padding:6px 8px;border:2px solid currentColor;background:transparent;color:inherit;opacity:.9}
+.slide .plist{margin:10px 0 0;padding-left:20px;display:grid;gap:10px;font-size:17px}
+.slide .exl{display:grid;gap:12px;margin-top:10px}
+.slide .exl div{border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:12px 14px;display:grid;gap:3px}
+.slide .exl b{font-size:18px}.slide .exl small{opacity:.8;font-size:14px}.slide .exl span{font-weight:600}
+.slide .care{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.1);font-size:15px}
 #story.s-sun .slide .sbtn .pri{background:#1d1013;color:#ffd23f;border-color:#1d1013}
 .slide img{width:min(62%,250px);border-radius:16px;display:block;margin:0 auto 6px;box-shadow:0 12px 0 rgba(0,0,0,.25);aspect-ratio:9/16;background:#2a171b}
 .slide .pills{display:grid;gap:8px;margin-top:14px}
@@ -522,17 +545,17 @@ const O={
   age:['18–24','25–34','35–44','45–54','55+'],
   tone:['Gentle','Brutal'],
   dur:Object.keys(DUR),
-  met:['Dating app','Friends','Work','College / school','Instagram DMs','Family set-up','Gym','A party','Online / gaming','Known forever'],
-  vibe:['Emotionally unavailable','Love-bomber','Hot & confusing','Golden retriever','Funny','Ambitious','Workaholic','Creative / artsy','Gym rat','Older','Younger','Mysterious','Commitment-phobe','Jealous type','Therapy-speak fluent','Party animal','Homebody','Long distance','Still close to their ex','Mama’s / papa’s kid'],
-  green:['Made me laugh','Supported my goals','Good communicator','Consistent','Met the family','Made me feel safe','Taught me something','Great chemistry','Respected boundaries','Fun adventures'],
-  red:['Hot & cold texting','Never introduced me to friends','Love-bombing','Jealousy / control','Talked about their ex a lot','Didn’t want labels','Kept options open','“Not ready for a relationship”','Lied about small things','Disrespected my friends','Bad with money','I felt anxious a lot'],
-  end:['Ghosted','Faded out','Trust broke','Different futures','Long distance','Family pressure','Moved away','Just fell out of love','Still unclear'],
+  met:['Dating app','Friends','Work','College / school','Instagram DMs','Family set-up','Gym','A party','Online / gaming','Known forever','Through a cousin / sibling','Neighbour','Wedding / function','Travel / trip','Concert / festival','Café / bar','Coaching / tuition','Hostel / PG / roommate','Snapchat','Twitter / X / Reddit','Volunteering','Office party','Community / religious event','Ex’s friend','Blind date'],
+  vibe:['Emotionally unavailable','Love-bomber','Hot & confusing','Golden retriever','Funny','Ambitious','Workaholic','Creative / artsy','Gym rat','Older','Younger','Mysterious','Commitment-phobe','Jealous type','Therapy-speak fluent','Party animal','Homebody','Long distance','Still close to their ex','Mama’s / papa’s kid','Avoidant','Anxious / needy','Overthinker','Smooth talker','Shy','Independent','Hopeless romantic','Moody','Stubborn','Drama magnet','Emotionally mature','Into astrology','Gamer','Foodie','Traveller','Bookworm','Techie / nerd','Musician','Influencer energy','Rich kid','Broke but fun','Always on their phone','Situationship expert','Golden heart, bad timing'],
+  green:['Made me laugh','Supported my goals','Good communicator','Consistent','Met the family','Made me feel safe','Taught me something','Great chemistry','Respected boundaries','Fun adventures','Kept promises','Remembered small things','Apologized properly','Made real effort','Celebrated my wins','Introduced me to friends','Gave me space','Good with my family','Honest even when hard','Planned dates','Checked in on bad days','Emotionally available','Same values','Made me a better person','Good at fixing fights'],
+  red:['Hot & cold texting','Never introduced me to friends','Love-bombing','Jealousy / control','Talked about their ex a lot','Didn’t want labels','Kept options open','“Not ready for a relationship”','Lied about small things','Disrespected my friends','Bad with money','I felt anxious a lot','Breadcrumbing','Gaslighting','Silent treatment','Future-faking','Kept me on the bench','Cheated / micro-cheated','Never apologized','Hid their phone','Only texted late at night','Cancelled plans a lot','Compared me to their ex','Rude to waiters / staff','Mocked my interests','Always the victim','Cute online, cold in person','Avoided future talk','Moved way too fast','Too much partying','Flirted with others','Got angry easily','Didn’t respect my time'],
+  end:['Ghosted','Faded out','Trust broke','Different futures','Long distance','Family pressure','Moved away','Just fell out of love','Still unclear','Cheating','Constant fights','Bad timing','Someone else came along','Career came first','Got bored','Money issues','Lost attraction','A big lie came out','Friends / family hated them','I outgrew them','Communication died'],
   who:['I ended it','They ended it','Mutual','Nobody knows'],
-  part:['Stayed too long','Ignored my gut','Over-texted','Tried to fix them','Went cold / avoidant','Got jealous','Lost myself','Rushed it','Wasn’t ready','Did nothing wrong (honestly)'],
+  part:['Stayed too long','Ignored my gut','Over-texted','Tried to fix them','Went cold / avoidant','Got jealous','Lost myself','Rushed it','Wasn’t ready','Did nothing wrong (honestly)','People-pleased','Hid my feelings','Kept score','Checked their phone','Picked fights','Ghosted them','Didn’t communicate','Still hung up on an ex','Put them first, always','Lost interest early','Played it too cool'],
   feel:['Mostly good','Mixed','Chaos'],
   miss:['Yes','Sometimes','Not at all']
 };
-const EXL=['College crush','The situationship','The musician','The gym one','The ex-colleague','Long-distance one','The one that got away','The red flag','The rebound','Childhood sweetheart','The app match','The older one','The younger one','The first love'];
+const EXL=['College crush','The situationship','The musician','The gym one','The ex-colleague','Long-distance one','The one that got away','The red flag','The rebound','Childhood sweetheart','The app match','The older one','The younger one','The first love','The almost','The ex-best friend','The neighbour','The holiday fling','The office crush','The one from the wedding','The ghost','The 3 AM texter','The ex I went back to','The gamer','The traveller','The poet','The roommate','The long-term one','The one my parents loved','The secret one'];
 const SEA=[['Jan–Apr',1],['May–Aug',5],['Sep–Dec',9]];
 const today=new Date(),NY=today.getFullYear(),NM=today.getMonth(),NOW=NY*12+NM;
 const AJ=['Red Flag','Hopeless','Chaotic','Healing','Lowkey','Overthinking','Golden','Ghosted','Rebound','Soft','Spicy','Dramatic','Sleepy','Secure-ish','Moonlit','Tragic','Unbothered','Clingy','Recovering','Mysterious'];
@@ -580,27 +603,110 @@ const cls=f=>f==='Mostly good'?'g':f==='Chaos'?'c':'m';
 const colr=f=>f==='Mostly good'?'var(--blue)':f==='Chaos'?'var(--hot)':'var(--sun)';
 const totalM=()=>S.exes.reduce((t,x)=>t+(en(x)-st(x)),0);
 
+const hsh=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const sig=()=>S.profile.alias+'|'+S.exes.map(x=>[x.id,x.end,x.feel,x.who,x.dur,(x.vibe||[]).join(','),(x.red||[]).join(','),(x.part||[]).join(',')].join(':')).join(';');
+const pv=(a,salt)=>Array.isArray(a)?a[hsh(sig()+'#'+salt)%a.length]:a;
+const anyN=(k,vs)=>S.exes.filter(x=>vs.some(v=>has(x,k,v))).length;
+const SEVERE=['Gaslighting','Jealousy / control','Got angry easily'];
+const careNote=()=>anyN('red',SEVERE)?'Some of what you tapped, like control, gaslighting or anger, isn’t a funny pattern. If anyone ever made you feel unsafe or small, talking to someone you trust really helps.':'';
 function diagnose(){
   const N=S.exes.length;if(!N)return[];
   const xs=sorted(),pct=n=>Math.min(100,Math.round(n/N*100));
   let reb=0;for(let i=1;i<xs.length;i++)if(st(xs[i])-en(xs[i-1])<2)reb++;
   const top=tally('vibe')[0];
+  const seas=[1,5,9].map(m=>[m,S.exes.filter(x=>x.mo===m).length]).sort((a,b)=>b[1]-a[1])[0];
   const D=[
-    {n:'Red Flag Colorblindness',s:Math.min(100,Math.round(S.exes.reduce((t,x)=>t+(x.red||[]).length,0)/N/3*100)),r:['You see red flags and think they’re part of the decor.','You don’t see red flags. You see a carnival and buy a ticket.'],t:'Pick your two real dealbreakers before the next first date, not on date ten.'},
-    {n:'Fixer-Upper Syndrome',s:pct(cnt('part','Tried to fix them')+cnt('vibe','Emotionally unavailable')*.6),r:['You don’t date people, you adopt renovation projects.','You keep applying for the unpaid role of their therapist.'],t:'Date who someone is today, not who they could become with your help.'},
-    {n:'Situationship Frequent Flyer',s:pct(S.exes.filter(x=>(DUR[x.dur]||3)<=2||has(x,'red','Didn’t want labels')).length),r:['Your relationships come with a free trial and no subscription.','Label-free since forever. Gold member at Almost Relationship Inc.'],t:'Ask “what is this?” by month two. The answer is information, not drama.'},
-    {n:'Chronic Overstayer',s:pct(cnt('part','Stayed too long')+S.exes.filter(x=>(DUR[x.dur]||0)>=24&&x.feel!=='Mostly good').length*.5),r:['You stay for the credits, the bloopers and the post-credit scene.','You’d stay in a burning building if it had good memories.'],t:'If you’ve been waiting for it to get better for three months, that is the answer.'},
-    {n:'Ghost Magnet',s:pct(cnt('end','Ghosted')+cnt('end','Faded out')),r:['People around you have a habit of turning invisible.','You could open a haunted house with your exes.'],t:'Fades usually start with mixed signals early. Consistency on day 5 predicts day 50.'},
-    {n:'Rebound Relay',s:N>1?Math.round(reb/(N-1)*100):0,r:['You don’t heal, you pass the baton.','Your love life has no gaps. Your healing has no plan.'],t:'A few single months between people is where you learn what you actually want.'},
-    {n:'Love-Bomb Junkie',s:pct(S.exes.filter(x=>has(x,'vibe','Love-bomber')||has(x,'red','Love-bombing')).length),r:['You love a big opening. The fireworks just never get a sequel.','“Good morning beautiful” on day two and you’re naming the kids.'],t:'Intensity isn’t intimacy. Watch what is still the same after month three.'},
-    {n:'Chronic “Typing…” Watcher',s:pct(S.exes.filter(x=>has(x,'part','Over-texted')||has(x,'red','I felt anxious a lot')||has(x,'red','Hot & cold texting')).length*.8),r:['You’ve drafted more “just checking in” texts than work emails.','Your screen time is mostly staring at “typing…”.'],t:'If someone keeps you guessing, the guessing is the relationship. You can opt out.'},
-    {n:'Escape Artist',s:pct(S.exes.filter(x=>has(x,'part','Went cold / avoidant')||(x.who==='I ended it'&&(DUR[x.dur]||0)<=4.5)).length),r:['When it gets real, you get running shoes.','Speedrun champion of emotional exits.'],t:'Notice the moment you want to bolt. Saying “I’m scared” beats disappearing.'},
-    {n:'Main Character Syndrome',s:pct(cnt('part','Did nothing wrong (honestly)')),r:['By your account, you did nothing wrong. Iconic.','Zero accountability, full plot armour.'],t:'Even good exits teach something. Name one thing you’d do differently.'},
-    {n:'Chaos Collector',s:pct(cnt('feel','Chaos')*.9),r:['Calm feels suspicious to you. Chaos feels like home.','You don’t want peace. You want plot.'],t:'Boring and safe are not the same thing. Give steady a real chance.'}
+    {n:'Red Flag Colorblindness',w:1,s:Math.min(100,Math.round(S.exes.reduce((t,x)=>t+(x.red||[]).length,0)/N/3*100)),g:['You see red flags and think they’re part of the decor.','Red flags? You call them “quirks” and move on.','You notice red flags. You just give them a second chance. And a third.'],b:['You don’t see red flags. You see a carnival and buy a ticket.','You’d see a burning flag and ask if it’s a vibe.','Red flags are your love language. Unfortunately.'],t:['Pick your two real dealbreakers before the next first date, not on date ten.','Write your red flags down while you’re calm. Read them again when you’re smitten.']},
+    {n:'Fixer-Upper Syndrome',w:1,s:pct(cnt('part','Tried to fix them')+anyN('vibe',['Emotionally unavailable','Avoidant'])*.6),g:['You see potential in people. Sometimes more than they do.','You love a project, and people aren’t projects.'],b:['You don’t date people, you adopt renovation projects.','You keep applying for the unpaid role of their therapist.','Your love life is basically HGTV, but nobody gets the house.'],t:['Date who someone is today, not who they could become with your help.','If you need to fix it for it to work, it isn’t working yet.']},
+    {n:'Situationship Frequent Flyer',w:.95,s:pct(S.exes.filter(x=>(DUR[x.dur]||3)<=2||has(x,'red','Didn’t want labels')||has(x,'vibe','Situationship expert')).length),g:['Lots of almost-relationships. Labels feel optional to you.','You’re great at the start. The “what are we” talk, less so.'],b:['Your relationships come with a free trial and no subscription.','Label-free since forever. Gold member at Almost Relationship Inc.','You collect “it’s complicated” like air miles.'],t:['Ask “what is this?” by month two. The answer is information, not drama.','Saying what you want early saves you months of guessing.']},
+    {n:'Chronic Overstayer',w:1,s:pct(cnt('part','Stayed too long')+S.exes.filter(x=>(DUR[x.dur]||0)>=24&&x.feel!=='Mostly good').length*.5),g:['You’re loyal, sometimes past the point it’s good for you.','You give things every chance. Sometimes one too many.'],b:['You stay for the credits, the bloopers and the post-credit scene.','You’d stay in a burning building if it had good memories.','You don’t leave relationships. You get evicted.'],t:['If you’ve been waiting for it to get better for three months, that is the answer.','Loyalty is great. Loyalty to your own happiness counts too.']},
+    {n:'Ghost Magnet',w:.95,s:pct(cnt('end','Ghosted')+cnt('end','Faded out')+cnt('end','Communication died')*.7),g:['People around you have a habit of going quiet.','A lot of your stories end mid-sentence.'],b:['You could open a haunted house with your exes.','Your exes don’t leave. They just stop rendering.','You’ve been left on read by more people than a group chat.'],t:['Fades usually start with mixed signals early. Consistency on day 5 predicts day 50.','Notice who replies with effort in week one. That’s your preview.']},
+    {n:'Rebound Relay',w:1,s:N>1?Math.round(reb/(N-1)*100):0,g:['You move on fast. Maybe a little too fast.','You don’t love being single, and it shows in the dates.'],b:['You don’t heal, you pass the baton.','Your love life has no gaps. Your healing has no plan.','Your exes overlap like a Venn diagram of bad decisions.'],t:['A few single months between people is where you learn what you actually want.','Try being your own rebound for a while.']},
+    {n:'Love-Bomb Junkie',w:1,s:pct(S.exes.filter(x=>has(x,'vibe','Love-bomber')||has(x,'red','Love-bombing')||has(x,'red','Moved way too fast')).length),g:['You love a big romantic start. Who doesn’t?','Big gestures win you over quickly.'],b:['You love a big opening. The fireworks just never get a sequel.','“Good morning beautiful” on day two and you’re naming the kids.','You fall for the trailer and never check the reviews.'],t:['Intensity isn’t intimacy. Watch what is still the same after month three.','Slow is not boring. Slow is how you find out if it’s real.']},
+    {n:'Chronic “Typing…” Watcher',w:1,s:pct(S.exes.filter(x=>has(x,'part','Over-texted')||has(x,'red','I felt anxious a lot')||has(x,'red','Hot & cold texting')).length*.8),g:['Mixed texting has cost you a lot of peace.','You care a lot, and their replies decide your mood.'],b:['You’ve drafted more “just checking in” texts than work emails.','Your screen time is mostly staring at “typing…”.','You refresh chats like it’s the stock market.'],t:['If someone keeps you guessing, the guessing is the relationship. You can opt out.','Match effort, not anxiety. Their reply speed is data.']},
+    {n:'Escape Artist',w:1,s:pct(S.exes.filter(x=>has(x,'part','Went cold / avoidant')||has(x,'part','Lost interest early')||(x.who==='I ended it'&&(DUR[x.dur]||0)<=4.5)).length),g:['When things get serious, you get a little nervous.','You’re quick to leave when something feels off.'],b:['When it gets real, you get running shoes.','Speedrun champion of emotional exits.','You leave so fast your exes think it was a dream.'],t:['Notice the moment you want to bolt. Saying “I’m scared” beats disappearing.','Stay one week past the urge to run, then decide.']},
+    {n:'Main Character Syndrome',w:1,s:pct(cnt('part','Did nothing wrong (honestly)')),g:['You’re sure you did your best. Maybe you did.','You see yourself clearly as the good guy in the story.'],b:['By your account, you did nothing wrong. Iconic.','Zero accountability, full plot armour.','Every ex is a villain in your Netflix special.'],t:['Even good exits teach something. Name one thing you’d do differently.','Your part might be small. Finding it is still useful.']},
+    {n:'Chaos Collector',w:.95,s:pct(cnt('feel','Chaos')*.9+cnt('vibe','Drama magnet')*.4),g:['Calm doesn’t always feel exciting to you.','You’ve had a lot of rollercoasters.'],b:['Calm feels suspicious to you. Chaos feels like home.','You don’t want peace. You want plot.','Your love life needs a content warning.'],t:['Boring and safe are not the same thing. Give steady a real chance.','Excitement and anxiety feel alike. Learn to tell them apart.']},
+    {n:'Breadcrumb Collector',w:1.05,s:pct(anyN('red',['Breadcrumbing','Kept me on the bench','Only texted late at night','Cancelled plans a lot'])),g:['You’ve accepted crumbs and called it a meal.','You give a lot and get little bits back.'],b:['You’ve been living on breadcrumbs. Respectfully, eat a full meal.','Your exes texted at 1 AM and you called it romance.','You’re the bench’s most loyal player.'],t:['Effort you have to beg for isn’t effort. Look for plans, not pings.','Late-night texts are not dates. Daytime plans are.']},
+    {n:'Future-Fake Believer',w:1.05,s:pct(anyN('red',['Future-faking','Moved way too fast'])+cnt('part','Rushed it')*.5),g:['You believe people when they talk about the future.','Big promises excite you, and that’s human.'],b:['They planned a trip to Bali. You never left the city.','You were promised a wedding and got a Wi-Fi password.','Your exes pitched a future like a startup with no product.'],t:['Watch actions for three months before you believe the five-year plan.','A promise means more when it comes with a date and a booking.']},
+    {n:'Trust Fall Survivor',w:1.1,s:pct(anyN('end',['Cheating','A big lie came out','Trust broke'])+anyN('red',['Cheated / micro-cheated','Hid their phone','Lied about small things'])*.6),g:['Trust has been broken for you more than once. That’s hard.','You’ve trusted people who didn’t deserve it.'],b:['You trusted people who treated honesty as optional.','Trust broke more than once. That’s on them, not you.'],t:['Being lied to says more about them than about you.','Trust is built in small, boring moments. Watch for those next time.']},
+    {n:'Cold Shoulder Collector',w:1.05,s:pct(anyN('red',['Silent treatment','Never apologized','Avoided future talk'])),g:['You’ve dated people who shut down instead of talking.','Silence has been a big part of your fights.'],b:['Your exes communicated exclusively in silence. Like mimes, but sad.','You’ve dated more silent treatments than people.'],t:['Someone who can say sorry is worth ten who can’t.','Repair after a fight matters more than avoiding fights.']},
+    {n:'People-Pleaser Pro',w:1.05,s:pct(anyN('part',['People-pleased','Put them first, always','Hid my feelings','Lost myself'])),g:['You give a lot. Sometimes you forget yourself.','You put others first, even when it hurts.'],b:['You said “I’m fine” so often it became your personality.','You put them first so hard you forgot you were in it too.','Your needs are on airplane mode.'],t:['Your needs are part of the relationship, not an extra.','Say one small honest “no” this week. Practice counts.']},
+    {n:'Part-Time Detective',w:1.05,s:pct(anyN('part',['Checked their phone','Got jealous','Kept score'])),g:['Insecurity has made you check and compare.','You’ve felt the need to keep watch.'],b:['You’ve investigated more exes than a true-crime podcast.','Your love life has evidence boards.','Sherlock, but for read receipts.'],t:['If you need to check, the trust problem is already the real problem.','Ask directly. It feels scarier, but it’s kinder to both of you.']},
+    {n:'Hopeless Romantic (Clinical)',w:1.05,s:pct(cnt('vibe','Hopeless romantic')+anyN('part',['Rushed it'])*.7),g:['You fall fast and love big.','You believe in the movie version of love.'],b:['You hear one Arijit song and you’re picking baby names.','You fall in love on the first date and grieve it by the third.','Your heart has no loading screen.'],t:['Let the feeling grow with the facts. Both can be true.','Fast feelings are fine. Fast decisions are the risk.']},
+    {n:'Boomerang Heart',w:1.1,s:pct(S.exes.filter(x=>x.name==='The ex I went back to').length+cnt('part','Still hung up on an ex')),g:['Some people are hard for you to let go of.','You go back to what you know.'],b:['Your exes have a return policy and you use it.','You don’t close chapters. You reread them.'],t:['Going back is fine if something changed. If nothing did, it’s a rerun.','Write what ended it the first time before going back.']},
+    {n:'Long-Distance Loyalist',w:1.05,s:pct(cnt('vibe','Long distance')+cnt('end','Long distance')*.7+cnt('end','Moved away')*.5),g:['You’ve loved across a lot of distance.','Distance keeps showing up in your story.'],b:['Your love life has more time zones than an airport.','You date people you mostly see as a pixelated video call.'],t:['Distance works with an end date. Without one, it slowly drains you.','Talk about closing the gap early, not after a year.']},
+    {n:'Calendar Lover',w:1.05,s:pct(anyN('vibe',['Workaholic','Ambitious'])*.7+cnt('end','Career came first')),g:['You fall for driven people, even when they’re busy.','You admire ambition, sometimes over availability.'],b:['You date people’s LinkedIn profiles.','You’ve been penciled in more than you’ve been held.','Their calendar was the third person in the relationship.'],t:['Ambition is attractive. Making time for you is the real green flag.','Busy people make time for what matters. Notice if that’s you.']},
+    {n:'Family Drama Series',w:1.05,s:pct(cnt('end','Family pressure')+cnt('end','Friends / family hated them')+cnt('vibe','Mama’s / papa’s kid')*.5),g:['Families have shaped how your stories ended.','Other people’s opinions have weighed on your love life.'],b:['Your love life has more family plot twists than a daily soap.','Every relationship gets a family vote. Democracy is brutal.'],t:['Talk about family expectations early. It’s not unromantic, it’s planning.','Decide what you need before the family decides for you.']},
+    {n:'Spark Chaser',w:1,s:pct(anyN('end',['Got bored','Lost attraction','Just fell out of love','I outgrew them'])*.8),g:['When the spark fades, so does your interest.','You love the beginning the most.'],b:['You leave when the spark dims, like a moth with commitment issues.','Your relationships have a honeymoon expiry date.'],t:['The spark comes back in waves. Steady love feels quieter, not dead.','Try one new thing together before deciding it’s over.']},
+    {n:'Debate Team Captain',w:1.05,s:pct(cnt('end','Constant fights')+cnt('part','Picked fights')+cnt('vibe','Stubborn')*.4),g:['Arguments took up a lot of your relationships.','You fight hard, sometimes too hard.'],b:['Your relationships were mostly a debate league with kissing.','You don’t argue. You hold tournaments.'],t:['Fight the problem, not the person. Take a break when voices go up.','Agree on a pause word for fights. It saves so much damage.']},
+    {n:'Soft-Launch Specialist',w:1.05,s:pct(anyN('red',['Cute online, cold in person'])+anyN('met',['Instagram DMs','Snapchat','Twitter / X / Reddit'])*.6),g:['A lot of your love life starts on your phone.','The online version and the real version didn’t always match.'],b:['Your love life starts in the DMs and ends on “seen”.','Perfect on Instagram, mid in person. Classic.'],t:['Meet in person sooner. Chemistry on chat isn’t chemistry yet.','How someone treats you offline is the real profile.']},
+    {n:'Swipe Veteran',w:1,s:N>=2?pct(cnt('met','Dating app')):0,g:['Dating apps are your main way in.','You’ve put in the swiping hours.'],b:['Your thumb has done more dating than you have.','You’ve swiped through half the city and some of the next one.'],t:['Swipe less, talk longer. Three good chats beat thirty matches.','Move from app to a real date within a week or two.']},
+    {n:'Small World Dater',w:1,s:N>=2?pct(anyN('met',['Friends','Work','College / school','Through a cousin / sibling','Neighbour','Ex’s friend','Hostel / PG / roommate','Office party'])*.8):0,g:['You date within your circle a lot.','Most of your exes are a friend of a friend.'],b:['Your exes all know each other. The group chat is tense.','You don’t date. You do internal hiring.'],t:['Dating in your circle is cozy, and messy when it ends. Plan for that.','Try one new circle this year. New places, new people.']},
+    {n:'Ghost Writer',w:1.1,s:pct(cnt('part','Ghosted them')+S.exes.filter(x=>x.who==='I ended it'&&x.end==='Ghosted').length),g:['Sometimes you leave without explaining.','Disappearing has felt easier than talking.'],b:['Plot twist: you’re the ghost in someone else’s story.','You don’t break up. You simply evaporate.'],t:['A two-line goodbye is kinder than silence, and it closes it for you too.','You don’t owe a long talk. A short honest message is enough.']},
+    {n:'Unsolved Mysteries',w:1.05,s:pct(cnt('end','Still unclear')+cnt('who','Nobody knows')*.7),g:['Some of your endings never got explained.','A few stories ended without answers.'],b:['Your love life is a series with no finale.','Even Netflix would cancel this without closure.'],t:['You may never get the full answer. You can still decide it’s over.','Write your own closure letter. You don’t have to send it.']},
+    {n:'Bad Timing Club',w:1.05,s:pct(anyN('end',['Bad timing','Moved away'])+cnt('vibe','Golden heart, bad timing')),g:['Right people, wrong moments.','Timing has been your biggest villain.'],b:['Right person, wrong time. Again. And again.','Your love life runs on a broken clock.'],t:['Sometimes “bad timing” means it wasn’t a priority. Be honest about which.','Ask what would need to change for the timing to work.']},
+    {n:'Overthinking Olympian',w:1.05,s:pct(cnt('vibe','Overthinker')*.5+cnt('red','I felt anxious a lot')*.6+anyN('part',['Hid my feelings','Didn’t communicate'])*.5),g:['You think about everything twice. Then once more.','A lot happens in your head that never gets said.'],b:['You’ve rehearsed conversations that never happened. In the shower.','Your brain writes fan fiction about one emoji.'],t:['Say the thing out loud. The real conversation is rarely as bad as the imagined one.','Write it down, then say the shortest version.']},
+    {n:'Age Gap Enthusiast',w:1,s:N>=2?pct(anyN('vibe',['Older','Younger'])*.8):0,g:['You’re drawn to different life stages.','Age gaps keep showing up for you.'],b:['Your love life needs a birth certificate check.','You date across generations like it’s a hobby.'],t:['Age gaps work when life plans match. Talk about those early.','Check if you’re both in the same chapter of life.']}
   ];
-  if(top&&N>=2&&top[1]/N>=.6)D.push({n:'Same Person, New Name',s:Math.round(top[1]/N*100),r:[`You have a type, and the type is “${top[0]}”.`,`Different face, same “${top[0]}”. Your heart runs a franchise.`],t:'Your type feels like chemistry because it feels familiar. Familiar isn’t the same as good for you.'});
-  const out=D.filter(d=>d.s>=30).sort((a,b)=>b.s-a.s).slice(0,6);
-  return out.length?out:[{n:'Suspiciously Healthy',s:12,r:['Honestly? Pretty healthy. Annoying, but healthy.','No juicy patterns. Boring. Respect.'],t:'Keep doing what works: noticing early and leaving kindly.'}];
+  if(seas&&N>=2&&seas[1]/N>=.6){const SN={1:['New Year, New Them','Every January, a new chapter. Every year, the same plot.','You start fresh every new year. Your exes start a support group.'],5:['Summer Fling Specialist','Your romances bloom with the heat and fade with the rain.','Hot summers, cold breakups. Seasonal produce.'],9:['Cuffing Season Veteran','Winter comes, you find someone. Spring comes, you don’t.','You cuff in winter and uncuff by spring.']}[seas[0]];
+    D.push({n:SN[0],w:1.05,s:Math.round(seas[1]/N*100),g:[SN[1]],b:[SN[2]],t:['If love only shows up in one season, ask what that season gives you.','Notice what you want in that season, and look for it all year.']})}
+  if(top&&N>=2&&top[1]/N>=.6)D.push({n:'Same Person, New Name',w:1.1,s:Math.round(top[1]/N*100),g:[`You have a type, and the type is “${top[0]}”.`,`“${top[0]}” keeps finding you. Or you keep finding it.`],b:[`Different face, same “${top[0]}”. Your heart runs a franchise.`,`You keep dating the same “${top[0]}” in a new outfit.`],t:['Your type feels like chemistry because it feels familiar. Familiar isn’t the same as good for you.','Try someone who is the opposite of your type, just once.']});
+  const out=D.filter(d=>d.s>=30).map(d=>({...d,k:d.s*(d.w||1)+(hsh(sig()+d.n)%100)/1000})).sort((a,b)=>b.k-a.k).slice(0,6).map(d=>({n:d.n,s:Math.min(100,d.s),r:[pv(d.g,d.n+'g'),pv(d.b,d.n+'b')],t:pv(d.t,d.n+'t')}));
+  return out.length?out:[{n:'Suspiciously Healthy',s:12,r:[pv(['Honestly? Pretty healthy. Annoying, but healthy.','Your love life is calm. Rare.'],'h1'),pv(['No juicy patterns. Boring. Respect.','Therapists hate you. Nothing to work with.'],'h2')],t:'Keep doing what works: noticing early and leaving kindly.'}];
+}
+const avgDur=xs=>xs.length?xs.reduce((t,x)=>t+(DUR[x.dur]||3),0)/xs.length:0;
+function archetype(){
+  const N=S.exes.length;if(!N)return null;
+  const r=score(),ds=diagnose(),P=Object.fromEntries(r.P.map(p=>[p.n,p.s])),ad=avgDur(S.exes),ch=cnt('feel','Chaos')/N,gd=cnt('feel','Mostly good')/N,iEnd=cnt('who','I ended it')/N,tEnd=cnt('who','They ended it')/N,top=ds[0]?.n||'';
+  const A=[
+    [gd>=.6&&P['Clean endings']>=60,'The Golden Heart',['Your exes probably still speak well of you.','You love kindly and leave kindly. Rare.']],
+    [N>=3&&ad<=2,'The Speedrunner',['You collect first chapters. The middle bit is still loading.','Quick starts, quick exits, quick recovery.']],
+    [/Overstayer|Boomerang/.test(top)||ad>=24,'The Loyal Overstayer',['You give everything time, maybe too much of it.','When you commit, you really commit. Even past the expiry date.']],
+    [/Fixer|People-Pleaser/.test(top),'The Hopeful Renovator',['You love people for who they could be.','Big heart, hard hat, endless projects.']],
+    [ch>=.5,'The Plot Collector',['Your love life has more twists than a thriller.','Drama finds you. Sometimes you leave the door open.']],
+    [iEnd>=.6&&N>=2,'The Escape Artist',['You’re usually the one who leaves first.','You know when to go. Sometimes a little early.']],
+    [tEnd>=.6&&N>=2,'The Plot Twist Receiver',['You’re usually the one left surprised.','You stay open, and people keep exiting stage left.']],
+    [/Mysteries|Ghost/.test(top),'The Mystery Novelist',['Your stories end with question marks.','Half your exes are unsolved cases.']],
+    [/Romantic|Love-Bomb|Future/.test(top),'The Movie Lover',['You want the soundtrack, the rain scene and the airport run.','You fall for the trailer every time.']],
+    [/Breadcrumb|Typing|Overthinking/.test(top),'The Signal Reader',['You read every text like a secret code.','You give a lot of meaning to very small messages.']],
+    [/Swipe|Soft-Launch/.test(top),'The Digital Romantic',['Your love life lives on your phone.','DMs first, feelings later.']],
+    [/Calendar|Long-Distance|Timing/.test(top),'The Wrong-Time Romantic',['You love people who are somewhere else, in time or space.','Great people, impossible logistics.']],
+    [N<=2&&ad>=9,'The Slow Burner',['Few people, deep chapters.','You don’t date often, but when you do, it counts.']],
+    [N>=6,'The Serial Optimist',['You keep believing in love, which is honestly brave.','Many chapters, still hopeful. Respect.']]
+  ];
+  const hit=A.find(a=>a[0]);const [,_,lines]=hit||[0,0,['You’re still writing your pattern. Interesting.','Hard to label. That’s a good sign.']];
+  return {n:hit?hit[1]:'The Work in Progress',line:pv(lines,'arch')};
+}
+function patterns(){
+  const N=S.exes.length;if(!N)return[];
+  const xs=sorted(),out=[],pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+  const iE=cnt('who','I ended it'),tE=cnt('who','They ended it');
+  if(N>=2&&(iE||tE))out.push(iE>tE?`You end it ${iE} of ${N} times. You’re usually the one holding the door.`:tE>iE?`They end it ${tE} of ${N} times. You tend to stay until someone else decides.`:`Endings are split evenly: you leave as often as you get left.`);
+  if(N>=3){const h=Math.floor(N/2),a=avgDur(xs.slice(0,h)),b=avgDur(xs.slice(N-h));if(b>=a*1.6)out.push(`Your relationships are getting longer (about ${fmtM(a)} → ${fmtM(b)}). That’s growth.`);else if(a>=b*1.6)out.push(`Your relationships are getting shorter (about ${fmtM(a)} → ${fmtM(b)}). You’re leaving sooner, or choosing faster.`)}
+  const tm=tally('met')[0];if(tm&&tm[1]>=2)out.push(`${tm[1]} of your exes came from the same place: ${tm[0].toLowerCase()}. That’s your hunting ground.`);
+  const tr=tally('red')[0];if(tr&&tr[1]>=2)out.push(`“${tr[0]}” showed up with ${tr[1]} different people. That’s not bad luck, that’s a pattern.`);
+  const tg=tally('green')[0];if(tg&&tg[1]>=2)out.push(`“${tg[0]}” is what you get from the good ones. Keep looking for it.`);
+  if(N>=2){let gap=0,c=0;for(let i=1;i<xs.length;i++){gap+=Math.max(0,st(xs[i])-en(xs[i-1]));c++}const g=gap/c;out.push(g<2?`You give yourself about ${g<1?'zero':fmtM(g)} between people. Barely time to delete the photos.`:`You take about ${fmtM(g)} between people on average.`)}
+  const sn=[1,5,9].map(m=>[m,S.exes.filter(x=>x.mo===m).length]).sort((a,b)=>b[1]-a[1])[0];if(N>=2&&sn[1]>=2)out.push(`Most of your stories start in ${({1:'January to April',5:'May to August',9:'September to December'})[sn[0]]}.`);
+  if(N>=2){const lg=xs.slice().sort((a,b)=>(DUR[b.dur]||0)-(DUR[a.dur]||0)),L=lg[0],Sh=lg[lg.length-1];if((DUR[L.dur]||0)>(DUR[Sh.dur]||0))out.push(`Longest chapter: ${L.name} (${L.dur}). Shortest: ${Sh.name} (${Sh.dur}).`)}
+  const cz=xs.filter(x=>x.feel==='Chaos');if(cz.length)out.push(`Most chaotic: ${cz[cz.length-1].name}${cz.length>1?` (and ${pl(cz.length-1,'other')})`:''}.`);
+  const own=S.exes.filter(x=>(x.part||[]).length).length;if(own)out.push(`You owned your part in ${own} of ${N}. ${own/N>=.6?'Self-aware. Rare.':'There’s room to look at your side more.'}`);
+  return out.slice(0,7);
+}
+const EXV={good:['A genuinely good chapter.','Honestly? One of the good ones.','This one taught you what good feels like.'],mixed:['Some good, some ugh. Very human.','A mixed bag with a few gems.','Half sweet, half sour. Like tamarind.'],chaos:['A rollercoaster with no seatbelt.','Pure plot. Zero peace.','Entertaining to tell, exhausting to live.']};
+function exRead(x){
+  const bits=[x.dur];if(x.met)bits.push(`met ${METP[x.met]||x.met.toLowerCase()}`);
+  const v=(x.vibe||[])[0],rf=(x.red||[])[0],gf=(x.green||[])[0],pt=(x.part||[])[0];
+  let line=v?`${v} energy`:'';if(rf)line+=`${line?', ':''}“${rf.replace(/[“”]/g,'')}” as the red flag`;if(gf)line+=`${line?', but ':''}${gf.toLowerCase()}`;
+  const endS=x.end?`Ended: ${x.end.toLowerCase()}${x.who?`, ${x.who==='I ended it'?'you called it':x.who==='They ended it'?'they called it':x.who.toLowerCase()}`:''}.`:'';
+  const verdict=pv(EXV[cls(x.feel)==='g'?'good':cls(x.feel)==='c'?'chaos':'mixed'],x.id);
+  return {n:x.name,meta:bits.join(' · '),line:line?line[0].toUpperCase()+line.slice(1)+'.':'',end:endS,part:pt?`Your part: ${pt.toLowerCase()}.`:'',verdict};
+}
+function plan(){
+  const ds=diagnose(),r=score();if(!r)return[];
+  const w=r.P.slice().sort((a,b)=>a.s-b.s);
+  return [...new Set([ds[0]?.t,w[0]?.tip,ds[1]?.t,w[1]?.tip].filter(Boolean))].slice(0,3);
 }
 function score(){
   const N=S.exes.length;if(!N)return null;
@@ -639,7 +745,9 @@ const Q={
   part:{t:'Your part in it',h:'Be honest. Nobody’s watching.',o:'part'}
 };
 const blank=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:'',y:null,mo:null,dur:'',met:'',vibe:[],green:[],red:[],end:'',who:'',part:[],feel:'',miss:''});
-let custom=false,advT;
+let custom=false,advT,MORE={};
+const LIM=14;
+const optList=(k,list,isSel,cls)=>{const open=MORE[k]||list.length<=LIM+2;const vis=open?list:list.filter((v,i)=>i<LIM||isSel(v));return {html:vis.map(v=>optB(v,isSel(v),cls)).join(''),more:open?'':`<button type="button" class="opt more" id="oMore" data-mk="${k}">+ ${list.length-vis.length} more options</button>`}};
 function startFlow(ex,voice){
   if(voice){if(!F||F.edit||F.steps[F.i]==='saved')F={edit:0,ex:blank(),steps:[],i:0};F.voice=1;F.steps=['voice','heard'];F.i=0;vReset()}
   else if(ex){F={edit:1,ex:JSON.parse(JSON.stringify(ex)),steps:[...QUICK.filter(k=>k!=='gate'),...DETAIL,'saved'],i:0}}
@@ -671,7 +779,7 @@ function drawF(){
   if(q.t)h+=`<h2>${esc(q.t)}</h2>${q.h?`<p class="hint">${esc(q.h)}</p>`:''}`;
   if(k==='name'){
     if(!F.edit&&!F.voice)h+=`<button class="vcard" id="vGo"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></i><span><b>Try voice (beta)</b>Say it like you’d tell a friend. We’ll fill in what we catch.</span></button><p class="or">Or tap a label</p>`;
-    h+=`<div class="opts" data-k="name">${EXL.map(l=>optB(l,x.name===l)).join('')}${optB('Something else',custom)}</div>`;
+    {const o=optList('name',EXL,l=>x.name===l);h+=`<div class="opts" data-k="name">${o.html}${optB('Something else',custom)}</div>${o.more}`;}
     if(custom)h+=`<input id="cName" maxlength="28" placeholder="A label, not their name" value="${esc(x.name)}" autocomplete="off">`;
     if(F.edit)h+=`<button class="del" id="fDel">Delete this ex</button>`;
     bar=custom||F.edit?`<button class="pri" id="fNext"${x.name.trim()?'':' disabled'}>Next</button>`:'';
@@ -683,9 +791,9 @@ function drawF(){
     h+=`<h4>Which part of the year?</h4><div class="opts sea" data-k="mo">${SEA.map(([l,m])=>`<button type="button" class="opt" data-v="${m}" aria-pressed="${x.mo===m}">${l}</button>`).join('')}</div>`;
     bar=F.edit?`<button class="pri" id="fNext"${x.y!=null&&x.mo!=null?'':' disabled'}>Next</button>`:'';
   }
-  if(q.one){h+=`<div class="opts" data-k="${k}">${O[q.o].map(v=>optB(v,x[k]===v)).join('')}</div>`;bar=(q.skip||F.edit)?`<button id="fSkip">${F.edit?'Next':'Skip'}</button>`:''}
+  if(q.one){const o=optList(k,O[q.o],v=>x[k]===v);h+=`<div class="opts" data-k="${k}">${o.html}</div>${o.more}`;bar=(q.skip||F.edit)?`<button id="fSkip">${F.edit?'Next':'Skip'}</button>`:''}
   if(k==='feel'){h+=`<div class="feel" data-k="feel">${[['Mostly good','Good memories, mostly','fg'],['Mixed','Some good, some ugh','fm'],['Chaos','A rollercoaster with no seatbelt','fc']].map(([v,d,c])=>`<button type="button" class="opt ${c}" data-v="${v}" aria-pressed="${x.feel===v}"><b>${v}</b><span>${d}</span></button>`).join('')}</div>`;bar=F.edit?`<button class="pri" id="fNext">Next</button>`:''}
-  if(DETAIL.includes(k)&&!q.one){h+=`<div class="opts" data-k="${k}" data-m="1">${O[q.o].map(v=>optB(v,x[k].includes(v),'opt small')).join('')}</div>`;const n=x[k].length;bar=`<button id="fSkip">Skip</button><button class="pri" id="fNext">${n?`Next · ${n} picked`:'Next'}</button>`}
+  if(DETAIL.includes(k)&&!q.one){const o=optList(k,O[q.o],v=>x[k].includes(v),'opt small');h+=`<div class="opts" data-k="${k}" data-m="1">${o.html}</div>${o.more}`;const n=x[k].length;bar=`<button id="fSkip">Skip</button><button class="pri" id="fNext">${n?`Next · ${n} picked`:'Next'}</button>`}
   if(k==='voice'){
     h+=`<h2>Tell me about them</h2><p class="hint">When it started, how long it lasted, how it felt, how it ended. Any order.</p>`;
     if(!vNoSR)h+=`<button class="micB${recOn?' on':''}" id="micB" aria-label="${recOn?'Stop listening':'Start talking'}"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button><p class="vst" id="vSt"></p><div class="trans" id="vTxt"></div>`;
@@ -732,6 +840,7 @@ $('fBody').addEventListener('click',e=>{
     if(k==='y'||k==='mo'){if(x.y!=null&&x.mo!=null&&!F.edit)auto();else if(F.edit)drawF();return}
     if(!F.edit)auto();return;
   }
+  if(b.id==='oMore'){MORE[b.dataset.mk]=1;const sc=$('fBody').scrollTop;drawF();$('fBody').scrollTop=sc;return}
   if(b.id==='vGo'){F.voice=1;F.steps=['voice','heard'];F.i=0;vReset();saveF();drawF();track('voice_start');startRec();return}
   if(b.id==='micB'){recOn?stopRec(false):startRec();return}
   const row=b.dataset.row;if(row){stopRec(false);F.steps.splice(F.i+1,0,row==='when'?'when':row,'heard');go(1);return}
@@ -899,7 +1008,7 @@ function buildRewind(Y){
     ...(Y===NY&&(!nw().status||(taken()&&!nw().vibe.length))?nowSlides():[]),
     ...(nr?[{c:'blue',h:`<p class="kick">Ending ${Y}</p><h2 class="mid2">${esc(nw().status)}</h2>${nr.big?`<p class="sev">${esc(nr.head)}: ${nr.big}</p>`:''}<p class="roastq">${esc(nr.line)}</p>`}]:[]),
     {c:'red',h:`<p class="kick">Your ${Y+1} resolution</p><h2 class="mid2">${esc(rw.res)}</h2>${rw.score!=null?`<p>Love score going into ${Y+1}: <b>${rw.score}</b>${rw.resArea?`. Biggest upgrade available: ${esc(rw.resArea.toLowerCase())}.`:''}</p>`:''}`},
-    {c:'ink',last:1,h:`<p class="kick">Post your ${Y} rewind</p><img id="shImg" alt="Your love rewind card"><div class="sbtn"><button class="pri" data-a="share">Make my 3D rewind clip</button><button data-a="photo">Share a photo instead</button><button data-a="chal">Challenge a friend</button><button data-a="xray">See my full X-ray story</button></div>`}
+    {c:'ink',last:1,h:`<div class="snav"><button data-a="replay">↺ Replay</button><button data-a="addEx">+ Add an ex</button><button data-a="home">Home</button></div>${consentHTML()}<p class="kick">Post your ${Y} rewind</p><img id="shImg" alt="Your love rewind card"><div class="sbtn"><button class="pri" data-a="share">Make my 3D rewind clip</button><button data-a="photo">Share a photo instead</button><button data-a="chal">Challenge a friend</button><button data-a="xray">See my full X-ray story</button></div>`}
   ];
 }
 function drawRewind(g,W,H,Y){
@@ -921,8 +1030,8 @@ function drawRewind(g,W,H,Y){
 
 
 /* ---------- obscurity ---------- */
-const RARE={met:{'Dating app':.15,'Friends':.2,'Work':.35,'College / school':.25,'Instagram DMs':.35,'Family set-up':.6,'Gym':.55,'A party':.4,'Online / gaming':.75,'Known forever':.65},
-  end:{'Ghosted':.25,'Faded out':.2,'Trust broke':.3,'Different futures':.3,'Long distance':.45,'Family pressure':.6,'Moved away':.55,'Just fell out of love':.3,'Still unclear':.55},
+const RARE={met:{'Dating app':.15,'Friends':.2,'Work':.35,'College / school':.25,'Instagram DMs':.35,'Family set-up':.6,'Gym':.55,'A party':.4,'Online / gaming':.75,'Known forever':.65,'Through a cousin / sibling':.55,'Neighbour':.7,'Wedding / function':.6,'Travel / trip':.7,'Concert / festival':.7,'Café / bar':.45,'Coaching / tuition':.6,'Hostel / PG / roommate':.6,'Snapchat':.45,'Twitter / X / Reddit':.8,'Volunteering':.8,'Office party':.55,'Community / religious event':.7,'Ex’s friend':.85,'Blind date':.8},
+  end:{'Ghosted':.25,'Faded out':.2,'Trust broke':.3,'Different futures':.3,'Long distance':.45,'Family pressure':.6,'Moved away':.55,'Just fell out of love':.3,'Still unclear':.55,'Cheating':.3,'Constant fights':.25,'Bad timing':.35,'Someone else came along':.35,'Career came first':.5,'Got bored':.3,'Money issues':.55,'Lost attraction':.3,'A big lie came out':.55,'Friends / family hated them':.6,'I outgrew them':.45,'Communication died':.25},
   vibe:{'Emotionally unavailable':.12,'Funny':.15,'Ambitious':.25,'Golden retriever':.4,'Love-bomber':.35,'Hot & confusing':.25,'Workaholic':.35,'Creative / artsy':.35,'Gym rat':.4,'Older':.4,'Younger':.5,'Mysterious':.45,'Commitment-phobe':.25,'Jealous type':.35,'Therapy-speak fluent':.75,'Party animal':.45,'Homebody':.5,'Long distance':.5,'Still close to their ex':.55,'Mama’s / papa’s kid':.6},
   dur:{'Few weeks':.35,'1–3 months':.2,'3–6 months':.15,'6–12 months':.15,'1–3 years':.2,'3+ years':.45},
   who:{'I ended it':.2,'They ended it':.2,'Mutual':.35,'Nobody knows':.65}};
@@ -931,7 +1040,7 @@ const OPH={met:v=>v==='Online / gaming'?'Met someone through online gaming':v===
   vibe:v=>`Dated someone ${VW[v]||v.toLowerCase()}`,dur:v=>v==='Few weeks'?'A relationship that lasted weeks':v==='3+ years'?'A 3+ year relationship':`Lasted ${v}`,who:v=>v==='Nobody knows'?'Nobody knows who ended it':v};
 function obscurity(){
   const N=S.exes.length;if(!N)return null;
-  const picks=[];S.exes.forEach(x=>{for(const k of ['met','end','dur','who']){const v=x[k];if(v&&RARE[k][v]!=null)picks.push([k,v,RARE[k][v]])}(x.vibe||[]).forEach(v=>{if(RARE.vibe[v]!=null)picks.push(['vibe',v,RARE.vibe[v]])})});
+  const RD={met:.6,end:.45,vibe:.5,dur:.2,who:.3},rv=(k,v)=>RARE[k][v]??RD[k];const picks=[];S.exes.forEach(x=>{for(const k of ['met','end','dur','who']){const v=x[k];if(v)picks.push([k,v,rv(k,v)])}(x.vibe||[]).forEach(v=>picks.push(['vibe',v,rv('vibe',v)]))});
   if(!picks.length)return null;
   const avg=picks.reduce((a,p)=>a+p[2],0)/picks.length;
   const vibes=S.exes.flatMap(x=>x.vibe||[]),variety=vibes.length?new Set(vibes).size/vibes.length:.5;
@@ -970,25 +1079,44 @@ function buildSlides(){
   const vt=tally('vibe').slice(0,3),et=tally('end')[0],wt=tally('who')[0];
   const out=[
     {c:'red',h:`<p class="kick">${esc(S.profile.alias)}, your X-ray is ready</p><h2 class="huge">${N} ex${N>1?'es':''}.</h2><h2 class="mid2">${fmtM(totalM())} of plot.</h2><p>${y0===y1?`All in ${y0}.`:`From ${y0} to ${y1}.`}</p><p class="tapnote">Tap to continue</p>`},
+    (a=>({c:'sun',h:`<p class="kick">Your love archetype</p><h2 class="mid2">${esc(a.n)}</h2><p class="roastq">${esc(a.line)}</p>`}))(archetype()),
     {c:'ink',h:`<p class="kick">The timeline</p><h2 class="mid2">${cnt('feel','Chaos')?`${cnt('feel','Chaos')} chaos era${cnt('feel','Chaos')>1?'s':''}.`:'No chaos eras. Suspicious.'}</h2><div class="tb">${tlHTML(1)}</div><p class="note" style="margin-top:12px">Blue felt good · yellow mixed · red chaos</p>`},
     vt.length?{c:'sun',h:`<p class="kick">You fall for</p><div class="traits">${vt.map(([v,n])=>`<div>${esc(v)} <small>${n} of ${N}</small></div>`).join('')}</div><p style="margin-top:18px">${vt[0][1]>1?'Same energy, different person.':'A varied menu, at least.'}</p>`}
       :{c:'sun',h:`<p class="kick">How it usually ends</p><h2 class="mid2">${esc(et?et[0]:'It just ends')}</h2><p>${wt?`Most of the time: ${esc(wt[0].toLowerCase())}.`:''}</p><p class="note">Add details to an ex to see your type.</p>`},
+    ...(patterns().length?[{c:'ink',h:`<p class="kick">Your patterns</p><ul class="plist">${patterns().slice(0,4).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`}]:[]),
     {c:'red',h:`<p class="kick">Your diagnosis</p><h2 class="mid2">${esc(ds[0].n)}</h2><p class="sev">Severity ${ds[0].s}%</p><p class="roastq">${esc(ds[0].r[tone])}</p><div class="sbtn"><button data-a="tone">${tone?'Make it gentle':'Make it brutal'}</button></div>`},
-    {c:'ink',h:`<p class="kick">Real talk</p>${ds[1]?`<p>Also showing signs of <b>${esc(ds[1].n)}</b> (${ds[1].s}%).</p>`:''}<p class="roastq">${esc(ds[0].t)}</p>${ds[1]?`<p>${esc(ds[1].t)}</p>`:''}`},
+    {c:'ink',h:`<p class="kick">Real talk</p>${ds[1]?`<p>Also showing signs of <b>${esc(ds[1].n)}</b> (${ds[1].s}%).</p>`:''}<p class="roastq">${esc(ds[0].t)}</p>${ds[1]?`<p>${esc(ds[1].t)}</p>`:''}${careNote()?`<p class="care">${esc(careNote())}</p>`:''}`},
+    ...(N>=2?[{c:'red',h:`<p class="kick">Ex by ex</p><div class="exl">${xs.slice(-3).reverse().map(x=>{const e=exRead(x);return `<div><b>${esc(e.n)}</b><small>${esc(e.meta)}</small><span>${esc(e.verdict)}</span></div>`}).join('')}</div><p class="note">Full breakdown in your report.</p>`}]:[]),
     ...(obscurity()?[(o=>({c:'sun',h:`<p class="kick">How obscure is your love life?</p><h2 class="huge">${o.score}<span style="font-size:.35em">/100</span></h2><p class="sev">${esc(o.tier)}</p><p class="roastq">${esc(o.line)}</p><p>Most obscure detail: <b>${esc(o.detail)}</b></p><div class="sbtn"><button data-a="obsShare">Share my obscurity</button></div>`}))(obscurity())]:[]),
     {c:'blue',h:`<p class="kick">Your love score</p><h2 class="huge">${r.total}<span style="font-size:.35em">/100</span></h2><p class="sev">${esc(r.g)}</p><div class="pills">${r.P.map(p=>`<div><span>${p.n}</span><p><i style="width:${p.s}%"></i></p><span>${p.s}</span></div>`).join('')}</div>${CH?`<div class="vs">vs ${esc(CH.a)}: ${CH.s}. ${r.total>CH.s?`You win by ${r.total-CH.s}.`:r.total<CH.s?`They win by ${CH.s-r.total}. Ouch.`:'A perfect tie.'}</div>`:''}`},
     ...nowSlides(),
-    {c:'ink',last:1,h:`<p class="kick">Post it</p><img id="shImg" alt="Your Ex-Ray story card"><div class="sbtn"><button class="pri" data-a="share">Make my 3D story clip</button><button data-a="photo">Share a photo instead</button><button data-a="chal">Challenge a friend</button><button data-a="rewind">See my ${RWY} rewind</button><button data-a="report">See my full report</button></div>`}
+    {c:'ink',last:1,h:`<div class="snav"><button data-a="replay">↺ Replay</button><button data-a="addEx">+ Add an ex</button><button data-a="home">Home</button></div>${consentHTML()}<p class="kick">Post it</p><img id="shImg" alt="Your Ex-Ray story card"><div class="sbtn"><button class="pri" data-a="share">Make my 3D story clip</button><button data-a="photo">Share a photo instead</button><button data-a="chal">Challenge a friend</button><button data-a="rewind">See my ${RWY} rewind</button><button data-a="report">See my full report</button></div>`}
   ];
   return out;
 }
+/* ---------- anonymous, opt-in data sharing ---------- */
+const sidOf=()=>{if(!S.sid){S.sid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,14)).toLowerCase();save()}return S.sid};
+function payload(){const r=score(),ds=diagnose(),a=archetype(),o=obscurity(),n=nw();
+  return {sid:sidOf(),app:'ex-ray',v:3,profile:{age:S.profile.age||'',tone:S.profile.tone},now:{status:n.status,happy:n.happy,vibe:n.vibe},
+    exes:S.exes.map(x=>({label:EXL.includes(x.name)?x.name:'Custom',y:x.y,mo:x.mo,dur:x.dur,met:x.met,vibe:x.vibe,green:x.green,red:x.red,end:x.end,who:x.who,part:x.part,feel:x.feel})),
+    out:{score:r?r.total:null,grade:r?r.g:'',archetype:a?a.n:'',dx:ds.map(d=>d.n),obscurity:o?o.score:null,tier:o?o.tier:''}}}
+function sendReport(){
+  if(S.share!==true||!HOSTED||location.protocol!=='https:'||!S.exes.length)return;
+  const p=payload(),body=JSON.stringify(p),k=String(hsh(body));
+  if(sendReport.k===k)return;try{if(localStorage.getItem('exray.sent')===k)return}catch(e){}
+  sendReport.k=k;
+  fetch('/api/report',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).then(r=>{if(r.ok){try{localStorage.setItem('exray.sent',k)}catch(e){}}}).catch(()=>{});
+}
+function unshare(){S.share=false;save();sendReport.k='';try{localStorage.removeItem('exray.sent')}catch(e){}
+  if(HOSTED&&S.sid&&location.protocol==='https:')fetch('/api/report?sid='+encodeURIComponent(S.sid),{method:'DELETE'}).catch(()=>{})}
+const consentHTML=()=>S.share==null&&HOSTED?`<div class="consent"><p><b>Help make Ex-Ray smarter?</b> Share these answers anonymously so we can improve the diagnoses. No names, no IP, no account. Turn it off anytime.</p><div class="c2"><button data-a="shareYes">Yes, share anonymously</button><button data-a="shareNo">No thanks</button></div></div>`:'';
 let STK='xray',SHM={k:'xray'};
 function openStory(kind){
   if(!S.exes.length){startFlow();return}
   STK=kind==='rewind'?'rewind':'xray';SHM=STK==='rewind'?{k:'rewind',Y:RWY}:{k:'xray'};cardURL='';
   SL=STK==='rewind'?buildRewind(RWY):buildSlides();si=0;S.seen=true;save();track(STK==='rewind'?'rewind_open':'story_open');
-  $('story').hidden=false;document.body.style.overflow='hidden';drawS();
-  makeCard().then(u=>{const im=$('shImg');if(im)im.src=u}).catch(()=>{});
+  $('story').hidden=false;document.body.style.overflow='hidden';drawS();sendReport();
+  makeCard().then(u=>{const im=$('shImg');if(im)im.src=u}).catch(e=>console.error('card',e&&e.message));
 }
 function drawS(){
   const s=SL[si];
@@ -996,7 +1124,7 @@ function drawS(){
   $('sSegs').innerHTML=SL.map((_,i)=>`<span class="${i<si?'done':i===si&&!s.last&&!s.wait?'on':i===si?'done':''}"><i></i></span>`).join('');
   const on=$('sSegs').querySelector('.on i');if(on)on.addEventListener('animationend',()=>{if(SL[si]===s)nextS()});
   const el=$('slide');el.innerHTML=s.h;el.classList.remove('anim');void el.offsetWidth;el.classList.add('anim');el.scrollTop=0;
-  if(s.last&&cardURL){const im=$('shImg');if(im)im.src=cardURL}
+  if(s.last){if(cardURL){const im=$('shImg');if(im)im.src=cardURL}else makeCard().then(u=>{const im=$('shImg');if(im&&SL[si]===s)im.src=u}).catch(e=>console.error('card',e&&e.message))}
 }
 const nextS=()=>{if(si<SL.length-1){si++;drawS()}};
 const prevS=()=>{if(si>0){si--;drawS()}};
@@ -1025,6 +1153,9 @@ $('story').addEventListener('click',e=>{
   if(a==='chal')challenge();
   if(a==='report'){closeStory();setTimeout(()=>$('sum').scrollIntoView({behavior:'smooth'}),50)}
   if(a==='replay'){si=0;drawS()}
+  if(a==='shareYes'||a==='shareNo'){S.share=a==='shareYes';save();track(a==='shareYes'?'share_yes':'share_no');const c=b.closest('.consent');if(c)c.innerHTML=`<p>${S.share?'Thank you. Your answers are shared anonymously. You can turn this off in “Your data”.':'No problem. Nothing is shared.'}</p>`;if(S.share)sendReport();render()}
+  if(a==='addEx'){closeStory();F=null;saveF();startFlow();track('add_from_story')}
+  if(a==='home'){closeStory();scrollTo({top:0,behavior:'smooth'})}
 });
 $('sClose').onclick=e=>{e.stopPropagation();closeStory()};
 addEventListener('keydown',e=>{
@@ -1043,28 +1174,12 @@ async function makeCard(){
   if(SHM.k==='rewind'){try{await Promise.race([Promise.all(['800 100px Unbounded','500 40px "DM Sans"','700 40px "DM Sans"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
     drawRewind(g,W,H,SHM.Y);cardURL=c.toDataURL('image/png');cardBlob=await new Promise(res=>{try{c.toBlob(b=>res(b),'image/png')}catch(e){res(null)}});return cardURL}
   try{await Promise.race([Promise.all(['800 100px Unbounded','500 40px "DM Sans"','700 40px "DM Sans"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
-  const r=score(),ds=diagnose(),tp=tally('vibe').slice(0,2).map(t=>t[0]),N=S.exes.length;
-  const U='Unbounded, "Arial Black", sans-serif',D='"DM Sans", Arial, sans-serif';
-  g.fillStyle='#1d1013';g.fillRect(0,0,W,H);
-  g.fillStyle='#e3302a';g.fillRect(0,0,W,600);
-  g.fillStyle='#fff4f1';g.font=`800 58px ${U}`;g.fillText('Ex-Ray',84,150);
-  g.font=`800 92px ${U}`;wrapT(g,'My love life, x-rayed.',84,320,W-168,104);
-  g.fillStyle='#ffd23f';g.font=`800 340px ${U}`;g.fillText(r?String(r.total):'–',70,980);
-  g.fillStyle='#fbe9e5';g.font=`500 46px ${D}`;g.fillText('love score out of 100',86,1052);
-  g.font=`800 50px ${U}`;let y=wrapT(g,r?r.g:'',84,1160,W-168,62)+30;
-  g.font=`500 44px ${D}`;g.fillStyle='#fbe9e5';g.fillText('Diagnosed with',86,y);y+=74;
-  g.fillStyle='#ff8a82';g.font=`800 58px ${U}`;y=wrapT(g,ds[0]?ds[0].n:'',84,y,W-168,70)+10;
-  if(tp.length){g.fillStyle='#fbe9e5';g.font=`500 42px ${D}`;y=wrapT(g,'Falls for: '+tp.join(' + '),86,y,W-172,54)+20}
-  const nr0=nowRead();if(nr0&&y<1500){g.fillStyle='#ffd23f';g.font=`700 40px ${D}`;y=wrapT(g,nr0.short,86,y,W-172,52)+16}
-  if(r){const by=Math.max(y,1560);r.P.forEach((p,i)=>{const yy=by+i*52;g.fillStyle='#fbe9e5';g.font=`500 32px ${D}`;g.fillText(p.n,86,yy);g.fillStyle='#3a2328';g.fillRect(430,yy-20,560,16);g.fillStyle='#ffd23f';g.fillRect(430,yy-20,560*p.s/100,16)})}
-  g.fillStyle='#e3302a';g.fillRect(0,H-90,W,90);
-  g.fillStyle='#fff4f1';g.font=`700 38px ${D}`;g.fillText(`${N} ex${N===1?'':'es'} · ${fmtM(totalM())}`,86,H-32);
-  const tag=HOSTED&&location.host?`Get yours: ${location.host}`:'Get your X-ray';g.textAlign='right';g.fillText(tag,W-86,H-32);g.textAlign='left';
+  drawXFace(g,W,H);
   cardURL=c.toDataURL('image/png');
   cardBlob=await new Promise(res=>{try{c.toBlob(b=>res(b),'image/png')}catch(e){res(null)}});
   return cardURL;
 }
-const caption=()=>{const r=score(),ds=diagnose();return `Got x-rayed. Love score ${r?r.total:'?'}/100. Diagnosed with ${ds[0]?.n||'nothing'}. Your turn${HOSTED&&location.host?`: ${location.origin}`:'.'}`};
+const caption=()=>{const r=score(),ds=diagnose(),a=archetype();return `Got x-rayed. ${a?a.n+'. ':''}Love score ${r?r.total:'?'}/100. Diagnosed with ${ds[0]?.n||'nothing'}. Your turn${HOSTED&&location.host?`: ${location.origin}`:'.'}`};
 let dlr=null;
 async function shareStory(){
   track('share_story');
@@ -1124,10 +1239,10 @@ const nw=()=>{if(!S.now||typeof S.now!=='object')S.now={status:'',happy:'',vibe:
 let NV=[];
 const taken=()=>{const n=nw();return !!n.status&&n.status!=='Single'};
 function matchPct(){const N=S.exes.length,v=nw().vibe;if(!N||!v.length)return null;const sh=v.reduce((a,t)=>a+cnt('vibe',t)/N,0)/v.length;const hit=v.filter(t=>cnt('vibe',t)>0).length/v.length;return clamp((sh*.55+hit*.45)*100)}
-const VW={'Emotionally unavailable':'emotionally unavailable','Love-bomber':'way too intense','Hot & confusing':'hot and confusing','Golden retriever':'golden-retriever sweet','Funny':'funny','Ambitious':'ambitious','Workaholic':'married to their job','Creative / artsy':'artsy','Gym rat':'gym-obsessed','Older':'older','Younger':'younger','Mysterious':'mysterious','Commitment-phobe':'scared of commitment','Jealous type':'a little too jealous','Therapy-speak fluent':'fluent in therapy-speak','Party animal':'always at a party','Homebody':'cozy','Long distance':'far away','Still close to their ex':'still close to their ex','Mama’s / papa’s kid':'very close to their parents'};
-const METP={'Dating app':'on an app','Friends':'through friends','Work':'at work','College / school':'in a class','Instagram DMs':'in your DMs','Family set-up':'at a family function','Gym':'at the gym','A party':'at a party','Online / gaming':'online','Known forever':'among people you’ve known forever'};
-const ENDP={'Ghosted':'will ghost you','Faded out':'will slowly fade out','Trust broke':'will test your trust','Different futures':'will want a different future','Long distance':'will end up far away','Family pressure':'your family won’t approve of','Moved away':'will move away','Just fell out of love':'you’ll slowly fall out of love with','Still unclear':'will leave you confused'};
-const OPP={'Emotionally unavailable':'emotionally available (yes, they exist)','Love-bomber':'slow and steady','Hot & confusing':'boringly consistent','Commitment-phobe':'ready to commit','Workaholic':'who makes time for you','Jealous type':'secure','Party animal':'who also loves a quiet Sunday','Mysterious':'refreshingly obvious','Creative / artsy':'grounded','Gym rat':'who skips leg day','Older':'your own age','Still close to their ex':'with no ex drama'};
+const VW={'Avoidant':'avoidant','Anxious / needy':'a little anxious','Overthinker':'an overthinker','Smooth talker':'a smooth talker','Shy':'shy','Independent':'fiercely independent','Hopeless romantic':'a hopeless romantic','Moody':'moody','Stubborn':'stubborn','Drama magnet':'a drama magnet','Emotionally mature':'emotionally mature','Into astrology':'into astrology','Gamer':'a gamer','Foodie':'a foodie','Traveller':'always travelling','Bookworm':'a bookworm','Techie / nerd':'a techie','Musician':'a musician','Influencer energy':'influencer-coded','Rich kid':'a rich kid','Broke but fun':'broke but fun','Always on their phone':'glued to their phone','Situationship expert':'a situationship expert','Golden heart, bad timing':'lovely with terrible timing','Emotionally unavailable':'emotionally unavailable','Love-bomber':'way too intense','Hot & confusing':'hot and confusing','Golden retriever':'golden-retriever sweet','Funny':'funny','Ambitious':'ambitious','Workaholic':'married to their job','Creative / artsy':'artsy','Gym rat':'gym-obsessed','Older':'older','Younger':'younger','Mysterious':'mysterious','Commitment-phobe':'scared of commitment','Jealous type':'a little too jealous','Therapy-speak fluent':'fluent in therapy-speak','Party animal':'always at a party','Homebody':'cozy','Long distance':'far away','Still close to their ex':'still close to their ex','Mama’s / papa’s kid':'very close to their parents'};
+const METP={'Through a cousin / sibling':'through family','Neighbour':'next door','Wedding / function':'at a wedding','Travel / trip':'on a trip','Concert / festival':'at a concert','Café / bar':'at a café','Coaching / tuition':'in a coaching class','Hostel / PG / roommate':'where you live','Snapchat':'on Snapchat','Twitter / X / Reddit':'in the comments section','Volunteering':'while volunteering','Office party':'at the office party','Community / religious event':'at a community event','Ex’s friend':'through your ex (bold)','Blind date':'on a blind date','Dating app':'on an app','Friends':'through friends','Work':'at work','College / school':'in a class','Instagram DMs':'in your DMs','Family set-up':'at a family function','Gym':'at the gym','A party':'at a party','Online / gaming':'online','Known forever':'among people you’ve known forever'};
+const ENDP={'Cheating':'will break your trust','Constant fights':'will argue about everything','Bad timing':'shows up at exactly the wrong time','Someone else came along':'will leave for someone else','Career came first':'will choose their career','Got bored':'will get bored','Money issues':'will fight with you about money','Lost attraction':'will lose the spark','A big lie came out':'is hiding something big','Friends / family hated them':'your friends will hate','I outgrew them':'you will outgrow','Communication died':'will slowly stop talking','Ghosted':'will ghost you','Faded out':'will slowly fade out','Trust broke':'will test your trust','Different futures':'will want a different future','Long distance':'will end up far away','Family pressure':'your family won’t approve of','Moved away':'will move away','Just fell out of love':'you’ll slowly fall out of love with','Still unclear':'will leave you confused'};
+const OPP={'Avoidant':'who actually texts back','Anxious / needy':'calm and secure','Smooth talker':'who means what they say','Always on their phone':'who is actually present','Drama magnet':'refreshingly drama-free','Moody':'steady','Overthinker':'easygoing','Situationship expert':'who uses labels','Emotionally unavailable':'emotionally available (yes, they exist)','Love-bomber':'slow and steady','Hot & confusing':'boringly consistent','Commitment-phobe':'ready to commit','Workaholic':'who makes time for you','Jealous type':'secure','Party animal':'who also loves a quiet Sunday','Mysterious':'refreshingly obvious','Creative / artsy':'grounded','Gym rat':'who skips leg day','Older':'your own age','Still close to their ex':'with no ex drama'};
 function nowRead(){
   const n=nw(),N=S.exes.length;if(!N||!n.status)return null;
   if(taken()){const p=matchPct();if(p==null)return null;
@@ -1174,18 +1289,33 @@ function makeFace(){
   const P=document.createElement('canvas');P.width=1024;P.height=2048;const pg=P.getContext('2d');pg.imageSmoothingQuality='high';pg.drawImage(L,0,0,1024,2048);return P;
 }
 function drawXFace(g,W,H){
-  const r=score(),ds=diagnose(),tp=tally('vibe').slice(0,2).map(t=>t[0]),N=S.exes.length;
-  g.fillStyle='#1d1013';g.fillRect(0,0,W,H);
-  g.fillStyle='#e3302a';g.fillRect(0,0,W,330);
-  g.fillStyle='#fff4f1';g.font=`800 66px ${UF}`;g.fillText('Ex-Ray',84,140);g.font=`700 54px ${DF}`;g.fillText(String(S.profile.alias||'').slice(0,26),84,240);
-  g.fillStyle='#ffd23f';g.font=`800 420px ${UF}`;g.fillText(r?String(r.total):'–',70,780);
-  g.fillStyle='#fbe9e5';g.font=`500 56px ${DF}`;g.fillText('love score out of 100',84,860);
-  g.font=`800 62px ${UF}`;let y=wrapT(g,r?r.g:'',84,980,W-168,76)+40;
-  g.font=`500 54px ${DF}`;g.fillText('Diagnosed with',86,y);y+=88;
-  g.fillStyle='#ff8a82';g.font=`800 74px ${UF}`;y=wrapT(g,ds[0]?ds[0].n:'',84,y,W-168,88)+20;
-  if(tp.length){g.fillStyle='#fbe9e5';g.font=`500 52px ${DF}`;y=wrapT(g,'Falls for: '+tp[0],86,y,W-172,64)+16}
-  if(r){const by=Math.max(y+30,1560);r.P.forEach((p,i)=>{const yy=by+i*70;if(yy>H-140)return;g.fillStyle='#fbe9e5';g.font=`500 44px ${DF}`;g.fillText(p.n,86,yy);g.fillStyle='#3a2328';rrect(g,560,yy-30,580,26,13);g.fill();g.fillStyle='#ffd23f';rrect(g,560,yy-30,Math.max(26,580*p.s/100),26,13);g.fill()})}
-  g.fillStyle='#e3302a';g.fillRect(0,H-110,W,110);g.fillStyle='#fff4f1';g.font=`700 48px ${DF}`;g.fillText(`${N} ex${N===1?'':'es'} · ${fmtM(totalM())}`,86,H-38);
+  const r=score(),ds=diagnose(),ar=archetype(),tp=tally('vibe').slice(0,2).map(t=>t[0]),N=S.exes.length,sc=W/1229,Hn=H/sc;
+  g.save();g.scale(sc,sc);
+  const F=(w,px,f)=>`${w} ${px}px ${f}`;
+  g.fillStyle='#1d1013';g.fillRect(0,0,1229,Hn);
+  g.fillStyle='#e3302a';g.fillRect(0,0,1229,270);
+  g.fillStyle='#fff4f1';g.font=F(800,62,UF);g.fillText('Ex-Ray',84,118);g.font=F(700,48,DF);g.fillText(String(S.profile.alias||'').slice(0,28),84,206);
+  g.textAlign='right';g.font=F(700,40,DF);g.fillText(`${N} ex${N===1?'':'es'} · ${fmtM(totalM())}`,1145,206);g.textAlign='left';
+  let y=350;
+  g.fillStyle='#ffd23f';g.font=F(700,36,DF);g.fillText('LOVE ARCHETYPE',86,y);y+=82;
+  g.fillStyle='#fff4f1';g.font=F(800,72,UF);y=wrapT(g,ar?ar.n:'',84,y,1060,84)+6;
+  g.fillStyle='#fbe9e5';g.font=F(500,40,DF);y=wrapT(g,ar?ar.line:'',86,y,1060,52)+34;
+  g.fillStyle='#ffd23f';g.font=F(800,250,UF);g.fillText(r?String(r.total):'–',70,y+200);
+  const nw2=g.measureText(r?String(r.total):'–').width;
+  g.fillStyle='#fbe9e5';g.font=F(500,40,DF);g.fillText('/100 love score',90+nw2,y+90);
+  g.fillStyle='#fff4f1';g.font=F(800,44,UF);wrapT(g,r?r.g:'',90+nw2,y+152,1145-(90+nw2),52);
+  y+=270;
+  g.fillStyle='#ffd23f';g.font=F(700,36,DF);g.fillText('DIAGNOSED WITH',86,y);y+=66;
+  ds.slice(0,3).forEach((d,i)=>{g.fillStyle=i?'#fbe9e5':'#ff8a82';g.font=F(800,i?42:52,UF);const yy=wrapT(g,d.n,84,y,900,i?50:60);g.font=F(700,36,DF);g.fillStyle='#ffd23f';g.textAlign='right';g.fillText(d.s+'%',1145,y);g.textAlign='left';y=yy-14;g.fillStyle='#3a2328';rrect(g,86,y,1059,14,7);g.fill();g.fillStyle=i?'#ffd23f':'#ff5148';rrect(g,86,y,Math.max(14,1059*d.s/100),14,7);g.fill();y+=64});
+  const tm=tally('met')[0],te=tally('end')[0],tw=tally('who')[0];
+  const facts=[['Falls for',tp[0]||'Still figuring it out'],['Meets them',tm?tm[0]:'All over the place'],['Usually ends',te?te[0]:'It varies'],['Who ends it',tw?(tw[0]==='I ended it'?'Usually me':tw[0]==='They ended it'?'Usually them':tw[0]):'It varies']];
+  y+=6;const bw=520,bh=150;
+  facts.forEach(([k,v],i)=>{const bx=86+(i%2)*(bw+19),by=y+Math.floor(i/2)*(bh+19);g.fillStyle='#2a171b';rrect(g,bx,by,bw,bh,28);g.fill();g.fillStyle='#c9a8a3';g.font=F(500,32,DF);g.fillText(k,bx+28,by+52);g.fillStyle='#fff4f1';g.font=F(700,40,DF);wrapT(g,v,bx+28,by+104,bw-56,44)});
+  y+=2*bh+19+70;
+  if(r){r.P.forEach((p,i)=>{const yy=y+i*58;if(yy>Hn-140)return;g.fillStyle='#fbe9e5';g.font=F(500,38,DF);g.fillText(p.n,86,yy);g.fillStyle='#3a2328';rrect(g,560,yy-26,585,22,11);g.fill();g.fillStyle='#ffd23f';rrect(g,560,yy-26,Math.max(22,585*p.s/100),22,11);g.fill()})}
+  g.fillStyle='#e3302a';g.fillRect(0,Hn-110,1229,110);g.fillStyle='#fff4f1';g.font=F(700,44,DF);g.fillText('My love life, x-rayed.',86,Hn-40);
+  g.textAlign='right';g.fillText(HOSTED&&location.host?`Get yours: ${location.host}`:'Get your X-ray',1145,Hn-40);g.textAlign='left';
+  g.restore();
 }
 function makeFaceOld(){
   const W=900,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
@@ -1324,7 +1454,7 @@ $('cClose').onclick=()=>{if(!cRec)closeClip()};
 function heroCard(){
   const r=score(),ds=diagnose(),tp=tally('vibe').slice(0,2).map(t=>t[0]),N=S.exes.length;
   if(!N)return `<div class="lg">Ex-Ray</div><div><div class="big">58</div><div class="gr">C · Work in progress</div></div><div class="dx">Diagnosed with <b>Fixer-Upper Syndrome</b><br>Falls for: Emotionally unavailable + Creative / artsy</div><div class="bars">${[['Picking people',42],['How it felt',50],['Owning your part',71],['Healing time',50],['Clean endings',76]].map(([n,s])=>`<div><span>${n}</span><p><i style="width:${s}%"></i></p></div>`).join('')}</div><div class="ft"><span>4 exes · 5 yrs</span><span>Get your X-ray</span></div>`;
-  return `<div class="lg">Ex-Ray</div><div><div class="big">${r.total}</div><div class="gr">${esc(r.g)}</div></div><div class="dx">Diagnosed with <b>${esc(ds[0].n)}</b>${tp.length?`<br>Falls for: ${esc(tp.join(' + '))}`:''}</div><div class="bars">${r.P.map(p=>`<div><span>${p.n}</span><p><i style="width:${p.s}%"></i></p></div>`).join('')}</div><div class="ft"><span>${N} ex${N===1?'':'es'} · ${fmtM(totalM())}</span><span>Get your X-ray</span></div>`;
+  return `<div class="lg">Ex-Ray</div><div><div class="big">${r.total}</div><div class="gr">${esc(archetype().n)} · ${esc(r.g)}</div></div><div class="dx">Diagnosed with <b>${esc(ds[0].n)}</b>${ds[1]?` + ${esc(ds[1].n)}`:''}${tp.length?`<br>Falls for: ${esc(tp.join(' + '))}`:''}</div><div class="bars">${r.P.map(p=>`<div><span>${p.n}</span><p><i style="width:${p.s}%"></i></p></div>`).join('')}</div><div class="ft"><span>${N} ex${N===1?'':'es'} · ${fmtM(totalM())}</span><span>Get your X-ray</span></div>`;
 }
 function render(){
   const N=S.exes.length,r=score(),ds=diagnose(),tone=S.profile.tone==='Brutal'?1:0;
@@ -1341,7 +1471,7 @@ function render(){
   if(!N)return;
   $('ring').style.setProperty('--p',r.total);$('scN').textContent=r.total;
   $('sumT').textContent=`${S.profile.alias}’s X-ray`;
-  $('sumP').textContent=`${r.g}. Diagnosed with ${ds[0].n}.`;
+  const ar=archetype();$('sumP').textContent=`${ar.n}. ${r.g}. Diagnosed with ${ds[0].n}.`;
   const xs=sorted();
   $('tl').innerHTML=tlHTML(0);
   const a=Math.min(...xs.map(st)),b=Math.max(...xs.map(en),a+12),y0=Math.floor(a/12),y1=Math.floor(b/12),stp=Math.max(1,Math.ceil((y1-y0)/4)),ys=[];
@@ -1351,6 +1481,7 @@ function render(){
   $('dxT').textContent=`${ds[0].n}${ds[1]?` with a side of ${ds[1].n}`:''}`;
   $('dxS').textContent=`${N} ex${N>1?'es':''}, ${fmtM(totalM())} of romance, ${cnt('feel','Chaos')} chaos era${cnt('feel','Chaos')===1?'':'s'}.`;
   $('dxG').innerHTML=ds.map(d=>`<article class="card"><h3>${esc(d.n)}</h3><div class="lvl"><span>Severity</span><span>${d.s}%</span></div><div class="meter"><i style="width:${d.s}%"></i></div><p class="roast">${esc(d.r[tone])}</p><p class="real"><b>Real talk:</b> ${esc(d.t)}</p></article>`).join('');
+  const cn=careNote();$('care').hidden=!cn;$('care').textContent=cn;
   const ob=obscurity();$('obsB').hidden=!ob;if(ob)$('obsB').innerHTML=`<span style="font-weight:700;opacity:.85">How obscure is your love life?</span><span class="n">${ob.score}/100</span><span class="t">${esc(ob.tier)}</span><div class="m"><i style="width:${ob.score}%"></i></div><span>${esc(ob.line)} Most obscure detail: <b>${esc(ob.detail)}</b>.</span><span class="note" style="opacity:.7">Based on how unusual your answers are. Just for fun, not real statistics.</span><button id="obsShare">Share my obscurity</button>`;
   $('scT').textContent=`Your love score: ${r.total}`;
   const tg=s=>s>=65?'<span class="tag ok">Working</span>':s<45?'<span class="tag bad">Needs work</span>':'<span class="tag mid">Okay</span>';
@@ -1360,11 +1491,16 @@ function render(){
   $('fix').innerHTML=f.length?f.map(p=>`<li><b>${p.n}.</b> ${p.bad}<small>Try: ${p.tip}</small></li>`).join(''):'<li>Nothing big. Keep doing what you’re doing.</li>';
   const bars=(k,c,lim=5)=>{const t=tally(k).slice(0,lim);return t.length?t.map(([v,n])=>`<div class="hb ${c}"><div><span>${esc(v)}</span><span>${n}/${N}</span></div><p><i style="width:${n/N*100}%"></i></p></div>`).join(''):'<p class="note">Nothing picked yet.</p>'};
   $('three').innerHTML=`<div><h3>You fall for</h3>${bars('vibe','')}<h3 style="margin-top:22px">Where you meet them</h3>${bars('met','k4',3)}</div><div><h3>What went right</h3>${bars('green','k2')}<h3 style="margin-top:22px">How it ends</h3>${bars('end','k4',3)}</div><div><h3>What went wrong</h3>${bars('red','k3',4)}<h3 style="margin-top:22px">Your part in it</h3>${bars('part','k4',4)}</div>`;
+  const pts=patterns();$('patL').innerHTML=pts.length?pts.map(p=>`<li>${esc(p)}</li>`).join(''):'<li>Add another ex to see your patterns.</li>';
+  $('planL').innerHTML=plan().map(p=>`<li>${esc(p)}</li>`).join('');
+  $('exG').innerHTML=xs.slice().reverse().map(x=>{const e=exRead(x);return `<article class="card"><h3>${esc(e.n)}</h3><p class="meta">${esc(e.meta)}</p>${e.line?`<p>${esc(e.line)}</p>`:''}${e.end?`<p>${esc(e.end)}</p>`:''}${e.part?`<p>${esc(e.part)}</p>`:''}<p class="v">${esc(e.verdict)}</p></article>`}).join('');
   const nd=S.exes.filter(x=>!x.vibe.length&&!x.red.length&&!x.part.length).length;
   $('patNote').textContent=nd?`${nd} ex${nd>1?'es have':' has'} no details yet. Tap them in your timeline to add their vibe and flags.`:'';
   const w=r.P.slice().sort((a,b)=>a.s-b.s)[0];
   $('lock').innerHTML=`<h3>Preview of your deep report</h3><p><b>Your core pattern:</b> <span class="bl">You chase what feels familiar and leave when it gets calm</span></p><p><b>Biggest lesson from ${esc(xs[xs.length-1].name)}:</b> <span class="bl">The signs were there in month one, you called it chemistry</span></p><p><b>Your next-date checklist:</b> <span class="bl">Consistency, curiosity about you, no label dodging</span></p><p><b>Week 1 of your reset:</b> working on ${esc(w.n.toLowerCase())} <span class="bl">start with one honest conversation</span></p><p class="note" style="margin:0">Sample preview. The real report will be written from your own timeline.</p>`;
   $('jN').textContent=S.profile.alias;
+  $('shareT').checked=S.share===true;$('shareT').closest('label').hidden=!HOSTED;
+  sendReport();
   drawPrice();
   drawNow();
   drawLB();
@@ -1379,7 +1515,7 @@ $('replay').onclick=()=>openStory();$('sReplay').onclick=()=>openStory();$('rewB
 $('navGo').onclick=()=>S.exes.length?$('sum').scrollIntoView({behavior:'smooth'}):startNew();
 $('obsB').addEventListener('click',e=>{if(e.target.id==='obsShare'){SHM={k:'obscure'};cardURL='';track('obscure_share');openClip()}});
 $('sAdd').onclick=startNew;$('sShare').onclick=()=>{SHM={k:'xray'};openClip()};$('sChal').onclick=challenge;
-$('dxs').innerHTML=['Red Flag Colorblindness','Fixer-Upper Syndrome','Situationship Frequent Flyer','Ghost Magnet','Rebound Relay','Love-Bomb Junkie','Escape Artist','Main Character Syndrome','Chronic Overstayer','Suspiciously Healthy'].map(d=>`<span>${d}</span>`).join('');
+$('dxs').innerHTML=['Red Flag Colorblindness','Fixer-Upper Syndrome','Situationship Frequent Flyer','Ghost Magnet','Breadcrumb Collector','Future-Fake Believer','Rebound Relay','Love-Bomb Junkie','Part-Time Detective','People-Pleaser Pro','Calendar Lover','Boomerang Heart','Escape Artist','Main Character Syndrome','Chronic Overstayer','Unsolved Mysteries','Suspiciously Healthy'].map(d=>`<span>${d}</span>`).join('');
 
 /* ---------- data ---------- */
 const backup=()=>JSON.stringify({app:'ex-ray',v:2,saved:new Date().toLocaleDateString(),profile:S.profile,exes:S.exes});
@@ -1391,12 +1527,14 @@ $('dl').onclick=()=>{
 };
 function load(txt){
   try{const d=JSON.parse(txt);if(!d||!Array.isArray(d.exes))throw 0;
-    const p=d.profile||{};S={v:2,profile:{alias:String(p.alias||'').slice(0,30)||genAlias(),age:pick(p.age,O.age),tone:pick(p.tone,O.tone)||'Gentle'},exes:d.exes.slice(0,60).map(cleanEx),seen:true};
+    const p=d.profile||{},keep={sid:S.sid,share:S.share};S={...keep,v:2,profile:{alias:String(p.alias||'').slice(0,30)||genAlias(),age:pick(p.age,O.age),tone:pick(p.tone,O.tone)||'Gentle'},exes:d.exes.slice(0,60).map(cleanEx),seen:true};
     save();cardURL='';render();$('dataNote').textContent=`Loaded ${S.exes.length} ex${S.exes.length===1?'':'es'}.`;$('imt').value='';
   }catch(e){$('dataNote').textContent='That doesn’t look like an Ex-Ray backup.'}
 }
 $('iml').onclick=()=>load($('imt').value);
+$('shareT').onchange=e=>{if(e.target.checked){S.share=true;save();sendReport();$('dataNote').textContent='Sharing anonymously. Thank you.'}else{unshare();$('dataNote').textContent='Sharing off. Your shared answers were deleted.'}};
 $('imf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(load);e.target.value=''};
+$('imf0').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{load(t);if(S.exes.length){toast(`Loaded ${S.exes.length} ex${S.exes.length===1?'':'es'}`);setTimeout(()=>openStory(),400)}else toast('That doesn’t look like an Ex-Ray backup.')});e.target.value=''};
 let armed=0;
 $('wipe').onclick=()=>{if(!armed){armed=1;$('wipe').textContent='Tap again to clear';setTimeout(()=>{armed=0;$('wipe').textContent='Clear everything'},3000);return}
   S=fresh();F=null;save();saveF();cardURL='';armed=0;$('wipe').textContent='Clear everything';render();scrollTo(0,0)};
