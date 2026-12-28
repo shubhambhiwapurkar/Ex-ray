@@ -22,9 +22,48 @@ function clean(d) {
   };
 }
 
+
+// ---------- encrypted cloud vault: server stores only ciphertext ----------
+const VID = /^[a-f0-9]{32}$/, TOK = /^[a-f0-9]{64}$/, B64 = /^[A-Za-z0-9+/=]+$/;
+const MAX_VAULT = 400000;
+async function sha256hex(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function vault(request, env, vid) {
+  if (!VID.test(vid)) return json({ ok: false, error: 'bad_id' }, 400);
+  const token = request.headers.get('x-vault-token') || '';
+  if (!TOK.test(token)) return json({ ok: false, error: 'bad_token' }, 401);
+  const th = await sha256hex('exray-vault|' + token);
+  const row = await env.DB.prepare('SELECT token_hash,iv,data,rev,updated FROM vaults WHERE vid=?1').bind(vid).first();
+  if (row && row.token_hash !== th) return json({ ok: false, error: 'forbidden' }, 403);
+  const now = new Date().toISOString();
+  if (request.method === 'GET') {
+    if (!row) return json({ ok: false, error: 'not_found' }, 404);
+    return json({ ok: true, iv: row.iv, data: row.data, rev: row.rev, updated: row.updated });
+  }
+  if (request.method === 'PUT') {
+    const t = await request.text();
+    if (t.length > MAX_VAULT) return json({ ok: false, error: 'too_big' }, 413);
+    let d; try { d = JSON.parse(t); } catch { return json({ ok: false, error: 'bad_json' }, 400); }
+    if (typeof d.iv !== 'string' || typeof d.data !== 'string' || !B64.test(d.iv) || !B64.test(d.data) || d.iv.length > 40) return json({ ok: false, error: 'bad_body' }, 400);
+    if (!row) {
+      await env.DB.prepare('INSERT INTO vaults (vid,token_hash,iv,data,rev,created,updated) VALUES (?1,?2,?3,?4,1,?5,?5)').bind(vid, th, d.iv, d.data, now).run();
+      return json({ ok: true, rev: 1, updated: now });
+    }
+    const rev = row.rev + 1;
+    await env.DB.prepare('UPDATE vaults SET iv=?2,data=?3,rev=?4,updated=?5 WHERE vid=?1').bind(vid, d.iv, d.data, rev, now).run();
+    return json({ ok: true, rev, updated: now });
+  }
+  if (request.method === 'DELETE') {
+    if (row) await env.DB.prepare('DELETE FROM vaults WHERE vid=?1').bind(vid).run();
+    return json({ ok: true });
+  }
+  return json({ ok: false }, 405);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const vm = url.pathname.match(/^\/api\/vault\/([^/]+)$/);
+    if (vm) return vault(request, env, vm[1]);
     if (url.pathname === '/api/report') {
       if (request.method === 'POST') {
         const len = +(request.headers.get('content-length') || 0);

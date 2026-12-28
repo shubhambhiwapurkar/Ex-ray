@@ -99,7 +99,7 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
     <div class="step"><h3>Post</h3><p>Share the story card, then send friends a link to beat your score.</p></div>
   </div>
   <div class="wrap"><h2>Which one will you get?</h2><div class="dxs" id="dxs"></div></div>
-  <div class="wrap"><p class="note" style="margin-top:18px">Have an Ex-Ray backup file? <label class="fl ld0">Load it here<input type="file" id="imf0" accept=".json,application/json"></label></p></div>
+  <div class="wrap"><p class="note" style="margin-top:18px">Have an Ex-Ray backup file? <label class="fl ld0">Load it here<input type="file" id="imf0" accept=".json,application/json"></label> · <a href="#vbox0" id="vGo">Restore with a cloud code</a></p><div class="vbox" id="vbox0" hidden></div></div>
 </section>
 
 <main id="rep" hidden>
@@ -195,6 +195,30 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
 </div></section>
 
 <style>
+#rel{background:#1d1013;color:#fbe9e5}
+#rel h2{font-size:clamp(24px,4vw,38px)}
+#rel .sub{color:#c9a8a3}
+#rel h3{font-size:17px;margin:18px 0 8px}
+#rel .chip{background:transparent;border-color:#5a3a40;color:#fbe9e5;min-height:44px}
+#rel .chip[aria-pressed=true]{background:var(--sun);color:#1d1013;border-color:var(--sun)}
+.rq{border-top:1px solid #3a2328;padding:12px 0}
+.rq p{margin:0 0 8px;font-weight:600}
+.rsc{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:6px 0 14px}
+.rsc b{font:800 clamp(56px,14vw,84px)/1 Unbounded,sans-serif;color:var(--sun)}
+.rsc .t{font-weight:700;font-size:18px}.rsc .d{font-size:15px;opacity:.85}
+.rsp{width:100%;max-width:520px;height:70px;display:block;margin:6px 0 12px}
+.rbar{display:grid;grid-template-columns:9em 1fr 2.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.rbar p{height:10px;background:#3a2328;border-radius:9px;margin:0;overflow:hidden}.rbar i{display:block;height:100%;background:var(--sun);border-radius:9px}
+.rtips{padding-left:20px;margin:10px 0 0}.rtips li{margin-bottom:10px}
+.rcard{background:#2a171b;border-radius:20px;padding:18px;margin-top:14px;max-width:760px}
+.rsafe{background:#fff1bf;color:#5c4600;border-radius:16px;padding:14px 16px;margin-top:14px;max-width:760px}
+.rbtn{background:var(--sun);color:#1d1013;border-color:var(--sun);margin-top:14px}
+.rghost{background:transparent;color:#fbe9e5;border-color:#fbe9e5;margin-top:14px;margin-left:8px}
+.vbox{margin-top:18px;max-width:760px;border:2px solid var(--line);border-radius:20px;padding:16px;background:var(--card)}
+.vbox h3{font-size:18px;margin:0 0 6px}.vbox p{margin:0 0 10px;font-size:15px}
+.vcode{font:800 clamp(18px,5vw,24px)/1.3 Unbounded,sans-serif;letter-spacing:1px;background:#1d1013;color:var(--sun);border-radius:14px;padding:12px 14px;display:inline-block;margin:4px 0 10px;user-select:all}
+.vbox input.vIn{width:100%;max-width:420px;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;text-transform:uppercase;letter-spacing:1px}
+.vbox .acts{margin-top:10px}
 #now{background:var(--sun);color:#1d1013}
 #now h2{font-size:clamp(24px,4vw,38px)}
 #now .sub{color:#4a3a10}
@@ -207,6 +231,12 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
 .nres p{margin:8px 0 0;font-size:17px}
 .nres .q{font-size:20px;font-weight:700}
 </style>
+<section class="band" id="rel"><div class="wrap">
+  <h2>Your relationship, weekly</h2>
+  <p class="sub">Taken? Do a 30-second check-in every week. Your score goes up or down, with tips on what to work on. For fun and reflection, not professional advice.</p>
+  <div id="relB"></div>
+</div></section>
+
 <section class="band" id="now"><div class="wrap">
   <h2>Right now</h2>
   <p class="sub">Seeing someone? Find out how much they match your exes. Single? Meet your next ex, predicted.</p>
@@ -341,6 +371,7 @@ nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
     <label class="fl">Import a file<input type="file" id="imf" accept=".json,application/json"></label>
     <button id="wipe">Clear everything</button>
   </div>
+  <div class="vbox" id="vbox"></div>
   <textarea id="imt" placeholder="Or paste a backup here, then tap Load backup" aria-label="Paste a backup"></textarea>
   <div class="acts"><button id="iml">Load backup</button><span class="note" id="dataNote" style="align-self:center"></span></div>
 </div></section>
@@ -579,10 +610,11 @@ if(!S||!Array.isArray(S.exes)){
   S=fresh();
   try{const o=JSON.parse(localStorage.getItem('exray.v1'));if(o&&!o.demo&&Array.isArray(o.exes)&&o.exes.length){S.exes=o.exes.map(cleanEx);S.profile.alias=String(o.profile?.alias||S.profile.alias).slice(0,30);S.profile.tone=pick(o.profile?.tone,O.tone)||'Gentle';S.profile.age=pick(o.profile?.age,O.age)}}catch(e){}
 }
-S.exes=S.exes.map(cleanEx);S.profile=S.profile||{};S.profile.alias=S.profile.alias||genAlias();S.profile.tone=pick(S.profile.tone,O.tone)||'Gentle';
+S.exes=S.exes.map(cleanEx);S.checkins=Array.isArray(S.checkins)?S.checkins:[];S.profile=S.profile||{};S.profile.alias=S.profile.alias||genAlias();S.profile.tone=pick(S.profile.tone,O.tone)||'Gentle';
 try{F=JSON.parse(localStorage.getItem(FKEY))}catch(e){}
 if(F&&!(F.ex&&Array.isArray(F.steps)))F=null;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let vQuiet=0,vT=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(S.vault&&S.vault.code&&!vQuiet&&typeof pushVault==='function'){S.vault.dirty=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(vT);vT=setTimeout(()=>pushVault(),2500)}};
 const saveF=()=>{try{F?localStorage.setItem(FKEY,JSON.stringify(F)):localStorage.removeItem(FKEY)}catch(e){}};
 save();
 
@@ -1098,7 +1130,8 @@ const sidOf=()=>{if(!S.sid){S.sid=(crypto.randomUUID?crypto.randomUUID():Date.no
 function payload(){const r=score(),ds=diagnose(),a=archetype(),o=obscurity(),n=nw();
   return {sid:sidOf(),app:'ex-ray',v:3,profile:{age:S.profile.age||'',tone:S.profile.tone},now:{status:n.status,happy:n.happy,vibe:n.vibe},
     exes:S.exes.map(x=>({label:EXL.includes(x.name)?x.name:'Custom',y:x.y,mo:x.mo,dur:x.dur,met:x.met,vibe:x.vibe,green:x.green,red:x.red,end:x.end,who:x.who,part:x.part,feel:x.feel})),
-    out:{score:r?r.total:null,grade:r?r.g:'',archetype:a?a.n:'',dx:ds.map(d=>d.n),obscurity:o?o.score:null,tier:o?o.tier:''}}}
+    out:{score:r?r.total:null,grade:r?r.g:'',archetype:a?a.n:'',dx:ds.map(d=>d.n),obscurity:o?o.score:null,tier:o?o.tier:''},
+    rel:(S.checkins||[]).length?{n:S.checkins.length,last:ciScore(S.checkins[S.checkins.length-1])}:null}}
 function sendReport(){
   if(!HOSTED||location.protocol!=='https:'||!S.exes.length)return;
   const p=payload(),body=JSON.stringify(p),k=String(hsh(body));
@@ -1262,7 +1295,7 @@ function nowSlides(){
   if(!nr)return [];
   return [{c:nr.kind==='match'?'blue':'ink',h:`<p class="kick">${esc(nr.head)}</p>${nr.big?`<h2 class="huge">${nr.big}</h2>`:''}<p class="roastq">${esc(nr.line)}</p><p>${esc(nr.real)}</p><div class="sbtn"><button data-a="nowReset">Change my answer</button></div>`}];
 }
-function drawNow(){
+function drawNow(){setTimeout(()=>{try{drawRel()}catch(e){}},0);
   const n=nw(),nr=nowRead(),ch=(k,list,sel,multi)=>`<div class="chips" data-nk="${k}">${list.map(v=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${multi?sel.includes(v):sel===v}">${esc(v)}</button>`).join('')}</div>`;
   let h=`<h3>Right now, you’re…</h3>${ch('status',NOWS,n.status)}`;
   if(taken())h+=`<h3>Their vibe</h3>${ch('vibe',O.vibe,n.vibe,1)}<h3>How happy are you, honestly?</h3>${ch('happy',HAPPY,n.happy)}`;
@@ -1275,6 +1308,104 @@ $('nowB').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)r
   if(k==='vibe')n.vibe=n.vibe.includes(v)?n.vibe.filter(z=>z!==v):[...n.vibe,v];
   if(k==='happy')n.happy=n.happy===v?'':v;
   save();cardURL='';drawNow()});
+
+
+/* ---------- encrypted cloud backup (server stores only ciphertext) ---------- */
+const B32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const genCode=()=>{const a=new Uint8Array(20);crypto.getRandomValues(a);return [...a].map(b=>B32[b%32]).join('').match(/.{5}/g).join('-')};
+const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fmtCode=c=>normCode(c).match(/.{1,5}/g)?.join('-')||'';
+const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const shaH=async t=>hx(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));
+const toB64=u=>{u=new Uint8Array(u);let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(r)};
+const fromB64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const VK={};
+async function vkeys(code){const c=normCode(code);if(VK[c])return VK[c];const vid=(await shaH('exray-vid|'+c)).slice(0,32),tok=await shaH('exray-tok|'+c);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('exray-vault-v1|'+vid),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  return VK[c]={vid,tok,key}}
+const vaultOK=()=>HOSTED&&location.protocol==='https:'&&!!(window.crypto&&crypto.subtle);
+const vaultData=()=>({v:1,profile:S.profile,exes:S.exes,now:S.now||null,checkins:S.checkins||[],at:Date.now()});
+let vBusy=0;
+async function pushVault(){
+  if(!S.vault||!S.vault.code||!vaultOK())return false;if(vBusy){clearTimeout(vT);vT=setTimeout(()=>pushVault(),1500);return false}
+  vBusy=1;try{const {vid,tok,key}=await vkeys(S.vault.code);const iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(vaultData())));
+    const r=await fetch('/api/vault/'+vid,{method:'PUT',headers:{'content-type':'application/json','x-vault-token':tok},body:JSON.stringify({iv:toB64(iv),data:toB64(ct)})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'sync_failed');
+    vQuiet=1;S.vault.rev=j.rev;S.vault.syncedAt=Date.now();S.vault.dirty=0;save();vQuiet=0;drawVault();return true}
+  catch(e){if(S.vault)S.vault.err=String(e.message||e);drawVault();return false}finally{vBusy=0}}
+async function pullVault(code){const {vid,tok,key}=await vkeys(code);
+  const r=await fetch('/api/vault/'+vid,{headers:{'x-vault-token':tok},cache:'no-store'});const j=await r.json().catch(()=>({}));
+  if(r.status===404)return {missing:1};if(!r.ok||!j.ok)throw new Error(j.error||'restore_failed');
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(j.iv)},key,fromB64(j.data));return {d:JSON.parse(new TextDecoder().decode(pt)),rev:j.rev}}
+function applyVault(d,rev,code){const keep={sid:S.sid,share:S.share};const p=d.profile||{};
+  S={...keep,v:2,seen:true,profile:{alias:String(p.alias||'').slice(0,30)||genAlias(),age:pick(p.age,O.age),tone:pick(p.tone,O.tone)||'Gentle'},exes:(Array.isArray(d.exes)?d.exes:[]).slice(0,60).map(cleanEx),now:d.now||undefined,checkins:cleanCI(d.checkins),vault:{code:fmtCode(code),rev,syncedAt:Date.now(),dirty:0}};
+  vQuiet=1;save();vQuiet=0;cardURL='';render()}
+async function vaultStart(){if(!S.vault||!S.vault.code||!vaultOK())return;
+  if(S.vault.dirty){pushVault();return}
+  try{const r=await pullVault(S.vault.code);if(r.missing){S.vault.dirty=1;pushVault();return}if(r.rev>(S.vault.rev||0))applyVault(r.d,r.rev,S.vault.code)}catch(e){}}
+function drawVault(){const b=$('vbox');if(!b)return;if(!vaultOK()){b.hidden=true;return}b.hidden=false;const v=S.vault;
+  if(v&&v.code){const t=v.syncedAt?new Date(v.syncedAt).toLocaleString():'not yet';
+    b.innerHTML=`<h3>☁️ Cloud backup is on</h3><p>Your X-ray and check-ins are encrypted on this phone before upload. Only someone with this code can read them, not even us.</p><span class="vcode" id="vCode">${esc(v.code)}</span><p class="note">Save this code somewhere safe (notes app, screenshot). It’s the only way to restore on another phone. We can’t recover it.</p><p class="note">${v.err&&v.dirty?'Last sync failed, retrying when you’re online.':`Last synced: ${esc(t)}`}</p><div class="acts"><button id="vCopy">Copy code</button><button id="vNow">Sync now</button><button id="vOff">Turn off on this phone</button><button id="vDel">Delete cloud backup</button></div>`}
+  else b.innerHTML=`<h3>☁️ Back up & sync (encrypted)</h3><p>Keep your X-ray safe and move it between phones. No email, no sign-up: you get a private code. Everything is encrypted on your phone first, so we can’t read it.</p><div class="acts"><button class="pri" id="vNew">Turn on cloud backup</button></div><p style="margin-top:12px"><b>Already have a code?</b></p>${resForm()}`;
+  const b0=$('vbox0');if(b0&&!b0.hidden)b0.innerHTML=`<h3>☁️ Restore from your code</h3><p>Enter the 20-character code from your other phone.</p>${resForm()}`}
+const resForm=()=>`<input class="vIn" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your backup code"><div class="acts"><button data-vres="1">Restore from code</button></div>`;
+let vArm=0;
+document.addEventListener('click',async e=>{const b=e.target.closest('#vbox button,#vbox0 button');if(!b)return;vib();
+  if(b.id==='vNew'){S.vault={code:genCode(),rev:0,dirty:1};vQuiet=1;save();vQuiet=0;drawVault();track('vault_create');const ok=await pushVault();toast(ok?'Cloud backup on. Save your code!':'Couldn’t reach the server. Will retry.');return}
+  if(b.id==='vCopy'){toast(await copyT(S.vault.code)?'Code copied':'Press and hold the code to copy it');return}
+  if(b.id==='vNow'){const ok=await pushVault();toast(ok?'Synced':'Sync failed. Check your connection.');return}
+  if(b.id==='vOff'){S.vault=null;save();drawVault();toast('Sync off on this phone. Your cloud backup is kept.');return}
+  if(b.id==='vDel'){if(!vArm){vArm=1;b.textContent='Tap again to delete';setTimeout(()=>{vArm=0;drawVault()},3000);return}
+    vArm=0;try{const {vid,tok}=await vkeys(S.vault.code);await fetch('/api/vault/'+vid,{method:'DELETE',headers:{'x-vault-token':tok}})}catch(e){}S.vault=null;save();drawVault();toast('Cloud backup deleted');track('vault_delete');return}
+  if(b.dataset.vres){const c=normCode(b.closest('.vbox').querySelector('.vIn').value);if(c.length!==20){toast('That code should be 20 letters and numbers');return}
+    b.disabled=true;b.textContent='Restoring…';try{const r=await pullVault(c);if(r.missing){toast('No backup found for that code');b.disabled=false;b.textContent='Restore from code';return}applyVault(r.d,r.rev,c);$('vbox0').hidden=true;track('vault_restore');toast(`Restored ${S.exes.length} ex${S.exes.length===1?'':'es'}`)}
+    catch(err){toast('Couldn’t restore. Check the code and try again.');b.disabled=false;b.textContent='Restore from code'}}});
+
+/* ---------- weekly relationship check-in ---------- */
+const RQ=[['comm','How’s communication lately?',.18],['time','Quality time together this week?',.12],['repair','When you argue, do you make up well?',.16],['apprec','Do you feel appreciated?',.14],['trust','How’s trust right now?',.18],['future','On the same page about the future?',.10],['happy','Honestly, how happy are you?',.12]];
+const RL=['Bad','Meh','Okay','Good','Great'];
+const RSAFE=['No','Sometimes','Yes'];
+const RTIP={comm:['Try a 10-minute no-phones chat tonight. Ask “what was the best and worst part of your week?”','Say the small things out loud before they become big things.','Swap one “k” text for an actual call this week.'],
+  time:['Plan one proper date this week. Not scrolling side by side. An actual plan.','Protect one evening a week that’s just for the two of you.','Do something new together. New memories beat repeat Netflix.'],
+  repair:['After a fight, one of you says “I hate this, can we reset?” within a day.','Fight the problem, not each other. Agree on a pause word.','Apologise for the specific thing, not “sorry you feel that way”.'],
+  apprec:['Name one specific thing they did that you liked. Out loud. Today.','Ask what makes them feel loved. Then actually do it.','Small thank-yous count more than big gestures.'],
+  trust:['Trust grows from small, boring, kept promises. Pick one and keep it.','If something is bugging you, ask directly instead of investigating.','Be the one who is predictable this week. Say what you’ll do, do it.'],
+  future:['Have the “where is this going” chat. Calmly, not at 2 AM.','Talk about one future plan, even a small one, like a trip.','Check if you want the same next year, not just the same Friday.'],
+  happy:['Notice what drains you in this relationship and say it kindly.','Ask yourself: is it a bad week or a bad pattern?','Do one thing this week that’s just for you, too.']};
+const isoWeek=d=>{d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-n);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return `${d.getUTCFullYear()}-W${String(Math.ceil(((d-y)/864e5+1)/7)).padStart(2,'0')}`};
+const cleanCI=a=>(Array.isArray(a)?a:[]).slice(-104).map(c=>({w:String(c.w||'').slice(0,8),d:+c.d||0,a:Object.fromEntries(RQ.map(([k])=>[k,cN(c.a?.[k],1,5)])),safe:pick(c.safe,RSAFE)||'No'})).filter(c=>/^\d{4}-W\d{2}$/.test(c.w));
+const ciScore=c=>clamp(RQ.reduce((t,[k,,w])=>t+w*((c.a[k]||3)-1)/4,0)*100);
+const ciBand=s=>s>=80?['Thriving 🌱','You two are in a good place. Keep the small stuff going.']:s>=65?['Solid 💪','Pretty healthy, with a thing or two to tune.']:s>=50?['Wobbly 🫠','Not bad, not great. Worth a real conversation.']:s>=35?['Needs attention ⚠️','A few things are really off. Talk about them this week.']:['Rough patch 🌧️','This week was hard. Be honest with yourself about why.'];
+let RD=null;
+function relNew(){const prev=(S.checkins||[]).slice(-1)[0];RD={a:{},safe:''};drawRel()}
+function drawRel(){
+  const B=$('relB');if(!B)return;S.checkins=S.checkins||[];const n=nw(),tk=['In a relationship','Married','It’s complicated'].includes(n.status),wk=isoWeek(new Date());
+  const cis=S.checkins,last=cis[cis.length-1],doneThis=last&&last.w===wk;
+  if(!tk&&!cis.length){B.innerHTML=`<p class="sub" style="margin:0">Set “Right now” to <b>In a relationship</b>, <b>Married</b> or <b>It’s complicated</b> to unlock weekly check-ins.</p>`;return}
+  let h='';
+  if(RD){h+=`<div class="rcard">${RQ.map(([k,q])=>`<div class="rq"><p>${q}</p><div class="chips" data-rk="${k}">${RL.map((l,i)=>`<button type="button" class="chip" data-v="${i+1}" aria-pressed="${RD.a[k]===i+1}">${l}</button>`).join('')}</div></div>`).join('')}
+      <div class="rq"><p>Do you ever feel scared, controlled or unsafe with them?</p><div class="chips" data-rk="safe">${RSAFE.map(l=>`<button type="button" class="chip" data-v="${l}" aria-pressed="${RD.safe===l}">${l}</button>`).join('')}</div><p class="note" style="font-weight:400;opacity:.75;margin-top:6px">Private. Only you see this.</p></div>
+      <button class="rbtn" id="rSave"${RQ.every(([k])=>RD.a[k])&&RD.safe?'':' disabled'}>Save this week</button><button class="rghost" id="rCancel">Cancel</button></div>`;B.innerHTML=h;return}
+  if(last){const sc=ciScore(last),pv2=cis.length>1?ciScore(cis[cis.length-2]):null,dl=pv2==null?null:sc-pv2,[bn,bl]=ciBand(sc);
+    const arr=cis.slice(-10).map(ciScore),W=520,Hh=70,xs=i=>arr.length<2?W/2:i*(W-20)/(arr.length-1)+10,lo=Math.max(0,Math.min(...arr)-10),hi=Math.min(100,Math.max(...arr)+10),ys=v=>Hh-8-((v-lo)/Math.max(1,hi-lo))*(Hh-16);
+    const pts=arr.map((v,i)=>`${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(' ');
+    h+=`<div class="rsc"><b>${sc}</b><div><div class="t">${bn}</div><div class="d">${dl==null?'First check-in. Next week shows the trend.':dl>0?`▲ up ${dl} from last time`:dl<0?`▼ down ${-dl} from last time`:'Same as last time'}</div><div class="d">${esc(bl)}</div></div></div>`;
+    if(arr.length>1)h+=`<svg class="rsp" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-label="Score trend"><polyline points="${pts}" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${arr.map((v,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(v).toFixed(1)}" r="4" fill="#ffd23f"/>`).join('')}</svg>`;
+    h+=RQ.map(([k,q])=>`<div class="rbar"><span>${{comm:'Communication',time:'Time together',repair:'Making up',apprec:'Appreciation',trust:'Trust',future:'Future',happy:'Happiness'}[k]}</span><p><i style="width:${(last.a[k]-1)/4*100}%"></i></p><span>${last.a[k]}/5</span></div>`).join('');
+    if(last.safe!=='No')h+=`<div class="rsafe"><b>You said you ${last.safe==='Yes'?'feel':'sometimes feel'} scared, controlled or unsafe.</b> That matters more than any score, and it isn’t something to “improve” with tips. You deserve to feel safe. Talk to someone you trust. In India, the Women Helpline is 181 and emergencies are 112; elsewhere, call your local emergency number.</div>`;
+    else{const weak=RQ.map(([k])=>k).sort((a,b)=>last.a[a]-last.a[b]).slice(0,3).filter(k=>last.a[k]<=4);
+      if(weak.length)h+=`<h3>This week, work on</h3><ol class="rtips">${weak.map(k=>`<li>${esc(pv(RTIP[k],k+last.w))}</li>`).join('')}</ol>`;
+      if(!weak.length)h+=`<h3>This week</h3><p>Everything is 5/5. Either you’re in the honeymoon phase or you’re lying. Either way, congrats.</p>`}
+    h+=`<p class="note" style="opacity:.7;margin-top:12px">${cis.length} check-in${cis.length===1?'':'s'} · for fun and reflection, not professional advice</p>`}
+  h+=`<button class="rbtn" id="rNew">${doneThis?'Redo this week’s check-in':last?'Do this week’s check-in':'Start your first check-in'}</button>`;
+  B.innerHTML=h}
+$('relB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vib();
+  const box=b.closest('[data-rk]');if(box&&RD){const k=box.dataset.rk;if(k==='safe')RD.safe=b.dataset.v;else RD.a[k]=+b.dataset.v;box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));const sv=$('rSave');if(sv)sv.disabled=!(RQ.every(([q])=>RD.a[q])&&RD.safe);return}
+  if(b.id==='rNew'){relNew();track('checkin_start');setTimeout(()=>$('rel').scrollIntoView({behavior:'smooth'}),30);return}
+  if(b.id==='rCancel'){RD=null;drawRel();return}
+  if(b.id==='rSave'){const wk=isoWeek(new Date());S.checkins=(S.checkins||[]).filter(c=>c.w!==wk);S.checkins.push({w:wk,d:Date.now(),a:{...RD.a},safe:RD.safe});RD=null;save();track('checkin_saved');drawRel();toast('Check-in saved');sendReport()}});
 
 /* ---------- 3D story clip ---------- */
 let T3=null,C3=null,cStyle='boom',cRec=false,cBlob=null,cURL='',cExt='mp4';
@@ -1501,6 +1632,8 @@ function render(){
   sendReport();
   drawPrice();
   drawNow();
+  drawRel();
+  drawVault();
   drawLB();
 }
 $('tl').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){const x=S.exes.find(z=>z.id===r.dataset.id);if(x)startFlow(x)}});
@@ -1516,7 +1649,7 @@ $('sAdd').onclick=startNew;$('sShare').onclick=()=>{SHM={k:'xray'};openClip()};$
 $('dxs').innerHTML=['Red Flag Colorblindness','Fixer-Upper Syndrome','Situationship Frequent Flyer','Ghost Magnet','Breadcrumb Collector','Future-Fake Believer','Rebound Relay','Love-Bomb Junkie','Part-Time Detective','People-Pleaser Pro','Calendar Lover','Boomerang Heart','Escape Artist','Main Character Syndrome','Chronic Overstayer','Unsolved Mysteries','Suspiciously Healthy'].map(d=>`<span>${d}</span>`).join('');
 
 /* ---------- data ---------- */
-const backup=()=>JSON.stringify({app:'ex-ray',v:2,saved:new Date().toLocaleDateString(),profile:S.profile,exes:S.exes});
+const backup=()=>JSON.stringify({app:'ex-ray',v:2,saved:new Date().toLocaleDateString(),profile:S.profile,exes:S.exes,now:S.now,checkins:S.checkins||[]});
 $('exp').onclick=async()=>{$('dataNote').textContent=await copyT(backup())?'Backup copied. Paste it somewhere safe.':'Couldn’t copy. Try Download file.'};
 $('dl').onclick=()=>{
   const data=backup(),filename='ex-ray-backup.json';
@@ -1525,13 +1658,14 @@ $('dl').onclick=()=>{
 };
 function load(txt){
   try{const d=JSON.parse(txt);if(!d||!Array.isArray(d.exes))throw 0;
-    const p=d.profile||{},keep={sid:S.sid,share:S.share};S={...keep,v:2,profile:{alias:String(p.alias||'').slice(0,30)||genAlias(),age:pick(p.age,O.age),tone:pick(p.tone,O.tone)||'Gentle'},exes:d.exes.slice(0,60).map(cleanEx),seen:true};
+    const p=d.profile||{},keep={sid:S.sid,share:S.share,vault:S.vault,checkins:Array.isArray(d.checkins)?d.checkins:S.checkins};S={...keep,v:2,profile:{alias:String(p.alias||'').slice(0,30)||genAlias(),age:pick(p.age,O.age),tone:pick(p.tone,O.tone)||'Gentle'},exes:d.exes.slice(0,60).map(cleanEx),seen:true};
     save();cardURL='';render();$('dataNote').textContent=`Loaded ${S.exes.length} ex${S.exes.length===1?'':'es'}.`;$('imt').value='';
   }catch(e){$('dataNote').textContent='That doesn’t look like an Ex-Ray backup.'}
 }
 $('iml').onclick=()=>load($('imt').value);
 
 $('imf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(load);e.target.value=''};
+$('vGo').onclick=e=>{e.preventDefault();const b=$('vbox0');b.hidden=!b.hidden;drawVault();if(!b.hidden)setTimeout(()=>{b.scrollIntoView({behavior:'smooth',block:'center'});const i=b.querySelector('input');i&&i.focus()},50)};
 $('imf0').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{load(t);if(S.exes.length){toast(`Loaded ${S.exes.length} ex${S.exes.length===1?'':'es'}`);setTimeout(()=>openStory(),400)}else toast('That doesn’t look like an Ex-Ray backup.')});e.target.value=''};
 let armed=0;
 $('wipe').onclick=()=>{if(!armed){armed=1;$('wipe').textContent='Tap again to clear';setTimeout(()=>{armed=0;$('wipe').textContent='Clear everything'},3000);return}
@@ -1602,6 +1736,7 @@ $('jDel').onclick=async()=>{if(busy||!db||!uid)return;busy=true;try{await db.doc
 
 /* ---------- boot ---------- */
 render();
+vaultStart();addEventListener('online',()=>{if(S.vault&&S.vault.dirty)pushVault()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')vaultStart()});
 (async()=>{try{
   const use=window.claude&&window.claude.use;if(!use)return;
   use('downloads').then(n=>{dlr=n},()=>{});
