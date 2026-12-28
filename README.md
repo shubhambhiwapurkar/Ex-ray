@@ -24,3 +24,7 @@ Manual deploy from a computer: `npx wrangler deploy`
 
 - `public/index.html`: `CFG.cfToken` (Cloudflare Web Analytics token) and `CFG.umamiId` (Umami website ID).
 - Policy pages: support email (currently shows "[support email to be added]").
+
+## Domain
+
+`ex-ray.online` (registered at Hostinger, DNS on Cloudflare) serves this same site and redirects `www` to the main domain. Pushing to `main` updates both addresses.
