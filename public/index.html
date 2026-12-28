@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ex-Ray</title>
+<meta name="claude:search" content="Ex-Ray is a playful mobile web app styled like Instagram stories: you tap, or just talk, through your past relationships in about a minute and get a satirical romantic diagnosis, a love score out of 100, a Wrapped-style results story, a 3D boomerang story clip and 9:16 image to share, a right-now poll that matches a current partner against past exes or predicts the next ex, and a challenge link for friends. It has a bold red and dark look with big type, tap-only questions, a timeline, an alias-only leaderboard and data backup. Similar to Spotify Wrapped, a love-life recap or a relationship quiz.">
+<meta name="description" content="Tap through your exes in about a minute. Get a funny diagnosis, a love score out of 100 and a story worth posting. No sign-up, no real names.">
+<meta property="og:title" content="Ex-Ray: your love life, x-rayed">
+<meta property="og:description" content="Tap through your exes in a minute. Get a diagnosis, a love score and a story to post.">
+<meta property="og:image" content="https://ex-ray.shubhambhiwapurkar.workers.dev/og.png">
+<meta property="og:url" content="https://ex-ray.shubhambhiwapurkar.workers.dev/">
+<meta name="twitter:image" content="https://ex-ray.shubhambhiwapurkar.workers.dev/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e3302a">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="artifact-thumbnail" href="og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3ef,#170b0e);--ink:light-dark(#1d1013,#fbe9e5);--soft:light-dark(#6b4a4f,#c9a9a9);--card:light-dark(#fff,#251216);--line:light-dark(#f2d3cb,#3e2328);--red:light-dark(#e3302a,#b8221d);--onred:#fff4f1;--sun:#ffd23f;--blue:#3d7bf0;--hot:#ff5148;--night:#1d1013;--nink:#fbe9e5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Arial Black",sans-serif;line-height:1.05;margin:0;font-weight:800}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;font-weight:700;cursor:pointer;min-height:44px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 18px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.pri{background:var(--ink);color:var(--bg)}
+.note{font-size:13px;opacity:.78}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink);width:100%}
+label{font-weight:700;display:block;margin:14px 0 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px) 10px;background:var(--red);color:var(--onred)}
+.logo{font:800 22px Unbounded,sans-serif;letter-spacing:-.02em}
+nav button{border-color:var(--onred);background:transparent;color:var(--onred)}
+.hero{background:var(--red);color:var(--onred);padding-top:12px}
+.hero .wrap{display:grid;gap:32px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,9vw,64px)}
+.hero p{max-width:32em;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cta button{border-color:var(--onred);background:transparent;color:var(--onred)}
+.cta .big{font-size:19px;min-height:60px;padding:12px 30px;background:var(--sun);color:#1d1013;border-color:var(--sun);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.cta .big:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.trust{font-size:14px;margin-top:14px;opacity:.92}
+.chal{background:#1d1013;color:#fbe9e5;border-radius:18px;padding:14px 16px;margin-bottom:18px;font-size:16px}
+.chal b{color:var(--sun)}
+.scard{width:min(100%,320px);aspect-ratio:9/16;margin:0 auto;border-radius:28px;background:#1d1013;color:#fbe9e5;padding:24px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 0 rgba(0,0,0,.2);overflow:hidden;transform:rotate(2deg)}
+.scard .lg{font:800 18px Unbounded,sans-serif;color:#ff5148}
+.scard .big{font:800 88px/1 Unbounded,sans-serif;color:var(--sun)}
+.scard .gr{font:800 17px/1.2 Unbounded,sans-serif}
+.scard .dx{font-size:15px;line-height:1.4}
+.scard .dx b{color:#ff8a82}
+.scard .bars{display:grid;gap:6px}
+.scard .bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.scard .bars p{margin:0;height:8px;border-radius:8px;background:#3a2328;overflow:hidden}
+.scard .bars i{display:block;height:100%;background:var(--sun)}
+.scard .ft{font-size:13px;opacity:.75;display:flex;justify-content:space-between;gap:8px}
+.smp{text-align:center;margin-top:16px;font-size:13px;opacity:.85}
+</style>
+<nav><span class="logo">Ex-Ray</span><button id="navGo">Start</button></nav>
+<section class="band hero"><div class="wrap">
+  <div>
+    <div class="chal" id="chal" hidden></div>
+    <h1 id="hT">Your love life, <span style="white-space:nowrap">x-rayed.</span></h1>
+    <p id="hP">Tap through your exes in about a minute. Get a brutally funny diagnosis, a love score out of 100, and a story worth posting.</p>
+    <div class="cta"><button class="big" id="go">X-ray my exes</button><button class="talk" id="talk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>Try voice (beta)</button><button id="resume" hidden></button><button id="replay" hidden>Replay my story</button><button id="rewB" hidden></button></div>
+    <p class="trust">No sign-up · no real names · stays on your phone · 18+</p>
+    <p class="trust" style="opacity:1;font-weight:700">Seeing someone? Find out how much they match your exes.</p>
+  </div>
+  <div><div class="scard" id="heroCard"></div><p class="smp" id="heroNote">Sample result</p></div>
+</div></section>
+
+<style>
+.how .wrap{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.step{border-top:4px solid var(--red);padding-top:12px}
+.step h3{font-size:22px;margin-bottom:6px}
+.step p{margin:0;color:var(--soft)}
+.dxs{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+.dxs span{border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;background:var(--card)}
+.how h2{font-size:clamp(24px,4vw,34px);margin-top:34px}
+</style>
+<section class="band how" id="how">
+  <div class="wrap">
+    <div class="step"><h3>Tap</h3><p>About six taps per ex. Labels only, never real names.</p></div>
+    <div class="step"><h3>Reveal</h3><p>Your results play like a story: your type, your diagnosis, your score.</p></div>
+    <div class="step"><h3>Post</h3><p>Share the story card, then send friends a link to beat your score.</p></div>
+  </div>
+  <div class="wrap"><h2>Which one will you get?</h2><div class="dxs" id="dxs"></div></div>
+</section>
+
+<main id="rep" hidden>
+<style>
+#sum{background:var(--ink);color:var(--bg)}
+#sum .wrap{display:grid;gap:22px;grid-template-columns:auto minmax(0,1fr);align-items:center}
+@media(max-width:600px){#sum .wrap{grid-template-columns:minmax(0,1fr)}}
+.ring{width:min(200px,56vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p,0)*1%),color-mix(in srgb,var(--bg) 18%,transparent) 0);margin:0 auto}
+.ring div{width:76%;aspect-ratio:1;border-radius:50%;background:var(--ink);display:grid;place-items:center;align-content:center;text-align:center}
+.ring b{font:800 clamp(46px,11vw,60px)/1 Unbounded,sans-serif}
+.ring span{font-size:13px;opacity:.8}
+#sum h2{font-size:clamp(26px,5vw,42px)}
+#sum p{margin:8px 0 0;font-size:17px;opacity:.9}
+#sum .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#sum .acts button{border-color:var(--bg);background:transparent;color:var(--bg)}
+#sum .acts .go{background:var(--sun);color:#1d1013;border-color:var(--sun)}
+</style>
+<section class="band" id="sum"><div class="wrap">
+  <div class="ring" id="ring"><div><b id="scN">–</b><span>love score</span></div></div>
+  <div><h2 id="sumT"></h2><p id="sumP"></p>
+    <div class="acts"><button class="go" id="sShare">Make my 3D story clip</button><button id="sReplay">Replay</button><button id="sAdd">+ Add an ex</button><button id="sChal">Challenge a friend</button><button id="sRew"></button></div></div>
+</div></section>
+
+<style>
+#tlS h2,#dx h2,#sc h2,#pat h2,#lb h2,#deep h2,#data h2{font-size:clamp(24px,4vw,38px)}
+.sub{color:var(--soft);font-size:17px;margin:8px 0 18px;max-width:46em}
+.film{background:#1d1013;color:#fbe9e5;border-radius:22px;padding:16px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border:0;border-bottom:1px solid #3a2328;cursor:pointer;background:none;border-radius:0;color:inherit;width:100%;text-align:left;font-weight:400;min-height:54px}
+.row b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{display:block;font-size:13px;opacity:.72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;height:30px;background:#2b171b;border-radius:8px}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:6px;min-width:8px}
+.g{background:var(--blue)}.m{background:var(--sun)}.c{background:var(--hot)}
+.axis{display:flex;justify-content:space-between;margin-left:calc(8.5em + 10px);font-size:13px;opacity:.7;padding-top:8px}
+</style>
+<section class="band" id="tlS"><div class="wrap">
+  <h2>Your timeline</h2>
+  <p class="sub">Blue felt mostly good, yellow was mixed, red was chaos. Tap an ex to change or delete it.</p>
+  <div class="film"><div id="tl"></div><div class="axis" id="axis"></div></div>
+</div></section>
+
+<style>
+.tone{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);font-weight:500;padding:8px 14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.card h3{font-size:19px;margin-bottom:10px}
+.meter{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 12px}
+.meter i{display:block;height:100%;background:var(--red);border-radius:9px}
+.card .roast{font-size:17px;font-weight:500;margin:0 0 10px}
+.card .real{font-size:15px;color:var(--soft);margin:0;border-top:1px dashed var(--line);padding-top:10px}
+.card .real b{color:var(--ink)}
+.lvl{font-size:13px;color:var(--soft);display:flex;justify-content:space-between}
+.obs2{margin-top:22px;background:#1d1013;color:#fbe9e5;border-radius:22px;padding:20px;display:grid;gap:6px;max-width:760px}
+.obs2 .n{font:800 clamp(44px,11vw,68px)/1 Unbounded,sans-serif;color:var(--sun)}
+.obs2 .t{font:800 22px Unbounded,sans-serif;color:#ff8a82}
+.obs2 .m{height:12px;border-radius:9px;background:#3a2328;overflow:hidden;margin:6px 0}.obs2 .m i{display:block;height:100%;background:var(--sun)}
+.obs2 button{justify-self:start;background:var(--sun);color:#1d1013;border-color:var(--sun);margin-top:8px}
+</style>
+<section class="band" id="dx"><div class="wrap">
+  <h2 id="dxT">Diagnosis</h2>
+  <p class="sub" id="dxS"></p>
+  <div class="tone"><span class="note">Roast level</span><span class="chips" id="toneChips"></span></div>
+  <div class="cards" id="dxG"></div>
+  <div class="obs2" id="obsB"></div>
+</div></section>
+
+<style>
+#sc{border-top:2px solid var(--line)}
+.pil{max-width:760px}
+.hb{margin-bottom:10px}
+.hb div{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.hb div span:last-child{display:flex;gap:8px;align-items:center}
+.hb p{height:12px;background:var(--line);border-radius:9px;margin:4px 0 0;overflow:hidden}
+.hb p i{display:block;height:100%;border-radius:9px;background:var(--red)}
+.tag{font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px}
+.ok{background:#dfe9ff;color:#173b8a}.bad{background:#ffe0dd;color:#9c1612}.mid{background:#fff1bf;color:#5c4600}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:22px}
+.two ul{padding-left:20px;margin:8px 0 0}.two li{margin-bottom:10px}
+.two li small{display:block;color:var(--soft);font-size:14px}
+</style>
+<section class="band" id="sc"><div class="wrap">
+  <h2 id="scT">Your love score</h2>
+  <p class="sub">Five things that make or break relationships, scored from what you tapped.</p>
+  <div class="pil" id="pil"></div>
+  <div class="two">
+    <div class="card"><h3>What’s working</h3><ul id="keep"></ul></div>
+    <div class="card"><h3>What needs work</h3><ul id="fix"></ul></div>
+  </div>
+</div></section>
+
+<style>
+#now{background:var(--sun);color:#1d1013}
+#now h2{font-size:clamp(24px,4vw,38px)}
+#now .sub{color:#4a3a10}
+#now .chip{background:transparent;border-color:#1d1013;color:#1d1013}
+#now .chip[aria-pressed=true]{background:#1d1013;color:#ffd23f}
+#now h3{font-size:17px;margin:18px 0 8px}
+.nres{background:#1d1013;color:#fbe9e5;border-radius:22px;padding:20px;margin-top:20px;max-width:760px}
+.nres .k{font-weight:700;opacity:.85}
+.nres b.n{display:block;font:800 clamp(48px,12vw,76px)/1 Unbounded,sans-serif;color:var(--sun);margin:6px 0}
+.nres p{margin:8px 0 0;font-size:17px}
+.nres .q{font-size:20px;font-weight:700}
+</style>
+<section class="band" id="now"><div class="wrap">
+  <h2>Right now</h2>
+  <p class="sub">Seeing someone? Find out how much they match your exes. Single? Meet your next ex, predicted.</p>
+  <div id="nowB"></div>
+</div></section>
+
+<style>
+.three{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:16px}
+.three h3{font-size:18px;margin-bottom:12px}
+.k2 i{background:var(--blue)!important}.k3 i{background:var(--hot)!important}.k4 i{background:var(--sun)!important}
+.addd{margin-top:18px}
+</style>
+<section class="band" id="pat"><div class="wrap">
+  <h2>Your type, your wins, your mess</h2>
+  <div class="three" id="three"></div>
+  <p class="addd note" id="patNote"></p>
+</div></section>
+
+<style>
+#lb{background:var(--ink);color:var(--bg)}
+#lb .sub{color:inherit;opacity:.82}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:16px 0 12px}
+.tabs button{flex:none;border-color:var(--bg);background:transparent;color:var(--bg)}
+.tabs button[aria-pressed=true]{background:var(--sun);color:#1d1013;border-color:var(--sun)}
+.flt{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-bottom:10px}
+.lbl{display:grid;gap:8px;margin-top:10px}
+.lr{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--bg) 9%,transparent)}
+.lr .rk{font:800 20px Unbounded,sans-serif}
+.lr:nth-child(1) .rk{color:var(--sun)}
+.lr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr small{display:block;font-size:13px;opacity:.75}
+.lr .v{font:800 22px/1.1 Unbounded,sans-serif;text-align:right}
+.lr .v small{font:500 13px "DM Sans",sans-serif}
+.lr.me{outline:2px solid var(--sun)}
+.lr .x{min-height:32px;padding:2px 10px;font-size:13px;border-color:currentColor;background:transparent;color:inherit;margin-top:4px}
+.obs{display:inline-block;font-size:12px;font-weight:700;background:var(--sun);color:#1d1013;border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.join{margin-top:24px;border:2px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:20px;padding:18px}
+.join h3{font-size:18px}
+.join .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.join .go{background:var(--sun);color:#1d1013;border-color:var(--sun)}
+.join button:not(.go){border-color:var(--bg);background:transparent;color:var(--bg)}
+.join button[disabled]{opacity:.5;cursor:default}
+.empty{padding:22px 6px;text-align:center;opacity:.85}
+</style>
+<section class="band" id="lb"><div class="wrap">
+  <h2>Leaderboard</h2>
+  <p class="sub">Opt-in and anonymous. Aliases only, no real names. It shows your alias, country, optional city, age range and scores, never anyone’s ex.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Category"></div>
+  <div class="flt"><select id="fC" aria-label="Filter by country"></select><select id="fA" aria-label="Filter by age"></select></div>
+  <p class="note" id="lbNote"></p>
+  <div class="lbl" id="lbl"></div>
+  <div class="join">
+    <h3>Put your X-ray on the board</h3>
+    <div class="flt" style="margin-top:6px">
+      <div><label>Alias</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px"><b id="jN" style="font-size:17px"></b><button type="button" id="jShuf" style="border-color:var(--bg);background:transparent;color:var(--bg)">Shuffle</button></div></div>
+      <div><label for="jC">Country</label><select id="jC"></select></div>
+      <div><label for="jCity">City (optional)</label><input id="jCity" maxlength="30" placeholder="Leave blank to stay vaguer"></div>
+      <div><label for="jA">Age range</label><select id="jA"></select></div>
+    </div>
+    <div class="acts"><button class="go" id="jGo">Post my X-ray</button><button id="jDel" hidden>Take me off</button></div>
+    <p class="note" id="jNote">Anyone who opens this page can see what you post.</p>
+    <p id="mine" style="margin:12px 0 0"></p>
+  </div>
+</div></section>
+
+<style>
+#deep .dg{display:grid;gap:26px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:16px;align-items:start}
+@media(max-width:820px){#deep .dg{grid-template-columns:minmax(0,1fr)}}
+#deep ul{padding-left:20px;margin:0}#deep li{margin-bottom:10px}
+.lock{background:var(--ink);color:var(--bg);border-radius:22px;padding:20px}
+.lock h3{font-size:18px;margin-bottom:12px}
+.lock p{margin:0 0 12px}
+.lock .bl{filter:blur(5px);user-select:none}
+.price{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:18px 0 10px}
+.price b{font:800 34px Unbounded,sans-serif}
+.soon{background:var(--sun);color:#1d1013;border-color:var(--sun)}
+.soon[disabled]{cursor:default}
+.ladder{margin-top:34px}
+.ladder h3{font-size:clamp(20px,3vw,26px)}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 14px;border:2px solid var(--line);border-radius:16px;margin-bottom:8px;background:var(--card)}
+.tier b{font-size:16px}.tier small{color:var(--soft);font-size:14px;grid-column:1}
+.tier .pp{font:800 20px Unbounded,sans-serif;grid-row:1/3;grid-column:2;text-align:right}
+.tier.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.tier.on .pp{color:var(--red)}
+.tier .you{display:inline-block;font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:middle}
+.cur{max-width:320px;margin-top:14px}
+</style>
+<section class="band" id="deep"><div class="wrap">
+  <h2>Deep report with AI</h2>
+  <p class="sub">The free X-ray shows your patterns. The deep report will explain why they keep happening, one ex at a time.</p>
+  <div class="dg">
+    <div>
+      <ul>
+        <li><b>Ex-by-ex breakdown:</b> what drew you in, the moment it turned, and what to watch for next time.</li>
+        <li><b>Your attraction blueprint:</b> the traits you chase, the ones you skip, and why “your type” keeps winning.</li>
+        <li><b>Red-flag radar:</b> a personal checklist for the next first, third and tenth date.</li>
+        <li><b>30-day reset plan:</b> small weekly steps built on your weakest score.</li>
+        <li><b>Bring your own story:</b> upload your Ex-Ray backup and add notes in your own words.</li>
+      </ul>
+      <div class="price"><b id="pNow"></b><span class="note" id="pFor"></span></div>
+      <button class="soon" disabled>Coming soon</button>
+      <p class="note" style="margin-top:10px">Planned prices. One-time, no subscription. Your price is based on where you’re browsing from and is confirmed at checkout.</p>
+    </div>
+    <div class="lock" id="lock"></div>
+  </div>
+  <div class="ladder">
+    <h3>The more exes, the deeper the report</h3>
+    <p class="sub" style="margin-top:6px">Every ex gets its own breakdown, so a longer history means a longer report. Prices shown for <span id="pCountry">your country</span>.</p>
+    <div id="tiers"></div>
+  </div>
+</div></section>
+
+<style>
+#data .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#data textarea{min-height:110px;margin-top:14px}
+#data .fl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--ink);border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;background:var(--card);margin:0;position:relative}
+#data .fl input{position:absolute;opacity:0;width:1px;height:1px}
+#data .fl:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+<section class="band" id="data"><div class="wrap">
+  <h2>Your data, your call</h2>
+  <p class="sub">Back up your timeline, move it to another phone, or keep it for the deep report. Nothing leaves this device unless you copy it or post to the leaderboard.</p>
+  <div class="acts">
+    <button class="pri" id="exp">Copy backup</button>
+    <button id="dl">Download file</button>
+    <label class="fl">Import a file<input type="file" id="imf" accept=".json,application/json"></label>
+    <button id="wipe">Clear everything</button>
+  </div>
+  <textarea id="imt" placeholder="Or paste a backup here, then tap Load backup" aria-label="Paste a backup"></textarea>
+  <div class="acts"><button id="iml">Load backup</button><span class="note" id="dataNote" style="align-self:center"></span></div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--red);color:var(--onred);padding-bottom:calc(clamp(28px,4vw,64px) + env(safe-area-inset-bottom,0px))}
+footer p{max-width:44em;margin:0}
+footer .fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}
+footer .fl a{color:var(--onred);font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+</style>
+<footer class="band"><div class="wrap">
+  <p><b>Ex-Ray is satire, not a diagnosis, and it’s for adults 18+.</b> The labels are jokes; the patterns are worth a thought. We don’t collect your answers: everything stays in your browser unless you choose to post your alias and scores to the leaderboard. If a past relationship still weighs on you, a friend or a counsellor will help more than any app.</p>
+  <div class="fl"><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="contact.html">Contact</a></div>
+</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:30;background:var(--night);color:var(--nink);display:flex;flex-direction:column}
+.ov[hidden]{display:none}
+.segs{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 4px;max-width:640px;width:100%;margin:0 auto}
+.segs span{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.segs i{display:block;height:100%;width:0;background:#fff}
+.segs .done i{width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;max-width:640px;width:100%;margin:0 auto;gap:8px}
+.top .lg{font:800 16px Unbounded,sans-serif}
+.ov .ghost{border:0;background:transparent;color:inherit;padding:8px 12px;font-weight:700}
+.fbody{flex:1;overflow:auto;padding:12px max(6vw,20px) 20px;max-width:640px;width:100%;margin:0 auto}
+.fbody.anim{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(26px)}}
+.fbody h2{font-size:clamp(28px,7.5vw,40px);margin:10px 0 8px}
+.fbody .hint{opacity:.75;margin:0 0 18px;font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:2px solid rgba(255,255,255,.32);background:transparent;color:var(--nink);font-weight:500;font-size:17px;padding:10px 16px;min-height:50px}
+.opt[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1d1013;font-weight:700}
+.opt.small{font-size:15px;min-height:44px}
+.feel{display:grid;gap:12px}
+.feel .opt{border-radius:22px;min-height:92px;text-align:left;padding:16px 20px;display:grid;gap:2px}
+.feel .opt b{font:800 22px Unbounded,sans-serif}
+.feel .opt span{font-size:15px;opacity:.85}
+.feel .fg{border-color:var(--blue)}.feel .fm{border-color:var(--sun)}.feel .fc{border-color:var(--hot)}
+.feel .fg[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.feel .fc[aria-pressed=true]{background:var(--hot);color:#fff;border-color:var(--hot)}
+.yrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.yrs .opt{padding:8px 6px}
+.sea{margin-top:18px}
+.fbody h4{margin:18px 0 10px;font-size:16px}
+.fbody input,.fbody select{background:#2a171b;color:var(--nink);border-color:rgba(255,255,255,.3);margin-top:14px}
+.fbar{padding:10px max(6vw,20px) calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:space-between;max-width:640px;width:100%;margin:0 auto}
+.fbar button{border-color:rgba(255,255,255,.4);background:transparent;color:var(--nink)}
+.fbar .pri{background:var(--sun);color:#1d1013;border-color:var(--sun);flex:1;max-width:320px;margin-left:auto;font-size:17px;min-height:52px}
+.fbar .pri[disabled]{opacity:.4}
+.dev{height:16px;border-radius:999px;background:#3a2328;overflow:hidden;margin:16px 0 8px}
+.dev i{display:block;height:100%;background:var(--sun);transition:width .6s ease-out}
+.read{background:#2a171b;border-radius:18px;padding:16px;margin-top:18px;font-size:17px}
+.read b{color:var(--sun)}
+.stack{display:grid;gap:10px;margin-top:22px}
+.stack button{min-height:56px;font-size:17px;border-color:rgba(255,255,255,.4);background:transparent;color:var(--nink)}
+.stack .pri{background:var(--sun);color:#1d1013;border-color:var(--sun)}
+.del{border-color:var(--hot)!important;color:var(--hot)!important;margin-top:24px}
+.vcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border-radius:20px;border:2px solid var(--sun);background:rgba(255,210,63,.1);color:var(--nink);padding:14px 16px;margin:4px 0 20px;font-weight:500}
+.vcard b{display:block;font:800 18px Unbounded,sans-serif;color:var(--sun)}
+.vcard i{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--sun);color:#1d1013}
+.or{opacity:.6;font-size:14px;margin:0 0 12px}
+.micB{width:124px;height:124px;border-radius:50%;background:var(--sun);color:#1d1013;border:0;display:grid;place-items:center;margin:14px auto 8px;position:relative;padding:0}
+.micB.on{background:var(--hot);color:#fff}
+.micB.on::after{content:'';position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--hot);animation:pulse 1.3s ease-out infinite}
+@keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.vst{text-align:center;font-weight:700;margin:4px 0 0;min-height:1.5em}
+.trans{min-height:3.2em;font-size:19px;line-height:1.45;background:#2a171b;border-radius:16px;padding:14px;margin-top:14px}
+.trans:empty::before{content:'Your words show up here';opacity:.45}
+.trans i{opacity:.6}
+#vType{min-height:140px;font-size:18px;line-height:1.45}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chk span{border:2px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:14px;transition:background .2s}
+.chk span.got{background:var(--sun);color:#1d1013;border-color:var(--sun);font-weight:700}
+.hrows{display:grid;gap:8px}
+.hrow{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;text-align:left;border:2px solid rgba(255,255,255,.18);background:#2a171b;color:var(--nink);border-radius:14px;padding:10px 14px;font-weight:500;min-height:54px;align-items:center;width:100%}
+.hrow span:first-child{opacity:.7;font-size:14px}
+.hrow.miss{border-color:var(--sun)}.hrow.miss span:last-child{color:var(--sun);font-weight:700}
+.said{margin-top:16px;font-size:14px;opacity:.75}.said summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.cta .talk{display:inline-flex;align-items:center;gap:8px}
+</style>
+<div class="ov" id="flow" hidden role="dialog" aria-modal="true" aria-label="Add an ex">
+  <div class="segs" id="fSegs"></div>
+  <div class="top"><button class="ghost" id="fBack" aria-label="Back">Back</button><span class="lg">Ex-Ray</span><button class="ghost" id="fClose">Close</button></div>
+  <div class="fbody" id="fBody"></div>
+  <div class="fbar" id="fBar"></div>
+</div>
+
+<style>
+#story{transition:background .3s}
+#story.s-red{background:#e3302a;color:#fff4f1}
+#story.s-sun{background:#ffd23f;color:#1d1013}
+#story.s-blue{background:#2f62d8;color:#fff}
+#story.s-ink{background:#1d1013;color:#fbe9e5}
+#story.s-sun .segs span{background:rgba(0,0,0,.2)}#story.s-sun .segs i{background:#1d1013}
+#story .segs .on i{animation:fill var(--d,6s) linear forwards}
+@keyframes fill{to{width:100%}}
+#story.paused .segs .on i{animation-play-state:paused}
+.slide{flex:1;overflow:auto;display:flex;flex-direction:column;justify-content:center;padding:16px max(6vw,22px) calc(26px + env(safe-area-inset-bottom,0px));max-width:640px;width:100%;margin:0 auto;user-select:none}
+.slide.anim>*{animation:up .45s ease-out both}
+.slide.anim>*:nth-child(2){animation-delay:.12s}.slide.anim>*:nth-child(3){animation-delay:.24s}.slide.anim>*:nth-child(4){animation-delay:.36s}.slide.anim>*:nth-child(5){animation-delay:.48s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.kick{font-size:17px;font-weight:700;margin:0 0 10px;opacity:.9}
+.huge{font-size:clamp(48px,15vw,88px)}
+.slide h2{margin-bottom:10px}
+.slide p{font-size:18px;margin:8px 0}
+.slide .mid2{font-size:clamp(30px,8vw,46px)}
+.slide .sev{font:800 22px Unbounded,sans-serif;margin:6px 0 14px}
+.slide .roastq{font-size:clamp(20px,5.4vw,26px);font-weight:700;line-height:1.3;margin:10px 0 18px}
+.slide .tb{display:grid;gap:6px;margin-top:12px}
+.slide .tb .r{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.slide .tb .t{height:26px;border-radius:7px;background:rgba(255,255,255,.14);position:relative}
+.slide .tb .t span{position:absolute;top:3px;bottom:3px;border-radius:5px;min-width:8px}
+.slide .traits{display:grid;gap:12px;margin-top:16px}
+.slide .traits div{font:800 clamp(22px,6vw,30px)/1.15 Unbounded,sans-serif;display:flex;gap:12px;align-items:baseline}
+.slide .traits small{font:500 15px "DM Sans",sans-serif;opacity:.75}
+.slide .sbtn{display:grid;gap:10px;margin-top:16px}
+.slide .sbtn button{min-height:54px;font-size:17px;border-color:currentColor;background:transparent;color:inherit}
+.slide .sbtn .pri{background:var(--sun);color:#1d1013;border-color:var(--sun)}
+#story.s-sun .slide .sbtn .pri{background:#1d1013;color:#ffd23f;border-color:#1d1013}
+.slide img{width:min(62%,250px);border-radius:16px;display:block;margin:0 auto 6px;box-shadow:0 12px 0 rgba(0,0,0,.25);aspect-ratio:9/16;background:#2a171b}
+.slide .pills{display:grid;gap:8px;margin-top:14px}
+.slide .pills div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px}
+.slide .pills p{margin:0;height:10px;background:rgba(255,255,255,.22);border-radius:9px;overflow:hidden}
+.slide .pills i{display:block;height:100%;background:var(--sun)}
+.vs{background:rgba(0,0,0,.22);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:17px}
+.tapnote{font-size:13px;opacity:.7;text-align:center;margin-top:16px}
+#clipOv{z-index:35;background:#120709}
+.cwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:4px 16px;min-height:0}
+#cv3,#cVid{height:min(60vh,620px);aspect-ratio:9/16;width:auto;max-width:100%;border-radius:22px;box-shadow:0 14px 44px rgba(0,0,0,.5);background:#2a171b;display:block}
+#cVid[hidden],#cv3[hidden]{display:none}
+#cSt{min-height:1.5em;font-weight:700;margin:12px 0 0;text-align:center;padding:0 12px}
+.cstyles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 16px 0}
+.cstyles button{border:2px solid rgba(255,255,255,.35);background:transparent;color:var(--nink);font-weight:700;min-height:44px}
+.cstyles button[aria-pressed=true]{background:var(--sun);color:#1d1013;border-color:var(--sun)}
+.cstyles[hidden]{display:none}
+.slide .poll{display:grid;gap:10px;margin-top:16px}
+.slide .poll button{min-height:58px;font-size:18px;border-radius:18px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:700;text-align:left;padding:12px 18px}
+.slide .mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.slide .mini button{min-height:44px;font-size:15px;border-radius:999px;padding:7px 14px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:500}
+.slide .mini button[aria-pressed=true],.slide .poll button[aria-pressed=true]{background:#1d1013;color:#ffd23f;border-color:#1d1013}
+.slide h4{font-size:17px;margin:18px 0 4px}
+.mstrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
+.mstrip div{aspect-ratio:1;border-radius:14px;display:grid;place-items:center}
+.mstrip b{font:800 clamp(16px,4.5vw,22px) Unbounded,sans-serif}
+.slide .mini button[data-yr]{min-height:40px}
+#imgOv{z-index:40;align-items:center;justify-content:center;padding:20px;gap:14px;text-align:center}
+#imgOv img{max-height:70vh;max-width:100%;border-radius:18px}
+#imgOv p{max-width:26em;margin:0}
+#imgOv a,#imgOv button{color:#1d1013;background:var(--sun);border:0;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d1013;color:#fbe9e5;padding:12px 18px;border-radius:999px;z-index:50;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100% - 32px);text-align:center}
+.toast[hidden]{display:none}
+</style>
+<div class="ov s-red" id="story" hidden role="dialog" aria-modal="true" aria-label="Your results">
+  <div class="segs" id="sSegs"></div>
+  <div class="top"><span class="lg">Ex-Ray</span><button class="ghost" id="sClose">Close</button></div>
+  <div class="slide" id="slide"></div>
+</div>
+<div class="ov" id="clipOv" hidden role="dialog" aria-modal="true" aria-label="Make your clip">
+  <div class="top"><span class="lg">Your story clip</span><button class="ghost" id="cClose">Close</button></div>
+  <div class="cwrap"><canvas id="cv3" width="1080" height="1920"></canvas><video id="cVid" playsinline loop muted autoplay hidden></video><p id="cSt"></p></div>
+  <div class="cstyles" id="cStyles"></div>
+  <div class="fbar"><button id="cAlt">Photo instead</button><button class="pri" id="cGo">Make my clip</button></div>
+</div>
+<div class="ov" id="imgOv" hidden role="dialog" aria-modal="true" aria-label="Your story image">
+  <img id="ovImg" alt="Your Ex-Ray story card">
+  <p id="ovTxt">Press and hold the image to save it, then add it to your Instagram story.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a id="ovDl" download="ex-ray-story.png" hidden>Download image</a><button id="ovClose">Done</button></div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HOSTED=!window.claude;
+/* analytics: paste your public IDs here (safe to share) */
+const CFG={cfToken:'',umamiId:''};
+try{if(HOSTED&&location.protocol==='https:'){
+  if(CFG.cfToken){const a=document.createElement('script');a.type='module';a.defer=true;a.src='https://static.cloudflareinsights.com/beacon.min.js';a.setAttribute('data-cf-beacon',JSON.stringify({token:CFG.cfToken}));document.head.appendChild(a)}
+  if(CFG.umamiId){const u=document.createElement('script');u.defer=true;u.src='https://cloud.umami.is/script.js';u.setAttribute('data-website-id',CFG.umamiId);document.head.appendChild(u)}}}catch(e){}
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const track=(e,d)=>{try{window.umami&&window.umami.track&&window.umami.track(e,d)}catch(_){}};
+let tT;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,2600)};
+
+const DUR={'Few weeks':.5,'1–3 months':2,'3–6 months':4.5,'6–12 months':9,'1–3 years':24,'3+ years':48};
+const O={
+  age:['18–24','25–34','35–44','45–54','55+'],
+  tone:['Gentle','Brutal'],
+  dur:Object.keys(DUR),
+  met:['Dating app','Friends','Work','College / school','Instagram DMs','Family set-up','Gym','A party','Online / gaming','Known forever'],
+  vibe:['Emotionally unavailable','Love-bomber','Hot & confusing','Golden retriever','Funny','Ambitious','Workaholic','Creative / artsy','Gym rat','Older','Younger','Mysterious','Commitment-phobe','Jealous type','Therapy-speak fluent','Party animal','Homebody','Long distance','Still close to their ex','Mama’s / papa’s kid'],
+  green:['Made me laugh','Supported my goals','Good communicator','Consistent','Met the family','Made me feel safe','Taught me something','Great chemistry','Respected boundaries','Fun adventures'],
+  red:['Hot & cold texting','Never introduced me to friends','Love-bombing','Jealousy / control','Talked about their ex a lot','Didn’t want labels','Kept options open','“Not ready for a relationship”','Lied about small things','Disrespected my friends','Bad with money','I felt anxious a lot'],
+  end:['Ghosted','Faded out','Trust broke','Different futures','Long distance','Family pressure','Moved away','Just fell out of love','Still unclear'],
+  who:['I ended it','They ended it','Mutual','Nobody knows'],
+  part:['Stayed too long','Ignored my gut','Over-texted','Tried to fix them','Went cold / avoidant','Got jealous','Lost myself','Rushed it','Wasn’t ready','Did nothing wrong (honestly)'],
+  feel:['Mostly good','Mixed','Chaos'],
+  miss:['Yes','Sometimes','Not at all']
+};
+const EXL=['College crush','The situationship','The musician','The gym one','The ex-colleague','Long-distance one','The one that got away','The red flag','The rebound','Childhood sweetheart','The app match','The older one','The younger one','The first love'];
+const SEA=[['Jan–Apr',1],['May–Aug',5],['Sep–Dec',9]];
+const today=new Date(),NY=today.getFullYear(),NM=today.getMonth(),NOW=NY*12+NM;
+const AJ=['Red Flag','Hopeless','Chaotic','Healing','Lowkey','Overthinking','Golden','Ghosted','Rebound','Soft','Spicy','Dramatic','Sleepy','Secure-ish','Moonlit','Tragic','Unbothered','Clingy','Recovering','Mysterious'];
+const NO=['Ranger','Romantic','Panda','Mango','Comet','Detective','Captain','Potato','Phoenix','Samosa','Llama','Tiger','Wizard','Pigeon','Biscuit','Koala','Pilot','Otter','Cactus','Noodle'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const genAlias=()=>`${rnd(AJ)} ${rnd(NO)} ${10+Math.floor(Math.random()*90)}`;
+const cN=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.min(b,Math.max(a,v)):a};
+const clamp=n=>Math.max(0,Math.min(100,Math.round(n)));
+const pick=(v,list)=>list.includes(v)?v:'';
+const pickA=(v,list)=>Array.isArray(v)?v.filter(z=>list.includes(z)):[];
+const cleanEx=(x,i)=>({id:String(x.id||('i'+i+Date.now().toString(36))).slice(0,24),name:String(x.name||`Ex number ${i+1}`).slice(0,28),
+  y:Math.min(NY,Math.max(NY-60,parseInt(x.y)||NY)),mo:Math.min(11,Math.max(0,parseInt(x.mo)||0)),dur:pick(x.dur,O.dur)||'3–6 months',
+  met:pick(x.met,O.met),vibe:pickA(x.vibe,O.vibe),green:pickA(x.green,O.green),red:pickA(x.red,O.red),end:pick(x.end,O.end),who:pick(x.who,O.who),
+  part:pickA(x.part,O.part),feel:pick(x.feel,O.feel)||'Mixed',miss:pick(x.miss,O.miss)});
+
+/* storage */
+const KEY='exray.v2',FKEY='exray.flow';
+const fresh=()=>({v:2,profile:{alias:genAlias(),age:'',tone:'Gentle'},exes:[],seen:false});
+let S=null,F=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.exes)){
+  S=fresh();
+  try{const o=JSON.parse(localStorage.getItem('exray.v1'));if(o&&!o.demo&&Array.isArray(o.exes)&&o.exes.length){S.exes=o.exes.map(cleanEx);S.profile.alias=String(o.profile?.alias||S.profile.alias).slice(0,30);S.profile.tone=pick(o.profile?.tone,O.tone)||'Gentle';S.profile.age=pick(o.profile?.age,O.age)}}catch(e){}
+}
+S.exes=S.exes.map(cleanEx);S.profile=S.profile||{};S.profile.alias=S.profile.alias||genAlias();S.profile.tone=pick(S.profile.tone,O.tone)||'Gentle';
+try{F=JSON.parse(localStorage.getItem(FKEY))}catch(e){}
+if(F&&!(F.ex&&Array.isArray(F.steps)))F=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const saveF=()=>{try{F?localStorage.setItem(FKEY,JSON.stringify(F)):localStorage.removeItem(FKEY)}catch(e){}};
+save();
+
+/* challenge link */
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+let CH=null;
+try{const c=new URLSearchParams(location.search).get('c');if(c){const d=JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g,'+').replace(/_/g,'/')))));CH={a:String(d.a||'A friend').slice(0,30),s:cN(d.s,0,100),d:String(d.d||'').slice(0,50),n:cN(d.n,0,99)}}}catch(e){CH=null}
+
+/* analysis */
+const st=x=>x.y*12+x.mo, en=x=>Math.min(NOW,st(x)+(DUR[x.dur]||3));
+const fmtM=m=>{m=Math.round(m);const y=Math.floor(m/12),r=m%12;return y?`${y} yr${y>1?'s':''}${r?` ${r} mo`:''}`:`${Math.max(r,1)} mo`};
+const sorted=()=>[...S.exes].sort((a,b)=>st(a)-st(b));
+const has=(x,k,v)=>Array.isArray(x[k])?x[k].includes(v):x[k]===v;
+const cnt=(k,v)=>S.exes.filter(x=>has(x,k,v)).length;
+const tally=k=>{const t={};S.exes.forEach(x=>[].concat(x[k]||[]).forEach(v=>{if(v)t[v]=(t[v]||0)+1}));return Object.entries(t).sort((a,b)=>b[1]-a[1])};
+const cls=f=>f==='Mostly good'?'g':f==='Chaos'?'c':'m';
+const colr=f=>f==='Mostly good'?'var(--blue)':f==='Chaos'?'var(--hot)':'var(--sun)';
+const totalM=()=>S.exes.reduce((t,x)=>t+(en(x)-st(x)),0);
+
+function diagnose(){
+  const N=S.exes.length;if(!N)return[];
+  const xs=sorted(),pct=n=>Math.min(100,Math.round(n/N*100));
+  let reb=0;for(let i=1;i<xs.length;i++)if(st(xs[i])-en(xs[i-1])<2)reb++;
+  const top=tally('vibe')[0];
+  const D=[
+    {n:'Red Flag Colorblindness',s:Math.min(100,Math.round(S.exes.reduce((t,x)=>t+(x.red||[]).length,0)/N/3*100)),r:['You see red flags and think they’re part of the decor.','You don’t see red flags. You see a carnival and buy a ticket.'],t:'Pick your two real dealbreakers before the next first date, not on date ten.'},
+    {n:'Fixer-Upper Syndrome',s:pct(cnt('part','Tried to fix them')+cnt('vibe','Emotionally unavailable')*.6),r:['You don’t date people, you adopt renovation projects.','You keep applying for the unpaid role of their therapist.'],t:'Date who someone is today, not who they could become with your help.'},
+    {n:'Situationship Frequent Flyer',s:pct(S.exes.filter(x=>(DUR[x.dur]||3)<=2||has(x,'red','Didn’t want labels')).length),r:['Your relationships come with a free trial and no subscription.','Label-free since forever. Gold member at Almost Relationship Inc.'],t:'Ask “what is this?” by month two. The answer is information, not drama.'},
+    {n:'Chronic Overstayer',s:pct(cnt('part','Stayed too long')+S.exes.filter(x=>(DUR[x.dur]||0)>=24&&x.feel!=='Mostly good').length*.5),r:['You stay for the credits, the bloopers and the post-credit scene.','You’d stay in a burning building if it had good memories.'],t:'If you’ve been waiting for it to get better for three months, that is the answer.'},
+    {n:'Ghost Magnet',s:pct(cnt('end','Ghosted')+cnt('end','Faded out')),r:['People around you have a habit of turning invisible.','You could open a haunted house with your exes.'],t:'Fades usually start with mixed signals early. Consistency on day 5 predicts day 50.'},
+    {n:'Rebound Relay',s:N>1?Math.round(reb/(N-1)*100):0,r:['You don’t heal, you pass the baton.','Your love life has no gaps. Your healing has no plan.'],t:'A few single months between people is where you learn what you actually want.'},
+    {n:'Love-Bomb Junkie',s:pct(S.exes.filter(x=>has(x,'vibe','Love-bomber')||has(x,'red','Love-bombing')).length),r:['You love a big opening. The fireworks just never get a sequel.','“Good morning beautiful” on day two and you’re naming the kids.'],t:'Intensity isn’t intimacy. Watch what is still the same after month three.'},
+    {n:'Chronic “Typing…” Watcher',s:pct(S.exes.filter(x=>has(x,'part','Over-texted')||has(x,'red','I felt anxious a lot')||has(x,'red','Hot & cold texting')).length*.8),r:['You’ve drafted more “just checking in” texts than work emails.','Your screen time is mostly staring at “typing…”.'],t:'If someone keeps you guessing, the guessing is the relationship. You can opt out.'},
+    {n:'Escape Artist',s:pct(S.exes.filter(x=>has(x,'part','Went cold / avoidant')||(x.who==='I ended it'&&(DUR[x.dur]||0)<=4.5)).length),r:['When it gets real, you get running shoes.','Speedrun champion of emotional exits.'],t:'Notice the moment you want to bolt. Saying “I’m scared” beats disappearing.'},
+    {n:'Main Character Syndrome',s:pct(cnt('part','Did nothing wrong (honestly)')),r:['By your account, you did nothing wrong. Iconic.','Zero accountability, full plot armour.'],t:'Even good exits teach something. Name one thing you’d do differently.'},
+    {n:'Chaos Collector',s:pct(cnt('feel','Chaos')*.9),r:['Calm feels suspicious to you. Chaos feels like home.','You don’t want peace. You want plot.'],t:'Boring and safe are not the same thing. Give steady a real chance.'}
+  ];
+  if(top&&N>=2&&top[1]/N>=.6)D.push({n:'Same Person, New Name',s:Math.round(top[1]/N*100),r:[`You have a type, and the type is “${top[0]}”.`,`Different face, same “${top[0]}”. Your heart runs a franchise.`],t:'Your type feels like chemistry because it feels familiar. Familiar isn’t the same as good for you.'});
+  const out=D.filter(d=>d.s>=30).sort((a,b)=>b.s-a.s).slice(0,6);
+  return out.length?out:[{n:'Suspiciously Healthy',s:12,r:['Honestly? Pretty healthy. Annoying, but healthy.','No juicy patterns. Boring. Respect.'],t:'Keep doing what works: noticing early and leaving kindly.'}];
+}
+function score(){
+  const N=S.exes.length;if(!N)return null;
+  const avg=k=>S.exes.reduce((t,x)=>t+(x[k]||[]).length,0)/N;
+  const xs=sorted();let reb=0;for(let i=1;i<xs.length;i++)if(st(xs[i])-en(xs[i-1])<2)reb++;
+  const det=S.exes.filter(x=>(x.part||[]).length).length;
+  const dnw=cnt('part','Did nothing wrong (honestly)');
+  const own=S.exes.filter(x=>(x.part||[]).some(p=>p!=='Did nothing wrong (honestly)')).length;
+  const messy=['Ghosted','Faded out','Trust broke','Still unclear'].reduce((t,v)=>t+cnt('end',v),0);
+  const P=[
+    {n:'Picking people',s:clamp(80-avg('red')*20+avg('green')*7),good:'You pick people with real green flags.',bad:'Too many red flags get past the first few dates.',tip:'Write down two dealbreakers and check them by date three.'},
+    {n:'How it felt',s:clamp((cnt('feel','Mostly good')*100+cnt('feel','Mixed')*50)/N),good:'Most of your relationships felt good while they lasted.',bad:'Too many of your relationships felt like chaos.',tip:'Calm can feel boring at first. Give a steady person a fair chance.'},
+    {n:'Owning your part',s:det?clamp(own/det*100-dnw/N*40):55,good:'You see your own part in things. That’s rare.',bad:'You rarely see your own part in how things went.',tip:'After each breakup, name one thing you would do differently.'},
+    {n:'Healing time',s:N>1?clamp(100-reb/(N-1)*100):75,good:'You give yourself time between people.',bad:'You go from one person to the next very fast.',tip:'Try a few single months before the next one.'},
+    {n:'Clean endings',s:clamp(100-messy/N*80-cnt('part','Stayed too long')/N*30),good:'Your endings are mostly clear and grown-up.',bad:'Your endings are often messy or never really explained.',tip:'Closure is a conversation, not a mystery. Ask for it, or give it.'}
+  ];
+  const total=Math.round(P.reduce((t,p)=>t+p.s,0)/P.length);
+  const g=total>=80?'A · Emotionally employed':total>=65?'B · Learning fast':total>=50?'C · Work in progress':total>=35?'D · Plot-twist magnet':'F · Main character of a K-drama';
+  return {P,total,g};
+}
+const devPct=()=>{const N=S.exes.length;const b=[0,40,65,85,100][Math.min(N,4)];return Math.min(100,b+S.exes.filter(x=>x.vibe.length||x.red.length||x.part.length).length*5)};
+
+/* ---------- flow ---------- */
+const QUICK=['name','when','dur','feel','end','who','gate'],DETAIL=['met','vibe','red','green','part'];
+const Q={
+  name:{t:'Who are we x-raying?',h:'Pick a label. No real names, ever.'},
+  when:{t:'When did it start?',h:'Roughly is fine.'},
+  dur:{t:'How long did it last?',o:'dur',one:1},
+  feel:{t:'Mostly, it felt…'},
+  end:{t:'How did it end?',o:'end',one:1},
+  who:{t:'Who called it?',o:'who',one:1},
+  met:{t:'Where did you meet?',o:'met',one:1,skip:1},
+  vibe:{t:'Their vibe',h:'Tap all that fit.',o:'vibe'},
+  red:{t:'Red flags you noticed (or ignored)',h:'Tap all that fit.',o:'red'},
+  green:{t:'Anything good?',h:'Green flags count too.',o:'green'},
+  part:{t:'Your part in it',h:'Be honest. Nobody’s watching.',o:'part'}
+};
+const blank=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:'',y:null,mo:null,dur:'',met:'',vibe:[],green:[],red:[],end:'',who:'',part:[],feel:'',miss:''});
+let custom=false,advT;
+function startFlow(ex,voice){
+  if(voice){if(!F||F.edit||F.steps[F.i]==='saved')F={edit:0,ex:blank(),steps:[],i:0};F.voice=1;F.steps=['voice','heard'];F.i=0;vReset()}
+  else if(ex){F={edit:1,ex:JSON.parse(JSON.stringify(ex)),steps:[...QUICK.filter(k=>k!=='gate'),...DETAIL,'saved'],i:0}}
+  else if(!F||F.edit){F={edit:0,ex:blank(),steps:[...QUICK],i:0}}
+  custom=F.ex.name&&!EXL.includes(F.ex.name);
+  track(ex?'edit_start':'flow_start');
+  $('flow').hidden=false;document.body.style.overflow='hidden';drawF();
+}
+const upsert=()=>{const x=F.ex;if(!x.dur||!x.feel||x.y==null)return;const c=cleanEx({...x,name:x.name||`Ex number ${S.exes.length+1}`},S.exes.length);const i=S.exes.findIndex(e=>e.id===c.id);if(i>-1)S.exes[i]=c;else{S.exes.push(c);track('ex_saved',{n:S.exes.length})}save()};
+function go(d){
+  clearTimeout(advT);
+  const k=F.steps[F.i];
+  if(d>0&&(k==='who'||F.edit||F.voice||DETAIL.includes(k)))upsert();
+  F.i=Math.max(0,Math.min(F.steps.length-1,F.i+d));
+  saveF();drawF();
+}
+const auto=()=>{clearTimeout(advT);advT=setTimeout(()=>go(1),230)};
+function segs(){
+  const qs=F.steps.filter(k=>!['gate','saved','voice','heard'].includes(k)),k=F.steps[F.i];
+  const cur=['gate','saved','heard'].includes(k)?qs.length:k==='voice'?-1:qs.indexOf(k);
+  return qs.map((_,i)=>`<span class="${i<cur?'done':i===cur?'done':''}"><i></i></span>`).join('');
+}
+const optB=(v,on,cl='opt')=>`<button type="button" class="${cl}" data-v="${esc(v)}" aria-pressed="${!!on}">${esc(v)}</button>`;
+function drawF(){
+  const k=F.steps[F.i],x=F.ex,B=$('fBody'),q=Q[k]||{};
+  $('fSegs').innerHTML=segs();
+  $('fBack').style.visibility=F.i>0&&k!=='saved'?'visible':'hidden';
+  let h='',bar='';
+  if(q.t)h+=`<h2>${esc(q.t)}</h2>${q.h?`<p class="hint">${esc(q.h)}</p>`:''}`;
+  if(k==='name'){
+    if(!F.edit&&!F.voice)h+=`<button class="vcard" id="vGo"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></i><span><b>Try voice (beta)</b>Say it like you’d tell a friend. We’ll fill in what we catch.</span></button><p class="or">Or tap a label</p>`;
+    h+=`<div class="opts" data-k="name">${EXL.map(l=>optB(l,x.name===l)).join('')}${optB('Something else',custom)}</div>`;
+    if(custom)h+=`<input id="cName" maxlength="28" placeholder="A label, not their name" value="${esc(x.name)}" autocomplete="off">`;
+    if(F.edit)h+=`<button class="del" id="fDel">Delete this ex</button>`;
+    bar=custom||F.edit?`<button class="pri" id="fNext"${x.name.trim()?'':' disabled'}>Next</button>`:'';
+  }
+  if(k==='when'){
+    const yrs=Array.from({length:15},(_,i)=>NY-i);
+    h+=`<div class="yrs" data-k="y">${yrs.map(y=>optB(y,x.y===y)).join('')}</div>`;
+    h+=`<select id="yOld" aria-label="Earlier year"><option value="">Earlier than ${NY-14}…</option>${Array.from({length:45},(_,i)=>NY-15-i).map(y=>`<option${x.y===y?' selected':''}>${y}</option>`).join('')}</select>`;
+    h+=`<h4>Which part of the year?</h4><div class="opts sea" data-k="mo">${SEA.map(([l,m])=>`<button type="button" class="opt" data-v="${m}" aria-pressed="${x.mo===m}">${l}</button>`).join('')}</div>`;
+    bar=F.edit?`<button class="pri" id="fNext"${x.y!=null&&x.mo!=null?'':' disabled'}>Next</button>`:'';
+  }
+  if(q.one){h+=`<div class="opts" data-k="${k}">${O[q.o].map(v=>optB(v,x[k]===v)).join('')}</div>`;bar=(q.skip||F.edit)?`<button id="fSkip">${F.edit?'Next':'Skip'}</button>`:''}
+  if(k==='feel'){h+=`<div class="feel" data-k="feel">${[['Mostly good','Good memories, mostly','fg'],['Mixed','Some good, some ugh','fm'],['Chaos','A rollercoaster with no seatbelt','fc']].map(([v,d,c])=>`<button type="button" class="opt ${c}" data-v="${v}" aria-pressed="${x.feel===v}"><b>${v}</b><span>${d}</span></button>`).join('')}</div>`;bar=F.edit?`<button class="pri" id="fNext">Next</button>`:''}
+  if(DETAIL.includes(k)&&!q.one){h+=`<div class="opts" data-k="${k}" data-m="1">${O[q.o].map(v=>optB(v,x[k].includes(v),'opt small')).join('')}</div>`;const n=x[k].length;bar=`<button id="fSkip">Skip</button><button class="pri" id="fNext">${n?`Next · ${n} picked`:'Next'}</button>`}
+  if(k==='voice'){
+    h+=`<h2>Tell me about them</h2><p class="hint">When it started, how long it lasted, how it felt, how it ended. Any order.</p>`;
+    if(!vNoSR)h+=`<button class="micB${recOn?' on':''}" id="micB" aria-label="${recOn?'Stop listening':'Start talking'}"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg></button><p class="vst" id="vSt"></p><div class="trans" id="vTxt"></div>`;
+    else h+=`<p class="hint" style="margin-bottom:10px">${vMsg?esc(vMsg)+' ':''}Tap the mic on your keyboard and just talk, or type.</p><textarea id="vType" placeholder="We met on Hinge in March 2021, dated about two years. Mostly good, but she ghosted me." aria-label="Tell me about them">${esc(vTyped)}</textarea>`;
+    h+=`<div class="chk" id="vChk"></div>${vNoSR?'':`<p class="note" style="opacity:.75;margin-top:14px">Try: “We met on Hinge in March 2021 and dated about two years. Mostly good, but she ghosted me.”</p>`}<p class="note" style="opacity:.6;margin-top:6px">We don’t keep what you say, only the answers it turns into. Labels, not names.</p>`;
+    bar=`<button id="vTap">Use taps</button><button class="pri" id="vDone">Done</button>`;
+  }
+  if(k==='heard'){
+    const rows=HR.map(([key,lab,fn,req])=>{const v=fn(x);if(!v&&!req)return'';return `<button class="hrow${v?'':' miss'}" data-row="${key}"><span>${lab}</span><span>${v?esc(v):'Tap to add'}</span></button>`}).join('');
+    const hasD=x.vibe.length||x.red.length||x.green.length||x.part.length;
+    h+=`<h2>Here’s what I got</h2><p class="hint">Tap anything to fix it. Yellow ones still need an answer.</p><div class="hrows">${rows}</div>${hasD?'':`<div class="stack" style="margin-top:12px"><button id="hMore">Add their vibe, flags and your part</button></div>`}${vLast?`<details class="said"><summary>What you said</summary><p>${esc(vLast)}</p></details>`:''}`;
+    bar=`<button id="hAgain">Talk again</button><button class="pri" id="hOk">${HREQ.some(r=>!r(x))?'Next':'Looks right'}</button>`;
+  }
+  if(k==='gate'){
+    const N=S.exes.length;
+    h+=`<h2>${esc(x.name)} is logged.</h2><p class="hint">Want a sharper diagnosis? Four more tap-only screens: their vibe, red flags, green flags and your part.</p>
+      <div class="dev" aria-hidden="true"><i style="width:${devPct()}%"></i></div><p class="note" style="opacity:.8">X-ray ${devPct()}% developed</p>
+      <div class="stack"><button class="pri" id="gDet">Add the juicy details</button><button id="gSkip">Skip for now</button></div>`;
+  }
+  if(k==='saved'){
+    const N=S.exes.length,d=diagnose()[0],p=devPct();
+    h+=`<h2>${F.edit?'Saved.':`Ex number ${N} logged.`}</h2><p class="hint">${p<100?'Every ex sharpens the picture.':'Your X-ray is fully developed.'}</p>
+      <div class="dev" aria-hidden="true"><i style="width:${p}%"></i></div><p class="note" style="opacity:.8">X-ray ${p}% developed</p>
+      ${d&&!F.edit?`<div class="read">Early read: you might have <b>${esc(d.n)}</b>.</div>`:''}
+      <div class="stack">${N<3&&!F.edit?`<button class="pri" id="sMore">Add another ex</button><button id="sRes">Show my results</button>`:`<button class="pri" id="sRes">Show my results</button><button id="sMore">Add another ex</button>`}</div>`;
+  }
+  B.innerHTML=h;$('fBar').innerHTML=bar;$('fBar').hidden=!bar;
+  B.classList.remove('anim');void B.offsetWidth;B.classList.add('anim');B.scrollTop=0;
+  const ci=$('cName');if(ci&&!x.name)ci.focus();
+  if(k==='voice')vUpd();
+}
+function closeFlow(){clearTimeout(advT);stopRec(false);if(F&&(F.edit||F.steps.includes('gate')&&F.i>=F.steps.indexOf('gate')))upsert();$('flow').hidden=true;document.body.style.overflow='';if(F&&(F.edit||F.steps[F.i]==='saved'))F=null;saveF();render()}
+$('fBody').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const box=b.closest('[data-k]'),x=F.ex;
+  if(box){
+    const k=box.dataset.k,v=b.dataset.v;vib();
+    if(k==='name'){if(v==='Something else'){custom=true;x.name=EXL.includes(x.name)?'':x.name;drawF();return}custom=false;x.name=v;box.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));if(!F.edit)auto();else drawF();return}
+    if(k==='y'){x.y=+v;$('yOld').value='';if(x.y===NY&&x.mo!=null&&x.mo>NM)x.mo=null}
+    else if(k==='mo'){x.mo=+v;if(x.y===NY&&x.mo>NM)x.mo=Math.max(0,NM)}
+    else if(box.dataset.m){x[k]=x[k].includes(v)?x[k].filter(z=>z!==v):[...x[k],v];b.setAttribute('aria-pressed',x[k].includes(v));const n=x[k].length;$('fNext').textContent=n?`Next · ${n} picked`:'Next';return}
+    else{x[k]=v}
+    box.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',(k==='y'?x.y:k==='mo'?x.mo:x[k])==o.dataset.v));
+    if(k==='y'||k==='mo'){if(x.y!=null&&x.mo!=null&&!F.edit)auto();else if(F.edit)drawF();return}
+    if(!F.edit)auto();return;
+  }
+  if(b.id==='vGo'){F.voice=1;F.steps=['voice','heard'];F.i=0;vReset();saveF();drawF();track('voice_start');startRec();return}
+  if(b.id==='micB'){recOn?stopRec(false):startRec();return}
+  const row=b.dataset.row;if(row){stopRec(false);F.steps.splice(F.i+1,0,row==='when'?'when':row,'heard');go(1);return}
+  if(b.id==='hMore'){F.steps.splice(F.i+1,0,...DETAIL,'heard');go(1);return}
+  if(b.id==='gDet'){F.steps.splice(F.i+1,0,...DETAIL,'saved');go(1);track('details_yes')}
+  if(b.id==='gSkip'){F.steps.push('saved');go(1);track('details_skip')}
+  if(b.id==='sMore'){F=null;saveF();startFlow();track('add_another')}
+  if(b.id==='sRes'){F=null;saveF();$('flow').hidden=true;openStory()}
+  if(b.id==='fDel'){S.exes=S.exes.filter(z=>z.id!==F.ex.id);save();F=null;saveF();closeFlow();toast('Deleted')}
+});
+$('fBody').addEventListener('input',e=>{const t=e.target;if(t.id==='vType'){vTyped=t.value;vUpd();return}if(t.id==='cName'){F.ex.name=t.value.slice(0,28);const n=$('fNext');if(n)n.disabled=!t.value.trim();saveF()}});
+$('fBody').addEventListener('change',e=>{const t=e.target;if(t.id==='yOld'&&t.value){F.ex.y=+t.value;$('fBody').querySelectorAll('[data-k=y] .opt').forEach(o=>o.setAttribute('aria-pressed','false'));if(F.ex.mo!=null&&!F.edit)auto();else if(F.edit)drawF()}});
+$('fBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cName'&&F.ex.name.trim())go(1)});
+$('fBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;vib();
+  if(b.id==='vDone'){if(recOn)stopRec(true);else finishVoice();return}
+  if(b.id==='vTap'){stopRec(false);F.voice=0;F.steps=[...QUICK];F.i=0;saveF();drawF();return}
+  if(b.id==='hAgain'){vReset();F.i=F.steps.lastIndexOf('voice');if(F.i<0){F.steps.unshift('voice');F.i=0}saveF();drawF();startRec();return}
+  if(b.id==='hOk'){confirmHeard();return}if(b.id==='fNext'||b.id==='fSkip'){if(F.steps[F.i]==='name'&&!F.ex.name.trim())return;go(1)}});
+$('fBack').onclick=()=>go(-1);
+$('fClose').onclick=closeFlow;
+
+
+/* ---------- voice ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,recOn=false,vFinal='',vInt='',vTyped='',vLast='',vSilT=0,vIdleT=0,vNoSR=!SR,vMsg='';
+const vText=()=>(vNoSR?vTyped:(vFinal+' '+vInt)).trim();
+function vReset(){vFinal='';vInt='';vTyped='';clearTimeout(vSilT);clearTimeout(vIdleT)}
+const vLang=()=>{const l=navigator.language||'en-US';if(typeof REG!=='undefined'&&REG==='IN')return 'en-IN';return /^en/i.test(l)?l:'en-US'};
+function startRec(){
+  if(vNoSR){drawF();const ta=$('vType');if(ta)ta.focus();return}
+  vMsg='';
+  try{rec=new SR();rec.lang=vLang();rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1}catch(e){vNoSR=true;vMsg='Voice isn’t available in this browser.';drawF();return}
+  rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)vFinal+=r[0].transcript.trim()+'. ';else it+=r[0].transcript}vInt=it;vUpd();armSil()};
+  rec.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){recOn=false;vNoSR=true;vMsg=e.error==='audio-capture'?'No microphone found.':'The microphone is blocked here.';track('voice_blocked');drawF();const ta=$('vType');if(ta)ta.focus()}};
+  rec.onend=()=>{if(recOn){try{rec.start()}catch(e){recOn=false;vUpd()}}else vUpd()};
+  recOn=true;
+  try{rec.start()}catch(e){recOn=false;vNoSR=true;vMsg='';drawF();return}
+  vib();vUpd();armSil();
+  clearTimeout(vIdleT);vIdleT=setTimeout(()=>{if(recOn&&!vText()){stopRec(false);$('vSt')&&($('vSt').textContent='Didn’t catch that. Tap the mic and try again.')}},10000);
+}
+function stopRec(fin){const was=recOn;recOn=false;clearTimeout(vSilT);try{rec&&was&&rec.stop()}catch(e){}vUpd();if(fin)setTimeout(finishVoice,400)}
+function armSil(){clearTimeout(vSilT);const t=vText();if(!t)return;const p=parseVoice(t),all=HREQ.every(r=>r({...F.ex,...p}));vSilT=setTimeout(()=>{if(recOn)stopRec(true)},all?2200:6000)}
+function vUpd(){
+  if(!F||F.steps[F.i]!=='voice')return;
+  const t=vText(),p=parseVoice(t),x={...F.ex,...p};
+  const mb=$('micB');if(mb){mb.classList.toggle('on',recOn);mb.setAttribute('aria-label',recOn?'Stop listening':'Start talking')}
+  const st=$('vSt');if(st)st.textContent=recOn?(t?'Listening… keep going':'Listening… start talking'):(t?'Tap Done, or the mic to add more':'Tap the mic and start talking');
+  const tx=$('vTxt');if(tx)tx.innerHTML=esc(vFinal)+(vInt?`<i>${esc(vInt)}</i>`:'');
+  const ch=$('vChk');if(ch)ch.innerHTML=[['When',x.y!=null],['How long',!!x.dur],['How it felt',!!x.feel],['How it ended',!!x.end],['Who called it',!!x.who]].map(([l,g])=>`<span class="${g?'got':''}">${g?'✓ ':''}${l}</span>`).join('');
+}
+function finishVoice(){
+  const t=vText();
+  if(!t){const st=$('vSt');if(st)st.textContent='Nothing yet. Tap the mic and talk.';else toast('Say or type a little about them first.');return}
+  vLast=t;const p=parseVoice(t),x=F.ex;
+  for(const k of Object.keys(p)){if(Array.isArray(p[k]))x[k]=[...new Set([...(x[k]||[]),...p[k]])];else if(p[k]!==undefined&&p[k]!==null&&p[k]!=='')x[k]=p[k]}
+  track('voice_parsed');
+  F.i=F.steps.indexOf('heard');if(F.i<0){F.steps.push('heard');F.i=F.steps.length-1}
+  saveF();drawF();
+}
+const HREQ=[x=>x.y!=null,x=>!!x.dur,x=>!!x.feel,x=>!!x.end,x=>!!x.who];
+const seaL=m=>{const s=SEA.find(z=>z[1]===m);return s?s[0]+' ':''};
+const HR=[['name','Label',x=>x.name,1],['when','Started',x=>x.y!=null?seaL(x.mo)+x.y:'',1],['dur','Lasted',x=>x.dur,1],['feel','Felt',x=>x.feel,1],['end','Ended',x=>x.end,1],['who','Who called it',x=>x.who,1],
+  ['met','Met',x=>x.met,0],['vibe','Their vibe',x=>x.vibe.join(', '),0],['red','Red flags',x=>x.red.join(', '),0],['green','Green flags',x=>x.green.join(', '),0],['part','Your part',x=>x.part.join(', '),0]];
+function confirmHeard(){
+  const x=F.ex;
+  if(x.y!=null&&x.mo==null)x.mo=x.y===NY?Math.min(5,Math.max(0,NM)):5;
+  if(!x.name)x.name=`Ex number ${S.exes.filter(e=>e.id!==x.id).length+1}`;
+  const miss=['when','dur','feel','end','who'].filter(k=>k==='when'?x.y==null:!x[k]);
+  const hasD=x.vibe.length||x.red.length||x.green.length||x.part.length;
+  F.steps=F.steps.slice(0,F.i+1).concat(miss,hasD?['saved']:['gate']);
+  S.lastVoice=1;save();upsert();go(1);
+}
+/* speech → answers, all on the device */
+const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,eighteen:18,twenty:20,couple:2,'couple of':2,few:3,several:4,ek:1,do:2,teen:3,char:4,chaar:4,paanch:5,saat:7};
+const MON={january:0,jan:0,february:1,feb:1,march:2,mar:2,april:3,apr:3,may:4,june:5,jun:5,july:6,jul:6,august:7,aug:7,september:8,sep:8,sept:8,october:9,oct:9,november:10,nov:10,december:11,dec:11};
+const bucket=m=>m<1?'Few weeks':m<=3?'1–3 months':m<=6?'3–6 months':m<=12?'6–12 months':m<=36?'1–3 years':'3+ years';
+const seaOf=m=>m<=3?1:m<=7?5:9;
+const R_LABEL=[[/situationship/,'The situationship'],[/first (love|boyfriend|girlfriend|relationship|bf|gf)/,'The first love'],[/rebound/,'The rebound'],[/childhood|school sweetheart|since school/,'Childhood sweetheart'],[/one that got away/,'The one that got away'],[/colleague|co ?worker|office|at work|from work/,'The ex-colleague'],[/long distance|\bldr\b/,'Long-distance one'],[/\bgym\b/,'The gym one'],[/musician|guitar|band|singer|rapper|drummer/,'The musician'],[/hinge|tinder|bumble|dating app|on an app|on the app/,'The app match'],[/\bolder\b/,'The older one'],[/\byounger\b/,'The younger one'],[/toxic|red flag/,'The red flag'],[/college|university|\buni\b|campus/,'College crush']];
+const R_MET=[[/hinge|tinder|bumble|dating app|on an app|on the app|online dating|aisle|okcupid/,'Dating app'],[/instagram|\binsta\b|\bdms?\b|slid into/,'Instagram DMs'],[/colleague|co ?worker|office|at work|from work|same company/,'Work'],[/college|university|\buni\b|school|campus|class/,'College / school'],[/through (a |my |mutual )?friends?|friend of a friend|mutual friend|friend introduced|best friend s/,'Friends'],[/arranged|parents (set|introduced|found)|family (set|introduced)|rishta|matrimon/,'Family set-up'],[/\bgym\b/,'Gym'],[/party|club|wedding|concert|festival|\bbar\b/,'A party'],[/gaming|discord|\bgame\b|online/,'Online / gaming'],[/childhood|known (each other|them|him|her) (forever|since)|neighbou?r/,'Known forever']];
+const R_VIBE=[[/emotionally unavailable|unavailable|closed off|cold person|never opened up/,'Emotionally unavailable'],[/love ?bomb|too intense|moved too fast|came on (too )?strong/,'Love-bomber'],[/hot and cold|mixed signals|confusing/,'Hot & confusing'],[/golden retriever|so sweet|puppy/,'Golden retriever'],[/funny|hilarious|made me laugh/,'Funny'],[/ambitious|driven/,'Ambitious'],[/workaholic|always (busy|working)|work first/,'Workaholic'],[/artist|artsy|creative|musician|painter|writer|poet|singer/,'Creative / artsy'],[/\bgym\b|gym rat|fitness/,'Gym rat'],[/\bolder\b/,'Older'],[/\byounger\b/,'Younger'],[/mysterious/,'Mysterious'],[/commitment|didn t want to commit|wouldn t commit|not ready/,'Commitment-phobe'],[/jealous|possessive|controlling/,'Jealous type'],[/therapy|boundaries talk|attachment style/,'Therapy-speak fluent'],[/party animal|partying|always out|drinking/,'Party animal'],[/homebody|stayed (in|home)/,'Homebody'],[/long distance|\bldr\b/,'Long distance'],[/(his|her|their) ex\b|still talked to (his|her|their) ex/,'Still close to their ex'],[/mama s|mumma|mommy s|papa s|daddy s|mom s (boy|girl)|parents decided everything/,'Mama’s / papa’s kid']];
+const R_RED=[[/hot and cold|left me on read|wouldn t text|never texted back|slow (to )?repl/,'Hot & cold texting'],[/never (met|introduced me to) (my|his|her|their) friends|hid me|kept (me|us|it) (a )?secret/,'Never introduced me to friends'],[/love ?bomb/,'Love-bombing'],[/jealous|controlling|possessive|checked my phone/,'Jealousy / control'],[/talked about (his|her|their) ex|kept mentioning (his|her|their) ex/,'Talked about their ex a lot'],[/no labels?|didn t want (a )?label|situationship|never official/,'Didn’t want labels'],[/talking to (other|someone else)|other (girls|guys|people)|kept (their|his|her) options|still on (the )?apps/,'Kept options open'],[/not ready/,'“Not ready for a relationship”'],[/\blied\b|\blies\b|lying/,'Lied about small things'],[/disrespect|my friends (hated|didn t like)/,'Disrespected my friends'],[/money|borrowed|broke all the time|never paid/,'Bad with money'],[/anxious|anxiety|overthink/,'I felt anxious a lot']];
+const R_GREEN=[[/made me laugh|so funny|hilarious/,'Made me laugh'],[/supported|supportive/,'Supported my goals'],[/communicat|talked (things|everything) (out|through)/,'Good communicator'],[/consistent|reliable/,'Consistent'],[/met (the|his|her|their|my) (family|parents)|introduced me to (his|her|their) (family|parents)/,'Met the family'],[/felt safe|made me feel safe/,'Made me feel safe'],[/taught me|learned (a lot|so much)/,'Taught me something'],[/chemistry|spark/,'Great chemistry'],[/respected (my )?boundaries|respectful/,'Respected boundaries'],[/adventure|travel(l)?ed|trips/,'Fun adventures']];
+const R_PART=[[/stayed too long|should have left|should ve left/,'Stayed too long'],[/ignored (my gut|the (red )?flags|the signs)/,'Ignored my gut'],[/texted too much|double text|over ?text|spam(med)? (him|her|them)/,'Over-texted'],[/tried to (fix|save|change) (him|her|them)/,'Tried to fix them'],[/i (pulled away|went cold|ghosted (him|her|them)|avoided)/,'Went cold / avoidant'],[/i (was|got) jealous/,'Got jealous'],[/lost myself/,'Lost myself'],[/i rushed|we rushed|moved too fast/,'Rushed it'],[/i wasn t ready/,'Wasn’t ready'],[/did nothing wrong|not my fault/,'Did nothing wrong (honestly)']];
+const R_END=[[/ghost|disappeared|vanished|stopped (replying|responding|texting)|left me on read/,'Ghosted'],[/cheat|\blied\b|dhokha|betray|trust|affair|someone else/,'Trust broke'],[/(parents|family) (didn t|did not|were against|wouldn t|disapproved|said no|objected)|family pressure|parents (were )?against|ghar ?wale/,'Family pressure'],[/long distance|\bldr\b/,'Long distance'],[/moved (away|abroad|cities|to)|relocat|shifted to/,'Moved away'],[/different (things|futures|goals|paths|plans)|wanted different|didn t want the same/,'Different futures'],[/fell out of love|lost (feelings|interest|the spark)|spark died|grew apart/,'Just fell out of love'],[/faded|fizzled|drifted|stopped talking/,'Faded out'],[/don t know why|no idea|unclear|still don t know|never (got|found out)/,'Still unclear']];
+const FILL='(?:finally |eventually |just |had to |decided to |chose to |suddenly |kind of |basically )?';
+const ACT='(?:broke up|broke it off|ended it|ended things|ended|dumped|left|called it off|walked away|ghosted|chhod diya|chhoda|finished it)';
+const R_WHO_I=new RegExp(`\\b(?:i|maine)\\s+${FILL}${ACT}`),R_WHO_T=new RegExp(`\\b(?:he|she|they|usne|bae|my ex)\\s+${FILL}${ACT}`),R_WHO_T2=/\b(?:dumped|left|ghosted|chhod diya|broke up with) me\b|\bgot dumped\b|\bi was dumped\b|\busne\s+(?:mujhe\s+)?(?:chhod|chod)|\bmujhe\s+(?:chhod|chod)\s+diya/;
+const R_WHO_I2=/\bmaine\s+(?:use\s+|usko\s+|usse\s+|unko\s+)?(?:chhod|chod)/,R_WHO_U=/no idea who|don t know who|nobody knows|not sure who/;
+const R_MUT=/\bmutual(ly)?\b|\bwe both\b|\bboth of us\b|\bwe (decided|agreed|chose)\b/;
+const R_GOOD=/\b(amazing|great|good|happy|lovely|beautiful|best|sweet|healthy|wonderful|fun|perfect|loved it|accha|achha|mast)\b/g,R_BAD=/\b(toxic|chaos|chaotic|nightmare|crazy|horrible|terrible|awful|drama|dramatic|rollercoaster|roller coaster|worst|trauma|hell|abusive|messy|mess|bad|painful|miserable|exhausting)\b/g,R_MIX=/\b(mixed|okay|ok|alright|ups and downs|complicated|on and off|on again off again|bittersweet|so so)\b/,R_NEG=/\b(not|wasn t|never|nothing)\s+(?:that |very |so |really )?(good|great|happy|healthy|fun)\b/g;
+function parseVoice(raw){
+  const o={},t=' '+String(raw||'').toLowerCase().replace(/[’'`]/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ')+' ';
+  if(t.trim().length<3)return o;
+  const yOk=y=>y>=NY-60&&y<=NY;
+  const yrs=[...t.matchAll(/\b(19[5-9]\d|20[0-4]\d)\b/g)].map(m=>+m[1]).filter(yOk);
+  let months=null,y=null,mo=null;
+  const rg=t.match(/\b(19[5-9]\d|20[0-4]\d)\s+(?:to|till|until|and|through|upto|up to|se)\s+(19[5-9]\d|20[0-4]\d)\b/);
+  if(rg&&yOk(+rg[1])){y=+rg[1];const y2=+rg[2];if(y2>=y)months=Math.max(2,(y2-y)*12)}
+  const dm=[...t.matchAll(/\b(\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|eighteen|twenty|couple of|couple|few|several|ek|do|teen|char|chaar|paanch|saat)\s+(weeks?|months?|years?|yrs|saal|mahina|mahine|hafta|hafte)\b(\s+and\s+a\s+half)?(?!\s+(ago|pehle|back|later|after))/g)];
+  if(months==null&&dm.length){const m=dm[0],n=/^\d+$/.test(m[1])?+m[1]:(NUMW[m[1]]||1),u=m[2];let k=/^w|^haf/.test(u)?.25:/^mon|^mah/.test(u)?1:12;months=n*k+(m[3]?k/2:0)}
+  if(months==null&&/half a year|six months/.test(t))months=6;
+  if(months==null&&/a few weeks|couple weeks|few days|one night|a week\b/.test(t))months=.5;
+  const endY=t.match(/\b(?:broke up|ended|split|it ended|was over|finished)\s+(?:in|around|by|during)\s+(19[5-9]\d|20[0-4]\d)\b/);
+  if(y==null){const sy=t.match(/\b(?:since|from|in|around|back in|started in|met in|during)\s+(?:early |late |mid |the summer of |the winter of )?(?:[a-z]+ )?(19[5-9]\d|20[0-4]\d)\b/);if(sy&&yOk(+sy[1])&&!(endY&&sy[1]===endY[1]))y=+sy[1]}
+  if(endY&&yOk(+endY[1])){const ey=+endY[1];if(y==null&&months!=null)y=Math.max(NY-60,ey-Math.floor(months/12));if(y!=null&&months==null&&ey>=y)months=Math.max(2,(ey-y)*12)}
+  if(y==null&&yrs.length>=2&&months==null){const a=Math.min(...yrs),b=Math.max(...yrs);y=a;months=Math.max(2,(b-a)*12)}
+  if(y==null&&yrs.length)y=yrs[0];
+  if(y==null){const ago=t.match(/\b(\d+|a|one|two|three|four|five|six|seven|eight|nine|ten|couple of|couple|few|several|do|teen|char|paanch)\s+(years?|saal)\s+(ago|pehle|back)\b/);
+    if(ago){const n=/^\d+$/.test(ago[1])?+ago[1]:(NUMW[ago[1]]||1);y=NY-n}
+    else if(/\blast year\b|\bpichle saal\b/.test(t))y=NY-1;
+    else if(/\bthis year\b|\bmonths ago\b|\bweeks ago\b|\blast month\b|\brecently\b/.test(t))y=NY;}
+  const mm=t.match(/\b(january|february|march|april|june|july|august|september|sept|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)\b/)||t.match(/\b(?:in|of|since|from|around|early|late|mid)\s+(may)\b|\b(may)\s+(?:19|20)\d\d/);
+  if(mm){mo=seaOf(MON[mm[1]||mm[2]])}
+  else if(/summer|monsoon|rainy season/.test(t))mo=5;
+  else if(/winter|diwali|christmas|holidays|autumn|\bfall\b|navratri|end of the year|late (19|20)\d\d/.test(t))mo=9;
+  else if(/spring|valentine|new year|holi\b|early (19|20)\d\d|start of the year/.test(t))mo=1;
+  if(y!=null){o.y=y;if(mo!=null)o.mo=(y===NY&&mo>NM)?Math.max(0,NM):mo}
+  if(months!=null)o.dur=bucket(months);
+  let g=(t.match(R_GOOD)||[]).length,b=(t.match(R_BAD)||[]).length;const neg=(t.match(R_NEG)||[]).length;g=Math.max(0,g-neg);b+=neg;
+  if(R_MIX.test(t)||(g>0&&b>0))o.feel='Mixed';else if(b>0)o.feel='Chaos';else if(g>0)o.feel='Mostly good';
+  for(const [r,v] of R_END)if(r.test(t)){o.end=v;break}
+  const mi=[t.search(R_WHO_I),t.search(R_WHO_I2)].filter(i=>i>-1).reduce((a,b)=>Math.min(a,b),1e9),mt=t.search(R_WHO_T),mt2=t.search(R_WHO_T2);const tIdx=[mt,mt2].filter(i=>i>-1);const tFirst=tIdx.length?Math.min(...tIdx):-1;
+  if(R_MUT.test(t))o.who='Mutual';else if(R_WHO_U.test(t))o.who='Nobody knows';else if(mi<1e9&&(tFirst<0||mi<tFirst))o.who='I ended it';else if(tFirst>-1)o.who='They ended it';
+  if(!o.who&&o.end==='Ghosted')o.who=/\bi ghosted\b/.test(t)?'I ended it':'They ended it';
+  if(!o.who&&o.end==='Still unclear')o.who='Nobody knows';
+  for(const [r,v] of R_MET)if(r.test(t)){o.met=v;break}
+  for(const [r,v] of R_LABEL)if(r.test(t)){o.name=v;break}
+  const many=(R)=>[...new Set(R.filter(([r])=>r.test(t)).map(([,v])=>v))];
+  o.vibe=many(R_VIBE);o.red=many(R_RED);o.green=many(R_GREEN);o.part=many(R_PART);
+  return o;
+}
+
+
+/* ---------- yearly rewind ---------- */
+let RWY=NM<=1?NY-1:NY;
+const MI=['J','F','M','A','M','J','J','A','S','O','N','D'],MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function rewind(Y){
+  const m0=Y*12,months=MI.map((l,i)=>{const m=m0+i,act=S.exes.filter(x=>st(x)<=m&&m<en(x));return {l,act,s:m>NOW?'future':!act.length?'single':act.some(x=>x.feel==='Chaos')?'chaos':act.some(x=>x.feel==='Mixed')?'mixed':'good'}});
+  const inY=S.exes.filter(x=>st(x)<m0+12&&en(x)>m0),ended=inY.filter(x=>en(x)>=m0&&en(x)<m0+12&&en(x)<NOW),started=inY.filter(x=>x.y===Y);
+  const taken=months.filter(m=>m.act.length).length,single=months.filter(m=>m.s==='single').length,chaos=months.filter(m=>m.s==='chaos').length,overlap=months.some(m=>m.act.length>1);
+  const twist=ended.find(x=>x.feel==='Chaos'||['Ghosted','Trust broke'].includes(x.end))||null,best=inY.find(x=>x.feel==='Mostly good')||null;
+  const nowT=Y===NY&&taken===0&&taken!==null&&(nw().status&&nw().status!=='Single');
+  let era,line;
+  if(!inY.length){era=nowT?'Locked-in era':'Healing era';line=nowT?'No exes logged this year. Busy with your current one, apparently.':'No exes logged this year. Peace, growth, or just not telling us.'}
+  else if(inY.length>=3){era='Speedrun era';line=`${inY.length} people in one year. You were busy.`}
+  else if(chaos>=3){era='Chaos era';line=`${chaos} months of pure chaos. Main character energy.`}
+  else if(overlap){era='Double-booked era';line='Two people in the same month. We’re not judging. Much.'}
+  else if(ended.length&&single>=4){era='Glow-up era';line=`It ended, then ${single} months of you. Growth.`}
+  else if(best&&!chaos){era='Soft life era';line='Mostly good vibes. Who even are you?'}
+  else{era='Plot development era';line='Things happened. Lessons were learned. Probably.'}
+  const r=score(),w=r?r.P.slice().sort((a,b)=>a.s-b.s)[0]:null;
+  const busiest=months.reduce((b,m,i)=>m.act.length>(months[b]?.act.length||0)?i:b,0);
+  return {Y,months,inY,ended,started,taken,single,chaos,overlap,twist,best,era,line,res:w?w.tip:'Keep doing what works.',resArea:w?w.n:'',score:r?r.total:null,busiest:months[busiest].act.length?MN[busiest]:''};
+}
+const MC={good:'#3d7bf0',mixed:'#ffd23f',chaos:'#ff5148',single:'rgba(255,255,255,.14)',future:'rgba(255,255,255,.05)'};
+function strip(rw){return `<div class="mstrip">${rw.months.map(m=>`<div style="background:${MC[m.s]}"><b>${m.l}</b></div>`).join('')}</div>`}
+function buildRewind(Y){
+  const rw=rewind(Y),nr=Y===NY?nowRead():null,n=rw.inY.length;
+  const yrs=[...new Set(S.exes.flatMap(x=>{const a=x.y,b=Math.floor((en(x)-1)/12);return Array.from({length:b-a+1},(_,i)=>a+i)}))].concat([NY]).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>b-a).slice(0,8);
+  return [
+    {c:'red',h:`<p class="kick">${esc(S.profile.alias)}, your love rewind</p><h2 class="huge">${Y}</h2><p class="roastq">${n?`${n} ${n===1?'person':'people'}. ${rw.taken} month${rw.taken===1?'':'s'} taken. ${rw.single} single.`:'A quiet year on the love front.'}</p><div class="mini">${yrs.map(y=>`<button data-yr="${y}" aria-pressed="${y===Y}">${y}</button>`).join('')}</div><p class="tapnote">Tap to continue</p>`},
+    {c:'ink',h:`<p class="kick">Your year, month by month</p>${strip(rw)}<p class="note" style="margin-top:12px">Blue good · yellow mixed · red chaos · empty single</p>${rw.busiest?`<p>Busiest month: <b>${rw.busiest}</b>.</p>`:''}`},
+    {c:'sun',h:`<p class="kick">${Y} was your…</p><h2 class="mid2">${esc(rw.era)}</h2><p class="roastq">${esc(rw.line)}</p>`},
+    {c:'ink',h:rw.twist||rw.best?`${rw.twist?`<p class="kick">Biggest plot twist</p><h2 class="mid2">${esc(rw.twist.name)}</h2><p>${esc(rw.twist.end||rw.twist.feel)}${rw.twist.who?` · ${esc(rw.twist.who.toLowerCase())}`:''}</p>`:''}${rw.best?`<p class="kick" style="margin-top:22px">Best chapter</p><h2 class="mid2">${esc(rw.best.name)}</h2>`:''}`:`<p class="kick">Highlights</p><h2 class="mid2">No plot twists.</h2><p class="roastq">The calmest year of your life. Respect.</p>`},
+    ...(Y===NY&&(!nw().status||(taken()&&!nw().vibe.length))?nowSlides():[]),
+    ...(nr?[{c:'blue',h:`<p class="kick">Ending ${Y}</p><h2 class="mid2">${esc(nw().status)}</h2>${nr.big?`<p class="sev">${esc(nr.head)}: ${nr.big}</p>`:''}<p class="roastq">${esc(nr.line)}</p>`}]:[]),
+    {c:'red',h:`<p class="kick">Your ${Y+1} resolution</p><h2 class="mid2">${esc(rw.res)}</h2>${rw.score!=null?`<p>Love score going into ${Y+1}: <b>${rw.score}</b>${rw.resArea?`. Biggest upgrade available: ${esc(rw.resArea.toLowerCase())}.`:''}</p>`:''}`},
+    {c:'ink',last:1,h:`<p class="kick">Post your ${Y} rewind</p><img id="shImg" alt="Your love rewind card"><div class="sbtn"><button class="pri" data-a="share">Make my 3D rewind clip</button><button data-a="photo">Share a photo instead</button><button data-a="chal">Challenge a friend</button><button data-a="xray">See my full X-ray story</button></div>`}
+  ];
+}
+function drawRewind(g,W,H,Y){
+  const rw=rewind(Y),sc=W/1229;
+  const F=(w,px,f)=>`${w} ${Math.round(px*sc)}px ${f}`;
+  g.fillStyle='#1d1013';g.fillRect(0,0,W,H);
+  g.fillStyle='#e3302a';g.fillRect(0,0,W,330*sc);
+  g.fillStyle='#fff4f1';g.font=F(800,66,UF);g.fillText('Ex-Ray',84*sc,140*sc);g.font=F(700,54,DF);g.fillText('My love rewind',84*sc,240*sc);
+  g.fillStyle='#ffd23f';g.font=F(800,330,UF);g.fillText(String(Y),64*sc,690*sc);
+  g.fillStyle='#ff8a82';g.font=F(800,78,UF);let y=wrapT(g,rw.era,84*sc,840*sc,W-168*sc,92*sc)+10*sc;
+  g.fillStyle='#fbe9e5';g.font=F(500,52,DF);const n=rw.inY.length;y=wrapT(g,n?`${n} ${n===1?'person':'people'} · ${rw.taken} months taken · ${rw.single} single`:'A quiet year on the love front',86*sc,y+10*sc,W-172*sc,64*sc)+30*sc;
+  const cw=(W-168*sc-5*18*sc)/6,ch=cw*1.05;
+  rw.months.forEach((m,i)=>{const cx=84*sc+(i%6)*(cw+18*sc),cy=y+Math.floor(i/6)*(ch+18*sc);g.fillStyle=MC[m.s].startsWith('rgba')?(m.s==='single'?'#3a2328':'#2a171b'):MC[m.s];rrect(g,cx,cy,cw,ch,22*sc);g.fill();g.fillStyle=m.s==='mixed'?'#1d1013':'#fbe9e5';g.font=F(800,50,UF);g.textAlign='center';g.fillText(m.l,cx+cw/2,cy+ch/2+18*sc);g.textAlign='left'});
+  y+=2*ch+18*sc+90*sc;
+  if(rw.twist){g.fillStyle='#fbe9e5';g.font=F(500,48,DF);y=wrapT(g,`Plot twist: ${rw.twist.name}`,86*sc,y,W-172*sc,60*sc)+16*sc}
+  g.fillStyle='#ffd23f';g.font=F(700,48,DF);y=wrapT(g,`${Y+1} resolution: ${rw.res}`,86*sc,y,W-172*sc,62*sc);
+  g.fillStyle='#e3302a';g.fillRect(0,H-110*sc,W,110*sc);g.fillStyle='#fff4f1';g.font=F(700,46,DF);g.fillText(HOSTED&&location.host?`Get yours: ${location.host}`:'Get your love rewind',86*sc,H-40*sc);
+}
+
+
+/* ---------- obscurity ---------- */
+const RARE={met:{'Dating app':.15,'Friends':.2,'Work':.35,'College / school':.25,'Instagram DMs':.35,'Family set-up':.6,'Gym':.55,'A party':.4,'Online / gaming':.75,'Known forever':.65},
+  end:{'Ghosted':.25,'Faded out':.2,'Trust broke':.3,'Different futures':.3,'Long distance':.45,'Family pressure':.6,'Moved away':.55,'Just fell out of love':.3,'Still unclear':.55},
+  vibe:{'Emotionally unavailable':.12,'Funny':.15,'Ambitious':.25,'Golden retriever':.4,'Love-bomber':.35,'Hot & confusing':.25,'Workaholic':.35,'Creative / artsy':.35,'Gym rat':.4,'Older':.4,'Younger':.5,'Mysterious':.45,'Commitment-phobe':.25,'Jealous type':.35,'Therapy-speak fluent':.75,'Party animal':.45,'Homebody':.5,'Long distance':.5,'Still close to their ex':.55,'Mama’s / papa’s kid':.6},
+  dur:{'Few weeks':.35,'1–3 months':.2,'3–6 months':.15,'6–12 months':.15,'1–3 years':.2,'3+ years':.45},
+  who:{'I ended it':.2,'They ended it':.2,'Mutual':.35,'Nobody knows':.65}};
+const OTIERS=[[30,'Mainstream romantic','Your love life could be a rom-com trailer.'],[45,'Radio hit','Catchy, familiar, everyone knows the words.'],[60,'Indie darling','A little left of center. Critics would love it.'],[75,'Underground','Only real ones know this story.'],[88,'Cult classic','Strange, specific and weirdly iconic.'],[101,'Lost media','Nobody has ever seen a love life quite like this.']];
+const OPH={met:v=>v==='Online / gaming'?'Met someone through online gaming':v==='Known forever'?'Dated someone you’ve known forever':`Met someone ${METP[v]||v.toLowerCase()}`,end:v=>({'Ghosted':'Got ghosted','Faded out':'A slow fade-out','Trust broke':'Trust broke','Different futures':'Wanted different futures','Long distance':'Lost to long distance','Family pressure':'Ended by family pressure','Moved away':'Someone moved away','Just fell out of love':'Just fell out of love','Still unclear':'Still don’t know how it ended'}[v]||v),
+  vibe:v=>`Dated someone ${VW[v]||v.toLowerCase()}`,dur:v=>v==='Few weeks'?'A relationship that lasted weeks':v==='3+ years'?'A 3+ year relationship':`Lasted ${v}`,who:v=>v==='Nobody knows'?'Nobody knows who ended it':v};
+function obscurity(){
+  const N=S.exes.length;if(!N)return null;
+  const picks=[];S.exes.forEach(x=>{for(const k of ['met','end','dur','who']){const v=x[k];if(v&&RARE[k][v]!=null)picks.push([k,v,RARE[k][v]])}(x.vibe||[]).forEach(v=>{if(RARE.vibe[v]!=null)picks.push(['vibe',v,RARE.vibe[v]])})});
+  if(!picks.length)return null;
+  const avg=picks.reduce((a,p)=>a+p[2],0)/picks.length;
+  const vibes=S.exes.flatMap(x=>x.vibe||[]),variety=vibes.length?new Set(vibes).size/vibes.length:.5;
+  let mo=0;const xs=sorted();for(let i=1;i<xs.length;i++)if(st(xs[i])<en(xs[i-1]))mo++;
+  const sc=clamp(avg*100*1.15+variety*14+(mo?8:0)+(N>=8?6:0)-(N===1?6:0));
+  const t=OTIERS.find(([m])=>sc<m);
+  const top=picks.slice().sort((a,b)=>b[2]-a[2])[0];
+  return {score:sc,tier:t[1],line:t[2],detail:OPH[top[0]](top[1]),overlap:mo>0};
+}
+function drawObscure(g,W,H){
+  const o=obscurity(),sc=W/1229,F=(w,px,f)=>`${w} ${Math.round(px*sc)}px ${f}`;
+  g.fillStyle='#1d1013';g.fillRect(0,0,W,H);g.fillStyle='#e3302a';g.fillRect(0,0,W,330*sc);
+  g.fillStyle='#fff4f1';g.font=F(800,66,UF);g.fillText('Ex-Ray',84*sc,140*sc);g.font=F(700,54,DF);g.fillText('How obscure is my love life?',84*sc,240*sc);
+  g.fillStyle='#ffd23f';g.font=F(800,400,UF);g.fillText(o?String(o.score):'–',64*sc,760*sc);
+  g.fillStyle='#fbe9e5';g.font=F(500,56,DF);g.fillText('obscurity out of 100',84*sc,840*sc);
+  const bx=84*sc,bw=W-168*sc,by=910*sc;g.fillStyle='#3a2328';rrect(g,bx,by,bw,34*sc,17*sc);g.fill();g.fillStyle='#ffd23f';rrect(g,bx,by,Math.max(34*sc,bw*(o?o.score:0)/100),34*sc,17*sc);g.fill();
+  g.fillStyle='#fbe9e5';g.font=F(500,38,DF);g.fillText('Mainstream',bx,by+90*sc);g.textAlign='right';g.fillText('Lost media',bx+bw,by+90*sc);g.textAlign='left';
+  g.fillStyle='#ff8a82';g.font=F(800,84,UF);let y=wrapT(g,o?o.tier:'',84*sc,1160*sc,W-168*sc,96*sc)+10*sc;
+  g.fillStyle='#fbe9e5';g.font=F(500,52,DF);y=wrapT(g,o?o.line:'',86*sc,y,W-172*sc,66*sc)+40*sc;
+  if(o){g.fillStyle='#ffd23f';g.font=F(700,46,DF);g.fillText('Most obscure detail',86*sc,y);y+=72*sc;g.fillStyle='#fbe9e5';g.font=F(800,58,UF);y=wrapT(g,o.detail,86*sc,y,W-172*sc,72*sc)}
+  g.fillStyle='#e3302a';g.fillRect(0,H-110*sc,W,110*sc);g.fillStyle='#fff4f1';g.font=F(700,46,DF);g.fillText(HOSTED&&location.host?`Get yours: ${location.host}`:'Get your X-ray',86*sc,H-40*sc);
+}
+
+/* ---------- story ---------- */
+let SL=[],si=0,holdT=0,downAt=0,cardURL='',cardBlob=null;
+function tlHTML(big){
+  const xs=sorted();if(!xs.length)return'';
+  const a=Math.min(...xs.map(st)),b=Math.max(...xs.map(en),a+12),span=b-a;
+  return xs.map(x=>{const l=(st(x)-a)/span*100,w=Math.max((en(x)-st(x))/span*100,2);
+    return big?`<div class="r"><span>${esc(x.name)}</span><span class="t"><span style="left:${l}%;width:${Math.min(w,100-l)}%;background:${colr(x.feel)}"></span></span></div>`
+    :`<button class="row" data-id="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${x.y} · ${esc(x.end||x.feel)}</small></span><span class="track"><span class="bar ${cls(x.feel)}" style="left:${l}%;width:${Math.min(w,100-l)}%"></span></span></button>`}).join('');
+}
+function buildSlides(){
+  const N=S.exes.length,xs=sorted(),ds=diagnose(),r=score(),tone=S.profile.tone==='Brutal'?1:0;
+  const y0=xs[0].y,y1=Math.floor(en(xs[xs.length-1])/12);
+  const vt=tally('vibe').slice(0,3),et=tally('end')[0],wt=tally('who')[0];
+  const out=[
+    {c:'red',h:`<p class="kick">${esc(S.profile.alias)}, your X-ray is ready</p><h2 class="huge">${N} ex${N>1?'es':''}.</h2><h2 class="mid2">${fmtM(totalM())} of plot.</h2><p>${y0===y1?`All in ${y0}.`:`From ${y0} to ${y1}.`}</p><p class="tapnote">Tap to continue</p>`},
+    {c:'ink',h:`<p class="kick">The timeline</p><h2 class="mid2">${cnt('feel','Chaos')?`${cnt('feel','Chaos')} chaos era${cnt('feel','Chaos')>1?'s':''}.`:'No chaos eras. Suspicious.'}</h2><div class="tb">${tlHTML(1)}</div><p class="note" style="margin-top:12px">Blue felt good · yellow mixed · red chaos</p>`},
+    vt.length?{c:'sun',h:`<p class="kick">You fall for</p><div class="traits">${vt.map(([v,n])=>`<div>${esc(v)} <small>${n} of ${N}</small></div>`).join('')}</div><p style="margin-top:18px">${vt[0][1]>1?'Same energy, different person.':'A varied menu, at least.'}</p>`}
+      :{c:'sun',h:`<p class="kick">How it usually ends</p><h2 class="mid2">${esc(et?et[0]:'It just ends')}</h2><p>${wt?`Most of the time: ${esc(wt[0].toLowerCase())}.`:''}</p><p class="note">Add details to an ex to see your type.</p>`},
+    {c:'red',h:`<p class="kick">Your diagnosis</p><h2 class="mid2">${esc(ds[0].n)}</h2><p class="sev">Severity ${ds[0].s}%</p><p class="roastq">${esc(ds[0].r[tone])}</p><div class="sbtn"><button data-a="tone">${tone?'Make it gentle':'Make it brutal'}</button></div>`},
+    {c:'ink',h:`<p class="kick">Real talk</p>${ds[1]?`<p>Also showing signs of <b>${esc(ds[1].n)}</b> (${ds[1].s}%).</p>`:''}<p class="roastq">${esc(ds[0].t)}</p>${ds[1]?`<p>${esc(ds[1].t)}</p>`:''}`},
+    ...(obscurity()?[(o=>({c:'sun',h:`<p class="kick">How obscure is your love life?</p><h2 class="huge">${o.score}<span style="font-size:.35em">/100</span></h2><p class="sev">${esc(o.tier)}</p><p class="roastq">${esc(o.line)}</p><p>Most obscure detail: <b>${esc(o.detail)}</b></p><div class="sbtn"><button data-a="obsShare">Share my obscurity</button></div>`}))(obscurity())]:[]),
+    {c:'blue',h:`<p class="kick">Your love score</p><h2 class="huge">${r.total}<span style="font-size:.35em">/100</span></h2><p class="sev">${esc(r.g)}</p><div class="pills">${r.P.map(p=>`<div><span>${p.n}</span><p><i style="width:${p.s}%"></i></p><span>${p.s}</span></div>`).join('')}</div>${CH?`<div class="vs">vs ${esc(CH.a)}: ${CH.s}. ${r.total>CH.s?`You win by ${r.total-CH.s}.`:r.total<CH.s?`They win by ${CH.s-r.total}. Ouch.`:'A perfect tie.'}</div>`:''}`},
+    ...nowSlides(),
+    {c:'ink',last:1,h:`<p class="kick">Post it</p><img id="shImg" alt="Your Ex-Ray story card"><div class="sbtn"><button class="pri" data-a="share">Make my 3D story clip</button><button data-a="photo">Share a photo instead</button><button data-a="chal">Challenge a friend</button><button data-a="rewind">See my ${RWY} rewind</button><button data-a="report">See my full report</button></div>`}
+  ];
+  return out;
+}
+let STK='xray',SHM={k:'xray'};
+function openStory(kind){
+  if(!S.exes.length){startFlow();return}
+  STK=kind==='rewind'?'rewind':'xray';SHM=STK==='rewind'?{k:'rewind',Y:RWY}:{k:'xray'};cardURL='';
+  SL=STK==='rewind'?buildRewind(RWY):buildSlides();si=0;S.seen=true;save();track(STK==='rewind'?'rewind_open':'story_open');
+  $('story').hidden=false;document.body.style.overflow='hidden';drawS();
+  makeCard().then(u=>{const im=$('shImg');if(im)im.src=u}).catch(()=>{});
+}
+function drawS(){
+  const s=SL[si];
+  $('story').className='ov s-'+s.c;
+  $('sSegs').innerHTML=SL.map((_,i)=>`<span class="${i<si?'done':i===si&&!s.last&&!s.wait?'on':i===si?'done':''}"><i></i></span>`).join('');
+  const on=$('sSegs').querySelector('.on i');if(on)on.addEventListener('animationend',()=>{if(SL[si]===s)nextS()});
+  const el=$('slide');el.innerHTML=s.h;el.classList.remove('anim');void el.offsetWidth;el.classList.add('anim');el.scrollTop=0;
+  if(s.last&&cardURL){const im=$('shImg');if(im)im.src=cardURL}
+}
+const nextS=()=>{if(si<SL.length-1){si++;drawS()}};
+const prevS=()=>{if(si>0){si--;drawS()}};
+function closeStory(){$('story').hidden=true;document.body.style.overflow='';render();$('rep').hidden||document.getElementById('sum').scrollIntoView()}
+$('story').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;downAt=Date.now();holdT=setTimeout(()=>$('story').classList.add('paused'),200)});
+$('story').addEventListener('pointerup',e=>{if(e.target.closest('button'))return;clearTimeout(holdT);const held=Date.now()-downAt;$('story').classList.remove('paused');if(held<250&&downAt){const w=innerWidth;(e.clientX<w*.3?prevS:nextS)()}downAt=0});
+$('story').addEventListener('pointercancel',()=>{clearTimeout(holdT);$('story').classList.remove('paused');downAt=0});
+$('story').addEventListener('click',e=>{
+  const nb=e.target.closest('button[data-now]');
+  if(nb){e.stopPropagation();vib();const k=nb.dataset.now,v=nb.dataset.v,n=nw();
+    if(k==='status'){n.status=v;n.vibe=[];NV=[];save();cardURL='';track('now_status');const kk=si;SL=(STK==='rewind'?buildRewind(RWY):buildSlides());si=kk;drawS();return}
+    if(k==='vibe'){NV=NV.includes(v)?NV.filter(z=>z!==v):[...NV,v];nb.setAttribute('aria-pressed',NV.includes(v));return}
+    if(k==='happy'){n.happy=n.happy===v?'':v;save();nb.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===n.happy));return}
+  }
+  const yb=e.target.closest('button[data-yr]');if(yb){e.stopPropagation();vib();RWY=+yb.dataset.yr;SHM={k:'rewind',Y:RWY};cardURL='';SL=buildRewind(RWY);si=0;drawS();track('rewind_year');render();return}
+  const b=e.target.closest('button[data-a]');if(!b)return;e.stopPropagation();vib();
+  const a=b.dataset.a;
+  if(a==='tone'){S.profile.tone=S.profile.tone==='Brutal'?'Gentle':'Brutal';save();const k=si;SL=buildSlides();si=k;drawS();cardURL='';makeCard().catch(()=>{})}
+  if(a==='rewind'){openStory('rewind');return}
+  if(a==='obsShare'){SHM={k:'obscure'};cardURL='';openClip();return}
+  if(a==='xray'){openStory('xray');return}
+  if(a==='share'){SHM=STK==='rewind'?{k:'rewind',Y:RWY}:{k:'xray'};openClip()}
+  if(a==='photo'){SHM=STK==='rewind'?{k:'rewind',Y:RWY}:{k:'xray'};cardURL='';shareStory()}
+  if(a==='match'){if(!NV.length){toast('Tap at least one of their vibes');return}nw().vibe=NV.slice();save();cardURL='';const k=si;SL=(STK==='rewind'?buildRewind(RWY):buildSlides());si=k;drawS();track('now_match')}
+  if(a==='nowReset'){S.now={status:'',happy:'',vibe:[],red:[]};NV=[];save();cardURL='';const k=si;SL=(STK==='rewind'?buildRewind(RWY):buildSlides());si=k;drawS()}
+  if(a==='chal')challenge();
+  if(a==='report'){closeStory();setTimeout(()=>$('sum').scrollIntoView({behavior:'smooth'}),50)}
+  if(a==='replay'){si=0;drawS()}
+});
+$('sClose').onclick=e=>{e.stopPropagation();closeStory()};
+addEventListener('keydown',e=>{
+  if(!$('imgOv').hidden&&e.key==='Escape'){$('imgOv').hidden=true;return}
+  if(!$('clipOv').hidden&&e.key==='Escape'){if(!cRec)closeClip();return}
+  if(!$('story').hidden){if(e.key==='ArrowRight')nextS();if(e.key==='ArrowLeft')prevS();if(e.key==='Escape')closeStory()}
+  else if(!$('flow').hidden&&e.key==='Escape')closeFlow();
+});
+
+/* ---------- share image ---------- */
+function wrapT(g,t,x,y,w,lh){const ws=String(t).split(' ');let l='';for(const wd of ws){const tt=l?l+' '+wd:wd;if(g.measureText(tt).width>w&&l){g.fillText(l,x,y);l=wd;y+=lh}else l=tt}if(l)g.fillText(l,x,y);return y+lh}
+async function makeCard(){
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  if(SHM.k==='obscure'){try{await Promise.race([Promise.all(['800 100px Unbounded','500 40px "DM Sans"','700 40px "DM Sans"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+    drawObscure(g,W,H);cardURL=c.toDataURL('image/png');cardBlob=await new Promise(res=>{try{c.toBlob(b=>res(b),'image/png')}catch(e){res(null)}});return cardURL}
+  if(SHM.k==='rewind'){try{await Promise.race([Promise.all(['800 100px Unbounded','500 40px "DM Sans"','700 40px "DM Sans"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+    drawRewind(g,W,H,SHM.Y);cardURL=c.toDataURL('image/png');cardBlob=await new Promise(res=>{try{c.toBlob(b=>res(b),'image/png')}catch(e){res(null)}});return cardURL}
+  try{await Promise.race([Promise.all(['800 100px Unbounded','500 40px "DM Sans"','700 40px "DM Sans"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  const r=score(),ds=diagnose(),tp=tally('vibe').slice(0,2).map(t=>t[0]),N=S.exes.length;
+  const U='Unbounded, "Arial Black", sans-serif',D='"DM Sans", Arial, sans-serif';
+  g.fillStyle='#1d1013';g.fillRect(0,0,W,H);
+  g.fillStyle='#e3302a';g.fillRect(0,0,W,600);
+  g.fillStyle='#fff4f1';g.font=`800 58px ${U}`;g.fillText('Ex-Ray',84,150);
+  g.font=`800 92px ${U}`;wrapT(g,'My love life, x-rayed.',84,320,W-168,104);
+  g.fillStyle='#ffd23f';g.font=`800 340px ${U}`;g.fillText(r?String(r.total):'–',70,980);
+  g.fillStyle='#fbe9e5';g.font=`500 46px ${D}`;g.fillText('love score out of 100',86,1052);
+  g.font=`800 50px ${U}`;let y=wrapT(g,r?r.g:'',84,1160,W-168,62)+30;
+  g.font=`500 44px ${D}`;g.fillStyle='#fbe9e5';g.fillText('Diagnosed with',86,y);y+=74;
+  g.fillStyle='#ff8a82';g.font=`800 58px ${U}`;y=wrapT(g,ds[0]?ds[0].n:'',84,y,W-168,70)+10;
+  if(tp.length){g.fillStyle='#fbe9e5';g.font=`500 42px ${D}`;y=wrapT(g,'Falls for: '+tp.join(' + '),86,y,W-172,54)+20}
+  const nr0=nowRead();if(nr0&&y<1500){g.fillStyle='#ffd23f';g.font=`700 40px ${D}`;y=wrapT(g,nr0.short,86,y,W-172,52)+16}
+  if(r){const by=Math.max(y,1560);r.P.forEach((p,i)=>{const yy=by+i*52;g.fillStyle='#fbe9e5';g.font=`500 32px ${D}`;g.fillText(p.n,86,yy);g.fillStyle='#3a2328';g.fillRect(430,yy-20,560,16);g.fillStyle='#ffd23f';g.fillRect(430,yy-20,560*p.s/100,16)})}
+  g.fillStyle='#e3302a';g.fillRect(0,H-90,W,90);
+  g.fillStyle='#fff4f1';g.font=`700 38px ${D}`;g.fillText(`${N} ex${N===1?'':'es'} · ${fmtM(totalM())}`,86,H-32);
+  const tag=HOSTED&&location.host?`Get yours: ${location.host}`:'Get your X-ray';g.textAlign='right';g.fillText(tag,W-86,H-32);g.textAlign='left';
+  cardURL=c.toDataURL('image/png');
+  cardBlob=await new Promise(res=>{try{c.toBlob(b=>res(b),'image/png')}catch(e){res(null)}});
+  return cardURL;
+}
+const caption=()=>{const r=score(),ds=diagnose();return `Got x-rayed. Love score ${r?r.total:'?'}/100. Diagnosed with ${ds[0]?.n||'nothing'}. Your turn${HOSTED&&location.host?`: ${location.origin}`:'.'}`};
+let dlr=null;
+async function shareStory(){
+  track('share_story');
+  if(!cardURL)await makeCard();
+  if(cardBlob&&window.File&&navigator.canShare){const f=new File([cardBlob],'ex-ray-story.png',{type:'image/png'});
+    if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:caption()});return}catch(e){if(e&&e.name==='AbortError')return}}}
+  $('ovImg').src=cardURL;$('ovDl').href=cardURL;$('ovDl').hidden=!HOSTED;
+  $('ovTxt').textContent=dlr?'Saving… If nothing happens, press and hold the image to save it.':'Press and hold the image to save it, then add it to your Instagram story.';
+  $('imgOv').hidden=false;
+  if(dlr&&cardBlob){try{await dlr.save({filename:'ex-ray-story.png',data:cardBlob});$('ovTxt').textContent='Saved. Add it to your Instagram story.'}catch(e){$('ovTxt').textContent='Press and hold the image to save it, then add it to your Instagram story.'}}
+}
+$('ovClose').onclick=()=>$('imgOv').hidden=true;
+const copyT=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
+async function challenge(){
+  track('challenge');
+  const r=score(),ds=diagnose();
+  const text=`I scored ${r?r.total:'?'}/100 on Ex-Ray and got diagnosed with ${ds[0]?.n||'nothing'}. Bet you can’t beat me.`;
+  let url='';
+  if(HOSTED&&location.protocol.startsWith('http'))url=`${location.origin}${location.pathname}?c=${enc({a:S.profile.alias,s:r?r.total:0,d:ds[0]?.n||'',n:S.exes.length})}`;
+  if(HOSTED&&navigator.share){try{await navigator.share({title:'Ex-Ray',text,url:url||undefined});return}catch(e){if(e&&e.name==='AbortError')return}}
+  toast(await copyT(url?`${text} ${url}`:text)?'Copied. Paste it to a friend.':'Couldn’t copy. Screenshot your score instead.');
+}
+
+/* ---------- global pricing ---------- */
+const TIERS=[{min:1,max:2,n:'Quick read'},{min:3,max:4,n:'Full X-ray'},{min:5,max:7,n:'Plot thickens'},{min:8,max:11,n:'Saga'},{min:12,max:99,n:'Serial romantic'}];
+const PRICES={USD:[2.99,4.99,6.99,8.99,11.99],EUR:[2.99,4.99,6.99,8.99,11.99],GBP:[2.49,3.99,5.99,7.49,9.99],CAD:[3.99,6.99,9.49,11.99,15.99],AUD:[4.49,7.49,10.99,13.99,17.99],NZD:[4.99,7.99,11.99,14.99,19.99],CHF:[2.99,4.99,6.99,8.99,11.99],SEK:[29,49,69,89,119],NOK:[29,49,69,89,119],DKK:[19,35,49,65,85],PLN:[9.99,14.99,19.99,27.99,34.99],
+  JPY:[400,700,1000,1300,1700],KRW:[3900,6500,8900,11900,15900],SGD:[3.99,6.49,8.99,11.99,15.99],AED:[9.99,17.99,24.99,32.99,42.99],SAR:[9.99,17.99,24.99,32.99,42.99],
+  INR:[99,149,199,249,349],PKR:[299,449,599,749,999],BDT:[129,199,279,349,449],LKR:[349,549,749,949,1290],NPR:[149,229,299,379,499],
+  BRL:[7.90,12.90,17.90,22.90,29.90],MXN:[29,49,69,89,119],ARS:[1499,2499,3499,4499,5999],COP:[5900,9900,13900,17900,23900],
+  PHP:[79,129,179,229,299],IDR:[15000,25000,35000,45000,59000],MYR:[5.90,9.90,13.90,17.90,22.90],THB:[49,79,109,139,179],VND:[29000,49000,69000,89000,119000],
+  TRY:[49,79,109,139,179],ZAR:[29,49,69,89,119],NGN:[1500,2500,3500,4500,5900],KES:[149,249,349,449,599],EGP:[59,99,139,179,229]};
+const TZC={'Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Karachi':'PK','Asia/Dhaka':'BD','Asia/Colombo':'LK','Asia/Kathmandu':'NP','Asia/Manila':'PH','Asia/Jakarta':'ID','Asia/Kuala_Lumpur':'MY','Asia/Bangkok':'TH','Asia/Ho_Chi_Minh':'VN','Asia/Singapore':'SG','Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Dubai':'AE','Asia/Riyadh':'SA','Europe/London':'GB','Europe/Dublin':'IE','Europe/Istanbul':'TR','Africa/Lagos':'NG','Africa/Nairobi':'KE','Africa/Cairo':'EG','Africa/Johannesburg':'ZA','America/Sao_Paulo':'BR','America/Mexico_City':'MX','America/Argentina/Buenos_Aires':'AR','America/Bogota':'CO','Australia/Sydney':'AU','Australia/Melbourne':'AU','Pacific/Auckland':'NZ','America/Toronto':'CA','America/Vancouver':'CA','Europe/Zurich':'CH','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Warsaw':'PL'};
+const CC={IN:'INR',PK:'PKR',BD:'BDT',LK:'LKR',NP:'NPR',PH:'PHP',ID:'IDR',MY:'MYR',TH:'THB',VN:'VND',SG:'SGD',JP:'JPY',KR:'KRW',AE:'AED',SA:'SAR',GB:'GBP',TR:'TRY',NG:'NGN',KE:'KES',EG:'EGP',ZA:'ZAR',BR:'BRL',MX:'MXN',AR:'ARS',CO:'COP',AU:'AUD',NZ:'NZD',CA:'CAD',CH:'CHF',SE:'SEK',NO:'NOK',DK:'DKK',PL:'PLN',US:'USD',
+  DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',IE:'EUR',PT:'EUR',BE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR'};
+const CNAME={IN:'India',PK:'Pakistan',BD:'Bangladesh',LK:'Sri Lanka',NP:'Nepal',PH:'Philippines',ID:'Indonesia',MY:'Malaysia',TH:'Thailand',VN:'Vietnam',SG:'Singapore',JP:'Japan',KR:'South Korea',AE:'United Arab Emirates',SA:'Saudi Arabia',GB:'United Kingdom',IE:'Ireland',TR:'Turkey',NG:'Nigeria',KE:'Kenya',EG:'Egypt',ZA:'South Africa',BR:'Brazil',MX:'Mexico',AR:'Argentina',CO:'Colombia',AU:'Australia',NZ:'New Zealand',CA:'Canada',CH:'Switzerland',SE:'Sweden',NO:'Norway',DK:'Denmark',PL:'Poland',US:'United States',DE:'Germany',FR:'France',ES:'Spain',IT:'Italy',NL:'Netherlands'};
+const region=(()=>{let tz='',lr='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  try{lr=(navigator.languages&&navigator.languages[0]||navigator.language||'').split('-')[1]||''}catch(e){}
+  let c=TZC[tz]||'';if(!c&&tz.startsWith('America/'))c=lr&&CC[lr.toUpperCase()]?lr.toUpperCase():'US';if(!c&&tz.startsWith('Europe/'))c=lr&&CC[lr.toUpperCase()]?lr.toUpperCase():'DE';if(!c&&lr&&CC[lr.toUpperCase()])c=lr.toUpperCase();return c||'US'})();
+let REG=region,CUR=PRICES[CC[REG]]?CC[REG]:'USD';
+const setReg=c=>{if(!c||c===REG)return;REG=c;CUR=PRICES[CC[c]]?CC[c]:'USD';drawPrice()};
+try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),3000);
+  fetch('/cdn-cgi/trace',{signal:ctl.signal,cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/^loc=([A-Z]{2})$/m.exec(t||'');if(m&&m[1]!=='XX'&&m[1]!=='T1')setReg(m[1])}).catch(()=>{})}catch(e){}
+const fmtP=(v,c)=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:c,maximumFractionDigits:v%1?2:0}).format(v)}catch(e){return c+' '+v}};
+const tierOf=n=>Math.max(0,TIERS.findIndex(t=>n>=t.min&&n<=t.max));
+function drawPrice(){
+  const N=Math.max(1,S.exes.length),ti=tierOf(N),P=PRICES[CUR]||PRICES.USD;
+  $('pNow').textContent=fmtP(P[ti],CUR);
+  $('pFor').textContent=`for your ${S.exes.length||1} ex${N===1?'':'es'} · ${TIERS[ti].n} · planned price`;
+  $('tiers').innerHTML=TIERS.map((t,i)=>`<div class="tier${i===ti?' on':''}"><b>${t.n}${i===ti?'<span class="you">You</span>':''}</b><small>${t.max>=99?`${t.min}+ exes`:`${t.min}–${t.max} exes`}</small><span class="pp">${esc(fmtP(P[i],CUR))}</span></div>`).join('');
+  $('pCountry').textContent=CNAME[REG]||'your country';
+}
+
+
+/* ---------- right now ---------- */
+const NOWS=['Single','Talking to someone','In a relationship','Married','It’s complicated'],HAPPY=['Very happy','Happy','Okay','Not really','Unhappy'];
+const nw=()=>{if(!S.now||typeof S.now!=='object')S.now={status:'',happy:'',vibe:[],red:[]};const n=S.now;n.status=pick(n.status,NOWS);n.happy=pick(n.happy,HAPPY);n.vibe=pickA(n.vibe,O.vibe);n.red=pickA(n.red,O.red);return n};
+let NV=[];
+const taken=()=>{const n=nw();return !!n.status&&n.status!=='Single'};
+function matchPct(){const N=S.exes.length,v=nw().vibe;if(!N||!v.length)return null;const sh=v.reduce((a,t)=>a+cnt('vibe',t)/N,0)/v.length;const hit=v.filter(t=>cnt('vibe',t)>0).length/v.length;return clamp((sh*.55+hit*.45)*100)}
+const VW={'Emotionally unavailable':'emotionally unavailable','Love-bomber':'way too intense','Hot & confusing':'hot and confusing','Golden retriever':'golden-retriever sweet','Funny':'funny','Ambitious':'ambitious','Workaholic':'married to their job','Creative / artsy':'artsy','Gym rat':'gym-obsessed','Older':'older','Younger':'younger','Mysterious':'mysterious','Commitment-phobe':'scared of commitment','Jealous type':'a little too jealous','Therapy-speak fluent':'fluent in therapy-speak','Party animal':'always at a party','Homebody':'cozy','Long distance':'far away','Still close to their ex':'still close to their ex','Mama’s / papa’s kid':'very close to their parents'};
+const METP={'Dating app':'on an app','Friends':'through friends','Work':'at work','College / school':'in a class','Instagram DMs':'in your DMs','Family set-up':'at a family function','Gym':'at the gym','A party':'at a party','Online / gaming':'online','Known forever':'among people you’ve known forever'};
+const ENDP={'Ghosted':'will ghost you','Faded out':'will slowly fade out','Trust broke':'will test your trust','Different futures':'will want a different future','Long distance':'will end up far away','Family pressure':'your family won’t approve of','Moved away':'will move away','Just fell out of love':'you’ll slowly fall out of love with','Still unclear':'will leave you confused'};
+const OPP={'Emotionally unavailable':'emotionally available (yes, they exist)','Love-bomber':'slow and steady','Hot & confusing':'boringly consistent','Commitment-phobe':'ready to commit','Workaholic':'who makes time for you','Jealous type':'secure','Party animal':'who also loves a quiet Sunday','Mysterious':'refreshingly obvious','Creative / artsy':'grounded','Gym rat':'who skips leg day','Older':'your own age','Still close to their ex':'with no ex drama'};
+function nowRead(){
+  const n=nw(),N=S.exes.length;if(!N||!n.status)return null;
+  if(taken()){const p=matchPct();if(p==null)return null;
+    const hp=['Very happy','Happy'].includes(n.happy),un=['Not really','Unhappy'].includes(n.happy);let line,real;
+    if(p>=60){line=hp?'Same type, better ending. Maybe you finally found the good version.':'Same person, new name. Your pattern followed you here.';real=hp?'Keep doing whatever is different this time.':'Notice which old feelings are showing up, and talk about it, with them or a friend.'}
+    else if(p>=30){line=hp?'A few echoes of your past, and you’re happy. Nice.':'A few echoes of your past. Worth watching which ones.';real='Familiar isn’t good or bad. Just notice it.'}
+    else{line=un?'A totally different person, and still not happy. Maybe it’s not about type.':'Pattern broken. A whole new genre.';real=un?'Feeling unhappy for a while is worth a real conversation, with them or someone you trust.':'Whatever you’re doing differently, keep doing it.'}
+    return {kind:'match',pct:p,big:`${p}%`,head:`Your current one matches your exes`,line,real,short:`My current one matches my exes: ${p}%`}}
+  const tv=tally('vibe')[0],tm=tally('met')[0],te=tally('end')[0],v=tv?tv[0]:'';
+  const who=v?`someone ${VW[v]||v.toLowerCase()}`:'a total mystery';
+  const line=`${who[0].toUpperCase()+who.slice(1)} you’ll meet ${METP[tm?tm[0]:'']||'when you least expect it'}, who ${ENDP[te?te[0]:'']||'will surprise you'}.`;
+  return {kind:'next',head:'Your next ex, predicted',big:'',line,real:`Break the pattern: try someone ${OPP[v]||'a little outside your type'}.`,short:`Next ex: ${who}`}
+}
+function nowSlides(){
+  const n=nw(),nr=nowRead();
+  if(!n.status)return [{c:'sun',wait:1,h:`<p class="kick">Quick poll</p><h2 class="mid2">Right now, you’re…</h2><div class="poll">${NOWS.map(v=>`<button data-now="status" data-v="${v}">${v}</button>`).join('')}</div>`}];
+  if(taken()&&!n.vibe.length){NV=[];return [{c:'sun',wait:1,h:`<p class="kick">${esc(n.status)}</p><h2 class="mid2">Tap their vibe</h2><p>Let’s see how much they match your exes.</p><div class="mini">${O.vibe.map(v=>`<button data-now="vibe" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join('')}</div><h4>How happy are you, honestly?</h4><div class="mini">${HAPPY.map(v=>`<button data-now="happy" data-v="${v}" aria-pressed="${n.happy===v}">${v}</button>`).join('')}</div><div class="sbtn"><button class="pri" data-a="match">See the match</button></div>`}]}
+  if(!nr)return [];
+  return [{c:nr.kind==='match'?'blue':'ink',h:`<p class="kick">${esc(nr.head)}</p>${nr.big?`<h2 class="huge">${nr.big}</h2>`:''}<p class="roastq">${esc(nr.line)}</p><p>${esc(nr.real)}</p><div class="sbtn"><button data-a="nowReset">Change my answer</button></div>`}];
+}
+function drawNow(){
+  const n=nw(),nr=nowRead(),ch=(k,list,sel,multi)=>`<div class="chips" data-nk="${k}">${list.map(v=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${multi?sel.includes(v):sel===v}">${esc(v)}</button>`).join('')}</div>`;
+  let h=`<h3>Right now, you’re…</h3>${ch('status',NOWS,n.status)}`;
+  if(taken())h+=`<h3>Their vibe</h3>${ch('vibe',O.vibe,n.vibe,1)}<h3>How happy are you, honestly?</h3>${ch('happy',HAPPY,n.happy)}`;
+  if(nr)h+=`<div class="nres"><span class="k">${esc(nr.head)}</span>${nr.big?`<b class="n">${nr.big}</b>`:''}<p class="q">${esc(nr.line)}</p><p>${esc(nr.real)}</p></div>`;
+  else if(taken())h+=`<p class="sub" style="margin-top:14px">Tap at least one of their vibes to see the match.</p>`;
+  $('nowB').innerHTML=h;
+}
+$('nowB').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.closest('[data-nk]').dataset.nk,v=b.dataset.v,n=nw();vib();
+  if(k==='status'){n.status=n.status===v?'':v;if(!taken())n.vibe=[];track('now_status')}
+  if(k==='vibe')n.vibe=n.vibe.includes(v)?n.vibe.filter(z=>z!==v):[...n.vibe,v];
+  if(k==='happy')n.happy=n.happy===v?'':v;
+  save();cardURL='';drawNow()});
+
+/* ---------- 3D story clip ---------- */
+let T3=null,C3=null,cStyle='boom',cRec=false,cBlob=null,cURL='',cExt='mp4';
+const CLIPS=[['boom','Boomerang'],['spin','Orbit'],['float','Float']];
+const loadThree=()=>T3||(T3=new Promise((res,rej)=>{if(window.THREE)return res(window.THREE);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>window.THREE?res(window.THREE):rej(new Error('3d'));sc.onerror=()=>{T3=null;rej(new Error('3d'))};document.head.appendChild(sc)}));
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+const UF='Unbounded, "Arial Black", sans-serif',DF='"DM Sans", Arial, sans-serif';
+function makeFace(){
+  const L=document.createElement('canvas');L.width=1229;L.height=2048;const lg=L.getContext('2d');
+  if(SHM.k==='rewind')drawRewind(lg,1229,2048,SHM.Y);else if(SHM.k==='obscure')drawObscure(lg,1229,2048);else drawXFace(lg,1229,2048);
+  const P=document.createElement('canvas');P.width=1024;P.height=2048;const pg=P.getContext('2d');pg.imageSmoothingQuality='high';pg.drawImage(L,0,0,1024,2048);return P;
+}
+function drawXFace(g,W,H){
+  const r=score(),ds=diagnose(),tp=tally('vibe').slice(0,2).map(t=>t[0]),N=S.exes.length;
+  g.fillStyle='#1d1013';g.fillRect(0,0,W,H);
+  g.fillStyle='#e3302a';g.fillRect(0,0,W,330);
+  g.fillStyle='#fff4f1';g.font=`800 66px ${UF}`;g.fillText('Ex-Ray',84,140);g.font=`700 54px ${DF}`;g.fillText(String(S.profile.alias||'').slice(0,26),84,240);
+  g.fillStyle='#ffd23f';g.font=`800 420px ${UF}`;g.fillText(r?String(r.total):'–',70,780);
+  g.fillStyle='#fbe9e5';g.font=`500 56px ${DF}`;g.fillText('love score out of 100',84,860);
+  g.font=`800 62px ${UF}`;let y=wrapT(g,r?r.g:'',84,980,W-168,76)+40;
+  g.font=`500 54px ${DF}`;g.fillText('Diagnosed with',86,y);y+=88;
+  g.fillStyle='#ff8a82';g.font=`800 74px ${UF}`;y=wrapT(g,ds[0]?ds[0].n:'',84,y,W-168,88)+20;
+  if(tp.length){g.fillStyle='#fbe9e5';g.font=`500 52px ${DF}`;y=wrapT(g,'Falls for: '+tp[0],86,y,W-172,64)+16}
+  if(r){const by=Math.max(y+30,1560);r.P.forEach((p,i)=>{const yy=by+i*70;if(yy>H-140)return;g.fillStyle='#fbe9e5';g.font=`500 44px ${DF}`;g.fillText(p.n,86,yy);g.fillStyle='#3a2328';rrect(g,560,yy-30,580,26,13);g.fill();g.fillStyle='#ffd23f';rrect(g,560,yy-30,Math.max(26,580*p.s/100),26,13);g.fill()})}
+  g.fillStyle='#e3302a';g.fillRect(0,H-110,W,110);g.fillStyle='#fff4f1';g.font=`700 48px ${DF}`;g.fillText(`${N} ex${N===1?'':'es'} · ${fmtM(totalM())}`,86,H-38);
+}
+function makeFaceOld(){
+  const W=900,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const r=score(),ds=diagnose(),tp=tally('vibe').slice(0,2).map(t=>t[0]),N=S.exes.length;
+  g.fillStyle='#1d1013';g.fillRect(0,0,W,H);
+  g.fillStyle='#e3302a';g.fillRect(0,0,W,300);
+  g.fillStyle='#fff4f1';g.font=`800 46px ${UF}`;g.fillText('Ex-Ray',70,110);g.font=`500 38px ${DF}`;g.fillText(String(S.profile.alias||'').slice(0,30),70,180);g.font=`700 36px ${DF}`;g.fillText('My love life, x-rayed.',70,250);
+  g.fillStyle='#ffd23f';g.font=`800 300px ${UF}`;g.fillText(r?String(r.total):'–',56,630);
+  g.fillStyle='#fbe9e5';g.font=`500 38px ${DF}`;g.fillText('love score out of 100',66,690);
+  g.font=`800 42px ${UF}`;let y=wrapT(g,r?r.g:'',66,780,W-132,52)+26;
+  g.font=`500 36px ${DF}`;g.fillText('Diagnosed with',68,y);y+=62;
+  g.fillStyle='#ff8a82';g.font=`800 48px ${UF}`;y=wrapT(g,ds[0]?ds[0].n:'',66,y,W-132,58)+12;
+  if(tp.length){g.fillStyle='#fbe9e5';g.font=`500 34px ${DF}`;y=wrapT(g,'Falls for: '+tp.join(' + '),68,y,W-136,44)+12}
+  if(r){const by=Math.max(y+10,1150);r.P.forEach((p,i)=>{const yy=by+i*46;g.fillStyle='#fbe9e5';g.font=`500 28px ${DF}`;g.fillText(p.n,68,yy);g.fillStyle='#3a2328';rrect(g,380,yy-20,452,16,8);g.fill();g.fillStyle='#ffd23f';rrect(g,380,yy-20,Math.max(16,452*p.s/100),16,8);g.fill()})}
+  g.fillStyle='#e3302a';g.fillRect(0,H-90,W,90);g.fillStyle='#fff4f1';g.font=`700 32px ${DF}`;g.fillText(`${N} ex${N===1?'':'es'} · ${fmtM(totalM())}`,68,H-32);
+  return c;
+}
+function chipMesh(THREE,text,bg,fg,font,hgt){
+  const k=2,f2=font.replace(/(\d+)px/,(m,n)=>(n*k)+'px'),c=document.createElement('canvas'),g=c.getContext('2d');g.font=f2;const pad=40*k,w=Math.min(4000,Math.ceil(g.measureText(text).width)+pad*2),h=104*k;c.width=w;c.height=h;
+  g.font=f2;g.fillStyle=bg;rrect(g,0,0,w,h,h/2);g.fill();g.fillStyle=fg;g.textBaseline='middle';g.fillText(text,pad,h/2+3*k);
+  let pw=1;while(pw<w&&pw<4096)pw*=2;const Pc=document.createElement('canvas');Pc.width=pw;Pc.height=256;const pq=Pc.getContext('2d');pq.imageSmoothingQuality='high';pq.drawImage(c,0,0,pw,256);
+  const t=new THREE.CanvasTexture(Pc);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+  let H=hgt,Wd=hgt*w/h;if(Wd>3.7){Wd=3.7;H=Wd*h/w}
+  return new THREE.Mesh(new THREE.PlaneGeometry(Wd,H),new THREE.MeshBasicMaterial({map:t,transparent:true}));
+}
+async function buildClip(){
+  const THREE=await loadThree();
+  try{await Promise.race([Promise.all(['800 100px Unbounded','500 40px "DM Sans"','700 40px "DM Sans"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  const old=$('cv3'),cv=old.cloneNode(false);old.replaceWith(cv);const W=1080,H=1920;
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(W,H,false);R.outputEncoding=THREE.sRGBEncoding;
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,W/H,.1,100);cam.position.set(0,0,15);
+  const bgC=document.createElement('canvas');bgC.width=360;bgC.height=640;const bgT=new THREE.CanvasTexture(bgC);bgT.encoding=THREE.sRGBEncoding;sc.background=bgT;
+  const drawBg=v=>{const g=bgC.getContext('2d'),pal={boom:['#ff5a48','#c9241d','#2a0c10'],spin:['#3a1218','#1d1013','#0b0406'],float:['#ffe066','#ff9a3d','#e3302a']}[v];
+    const gr=g.createLinearGradient(0,0,0,640);gr.addColorStop(0,pal[0]);gr.addColorStop(.55,pal[1]);gr.addColorStop(1,pal[2]);g.fillStyle=gr;g.fillRect(0,0,360,640);
+    for(const [x,y,r,c] of [[40,120,170,'rgba(255,210,63,.35)'],[330,540,200,'rgba(255,81,72,.4)'],[300,70,110,'rgba(255,255,255,.2)'],[80,600,140,'rgba(255,255,255,.08)']]){const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,c);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,360,640)}
+    bgT.needsUpdate=true};
+  drawBg(cStyle);
+  sc.add(new THREE.AmbientLight(0xffffff,.55));
+  const dl=new THREE.DirectionalLight(0xffffff,.7);dl.position.set(-3,4,8);sc.add(dl);
+  const pl=new THREE.PointLight(0xfff1c0,.55,30);pl.position.set(-4,1,4.5);sc.add(pl);
+  const rim=new THREE.PointLight(0xff5148,.9,30);rim.position.set(4,-3,-3);sc.add(rim);
+  const cw=3.66,ch=6.1,cr=.32;
+  const sh=new THREE.Shape();sh.moveTo(-cw/2+cr,-ch/2);sh.lineTo(cw/2-cr,-ch/2);sh.quadraticCurveTo(cw/2,-ch/2,cw/2,-ch/2+cr);sh.lineTo(cw/2,ch/2-cr);sh.quadraticCurveTo(cw/2,ch/2,cw/2-cr,ch/2);sh.lineTo(-cw/2+cr,ch/2);sh.quadraticCurveTo(-cw/2,ch/2,-cw/2,ch/2-cr);sh.lineTo(-cw/2,-ch/2+cr);sh.quadraticCurveTo(-cw/2,-ch/2,-cw/2+cr,-ch/2);
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:.14,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:4,curveSegments:12});geo.translate(0,0,-.07);
+  const ft=new THREE.CanvasTexture(makeFace());ft.encoding=THREE.sRGBEncoding;ft.anisotropy=R.capabilities.getMaxAnisotropy();ft.repeat.set(1/cw,1/ch);ft.offset.set(.5,.5);
+  const card=new THREE.Mesh(geo,[new THREE.MeshPhongMaterial({map:ft,shininess:30,specular:0x0c0c0c}),new THREE.MeshPhongMaterial({color:0xffd23f,shininess:120,specular:0xffffff})]);
+  card.position.y=-.2;sc.add(card);
+  const hs=new THREE.Shape();hs.moveTo(5,5);hs.bezierCurveTo(5,5,4,0,0,0);hs.bezierCurveTo(-6,0,-6,7,-6,7);hs.bezierCurveTo(-6,11,-3,15.4,5,19);hs.bezierCurveTo(12,15.4,16,11,16,7);hs.bezierCurveTo(16,7,16,0,10,0);hs.bezierCurveTo(7,0,5,5,5,5);
+  const hg=new THREE.ExtrudeGeometry(hs,{depth:3,bevelEnabled:true,bevelSegments:4,bevelSize:1.2,bevelThickness:1.2,curveSegments:14});hg.center();
+  const hm=[0xff3b30,0xffd23f,0xff8a82,0xffffff].map(c=>new THREE.MeshPhongMaterial({color:c,shininess:110,specular:0xffffff}));
+  const HP=[[-2.15,3.05,-1,.05,0],[2.05,2.55,.6,.042,1],[-2.25,-.7,1.3,.036,2],[2.25,.55,-1.4,.05,0],[-1.55,-3.55,.9,.04,1],[2.0,-3.15,1.5,.034,0],[.35,3.55,-2.6,.03,3],[1.55,1.45,2.3,.026,2],[-1.95,1.15,2.4,.022,1]];
+  const hearts=HP.map(([x,y,z,s,m],i)=>{const h=new THREE.Mesh(hg,hm[m]);h.scale.setScalar(s);h.position.set(x,y,z);h.rotation.set(Math.PI+.2*(i%3),.5*i,.15*(i%2?1:-1));h.userData={x,y,z,ry:h.rotation.y,k:i};sc.add(h);return h});
+  const ds=diagnose(),tp=tally('vibe')[0],nr=SHM.k!=='xray'?null:nowRead(),rw=SHM.k==='rewind'?rewind(SHM.Y):null,ob=SHM.k==='obscure'?obscurity():null;
+  const host=HOSTED&&location.host?location.host:'Ex-Ray';
+  const chips=[];
+  const title=chipMesh(THREE,rw?`My ${SHM.Y} love rewind`:ob?'How obscure is my love life?':'My love life, x-rayed.','rgba(0,0,0,0)','#ffffff',`800 60px ${UF}`,.62);title.position.set(0,4.12,.2);sc.add(title);
+  const add=(text,bg,fg,x,y,z,rz,hgt=.5)=>{const m=chipMesh(THREE,text,bg,fg,`700 52px ${DF}`,hgt);m.position.set(x,y,z);m.rotation.z=rz;m.userData={x,y,z};sc.add(m);chips.push(m);return m};
+  const TOP=[-.25,3.22,1.5,-.06],BOT=[.25,-3.38,1.7,.05];
+  if(ob){add(ob.tier,'#ffd23f','#1d1013',...TOP);add(ob.detail,'#ffffff','#1d1013',...BOT,.44)}
+  else if(rw){add(rw.era,'#ffd23f','#1d1013',...TOP);if(rw.twist)add('Plot twist: '+rw.twist.name,'#ffffff','#1d1013',...BOT,.44)}
+  else{if(ds[0])add(ds[0].n,'#ffd23f','#1d1013',...TOP);
+  if(tp)add('Falls for: '+tp[0],'#ffffff','#1d1013',...(nr?[.25,-2.9,1.7,.05]:BOT),.44)}
+  if(nr)add(nr.short,'#1d1013','#ffd23f',-.1,-3.5,1.5,-.03,.4);
+  const cta=chipMesh(THREE,`Get your X-ray · ${host}`,'#ffffff','#e3302a',`700 46px ${DF}`,.42);cta.position.set(0,-4.36,0);sc.add(cta);
+  C3={THREE,R,sc,cam,card,hearts,chips,pl,drawBg,t0:performance.now(),raf:0};
+  const loop=()=>{if(!C3)return;animClip((performance.now()-C3.t0)/1000);C3.R.render(C3.sc,C3.cam);C3.raf=requestAnimationFrame(loop)};loop();
+}
+function animClip(t){
+  const {card,hearts,chips,cam,pl}=C3,P=3.2,w=t/P*Math.PI*2,sn=Math.sin(w),q=sn*Math.abs(sn),cs=Math.cos(w);
+  cam.position.set(0,0,15);
+  if(cStyle==='boom'){card.rotation.set(.05-.05*q,.3*q,.02*q);card.position.y=-.2+.06*cs}
+  if(cStyle==='spin'){card.rotation.set(.04,.22*q,0);card.position.y=-.2;cam.position.x=.55*sn}
+  if(cStyle==='float'){card.rotation.set(.1*q,.1*q,.015);card.position.y=-.24+.12*sn;cam.position.z=14.6+.4*cs}
+  cam.lookAt(0,0,0);
+  pl.position.x=4*sn;
+  hearts.forEach(h=>{const d=h.userData,dir=d.k%2?1:-1;
+    if(cStyle==='spin'){const a=Math.atan2(d.z,d.x)+dir*w/2,r=Math.hypot(d.x,d.z);h.position.set(Math.cos(a)*r,d.y+.12*Math.sin(w+d.k),Math.sin(a)*r)}
+    else h.position.set(d.x,d.y+.16*Math.sin(w+d.k*.9),d.z);
+    h.rotation.y=d.ry+dir*w/2});
+  chips.forEach((m,i)=>{const d=m.userData;m.position.set(d.x,d.y+.035*Math.sin(w+i),d.z)});
+}
+function closeClip(){if(C3){cancelAnimationFrame(C3.raf);try{C3.R.dispose();C3.R.forceContextLoss()}catch(e){}C3=null}$('clipOv').hidden=true;if($('story').hidden)document.body.style.overflow=''}
+function clipUI(mode){
+  const v=$('cVid'),c=$('cv3');
+  $('cStyles').innerHTML=CLIPS.map(([k,l])=>`<button type="button" data-cs="${k}" aria-pressed="${k===cStyle}">${l}</button>`).join('');
+  if(mode==='done'){c.hidden=true;v.hidden=false;$('cStyles').hidden=true;$('cAlt').textContent='Remake';$('cAlt').dataset.m='re';$('cGo').textContent='Share to Instagram';$('cGo').dataset.m='share';$('cGo').disabled=false;$('cSt').textContent='Your clip is ready. It loops like a boomerang.'}
+  else{c.hidden=false;v.hidden=true;$('cStyles').hidden=mode==='rec';$('cAlt').textContent='Photo instead';$('cAlt').dataset.m='photo';$('cGo').textContent=mode==='rec'?'Recording…':'Make my clip';$('cGo').dataset.m='make';$('cGo').disabled=mode==='rec'||mode==='load'}
+}
+async function openClip(){
+  track('clip_open');$('clipOv').hidden=false;document.body.style.overflow='hidden';
+  cBlob=null;clipUI('load');$('cSt').textContent='Building your 3D card…';
+  try{await buildClip();clipUI('preview');$('cSt').textContent='Pick a style, then make your clip.'}
+  catch(e){$('cSt').textContent='3D isn’t available here. Here’s your photo card instead.';setTimeout(()=>{closeClip();shareStory()},1100)}
+}
+async function makeClip(){
+  if(cRec||!C3)return;
+  const types=['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  const mt=window.MediaRecorder&&types.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}});
+  const cv=$('cv3');
+  if(!mt||!cv.captureStream){$('cSt').textContent='Clips aren’t supported in this browser. Here’s your photo card instead.';setTimeout(()=>{closeClip();shareStory()},1300);return}
+  cRec=true;clipUI('rec');track('clip_make');
+  let stream,mr;const chunks=[];
+  try{stream=cv.captureStream(30);mr=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:12e6})}catch(e){cRec=false;clipUI('preview');$('cSt').textContent='Couldn’t start recording. Try the photo instead.';return}
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const stopped=new Promise(r=>mr.onstop=r);
+  C3.t0=performance.now();mr.start(250);
+  const D=6400,tick=setInterval(()=>{$('cSt').textContent=`Recording… ${Math.min(100,Math.round((performance.now()-C3.t0)/D*100))}%`},120);
+  await new Promise(r=>setTimeout(r,D+80));
+  try{mr.stop()}catch(e){}await stopped;clearInterval(tick);try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
+  cRec=false;
+  cBlob=new Blob(chunks,{type:mt.split(';')[0]});cExt=mt.includes('mp4')?'mp4':'webm';
+  if(!cBlob.size){clipUI('preview');$('cSt').textContent='Recording came out empty. Try again, or use the photo.';return}
+  if(cURL)URL.revokeObjectURL(cURL);cURL=URL.createObjectURL(cBlob);
+  const v=$('cVid');v.src=cURL;v.play&&v.play().catch(()=>{});
+  clipUI('done');
+}
+async function saveClip(){
+  if(!cBlob)return;
+  if(dlr){try{await dlr.save({filename:`ex-ray-story.${cExt}`,data:cBlob});$('cSt').textContent='Saved. Post it to your Instagram story.';return}catch(e){}}
+  if(HOSTED){const a=document.createElement('a');a.href=cURL;a.download=`ex-ray-story.${cExt}`;document.body.appendChild(a);a.click();a.remove();$('cSt').textContent='Saved. Post it to your Instagram story.';return}
+  $('cSt').textContent='Saving is blocked here. Open Ex-Ray in your phone’s browser to save the clip.';
+}
+async function shareClip(){
+  if(!cBlob)return;track('clip_share');
+  try{const f=new File([cBlob],`ex-ray-story.${cExt}`,{type:cBlob.type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:caption()});$('cSt').textContent='Shared. Tag your friends.';return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  saveClip();
+}
+$('cStyles').addEventListener('click',e=>{const b=e.target.closest('button[data-cs]');if(!b||cRec)return;vib();cStyle=b.dataset.cs;if(C3){C3.drawBg(cStyle);C3.t0=performance.now()}clipUI('preview')});
+$('cGo').onclick=()=>{vib();const m=$('cGo').dataset.m;if(m==='make')makeClip();else if(m==='share')shareClip()};
+$('cAlt').onclick=()=>{vib();const m=$('cAlt').dataset.m;if(m==='photo'){closeClip();shareStory()}else if(m==='re'){cBlob=null;clipUI('preview');$('cSt').textContent='Pick a style, then make your clip.'}};
+$('cClose').onclick=()=>{if(!cRec)closeClip()};
+
+/* ---------- page render ---------- */
+function heroCard(){
+  const r=score(),ds=diagnose(),tp=tally('vibe').slice(0,2).map(t=>t[0]),N=S.exes.length;
+  if(!N)return `<div class="lg">Ex-Ray</div><div><div class="big">58</div><div class="gr">C · Work in progress</div></div><div class="dx">Diagnosed with <b>Fixer-Upper Syndrome</b><br>Falls for: Emotionally unavailable + Creative / artsy</div><div class="bars">${[['Picking people',42],['How it felt',50],['Owning your part',71],['Healing time',50],['Clean endings',76]].map(([n,s])=>`<div><span>${n}</span><p><i style="width:${s}%"></i></p></div>`).join('')}</div><div class="ft"><span>4 exes · 5 yrs</span><span>Get your X-ray</span></div>`;
+  return `<div class="lg">Ex-Ray</div><div><div class="big">${r.total}</div><div class="gr">${esc(r.g)}</div></div><div class="dx">Diagnosed with <b>${esc(ds[0].n)}</b>${tp.length?`<br>Falls for: ${esc(tp.join(' + '))}`:''}</div><div class="bars">${r.P.map(p=>`<div><span>${p.n}</span><p><i style="width:${p.s}%"></i></p></div>`).join('')}</div><div class="ft"><span>${N} ex${N===1?'':'es'} · ${fmtM(totalM())}</span><span>Get your X-ray</span></div>`;
+}
+function render(){
+  const N=S.exes.length,r=score(),ds=diagnose(),tone=S.profile.tone==='Brutal'?1:0;
+  $('heroCard').innerHTML=heroCard();$('heroNote').textContent=N?'Your card':'Sample result';
+  if(CH&&!N){$('chal').hidden=false;$('chal').innerHTML=`<b>${esc(CH.a)}</b> scored <b>${CH.s}/100</b>${CH.d?` and got diagnosed with <b>${esc(CH.d)}</b>`:''}. Think you’re healthier?`}else $('chal').hidden=true;
+  const unfinished=F&&!F.edit&&F.steps[F.i]!=='saved'&&(F.i>0||F.ex.name);
+  $('resume').hidden=!unfinished;if(unfinished)$('resume').textContent=`Finish ${F.ex.name||'your ex'}`;
+  $('go').textContent=N?'+ Add another ex':CH?'Take the X-ray':'X-ray my exes';
+  $('navGo').textContent=N?'My X-ray':'Start';
+  $('replay').hidden=!N;$('rewB').hidden=!N;$('rewB').textContent=`Your ${RWY} love rewind`;$('sRew').textContent=`My ${RWY} rewind`;
+  if(N)$('hT').textContent=`Welcome back, ${S.profile.alias}.`;else $('hT').innerHTML='Your love life, <span style="white-space:nowrap">x-rayed.</span>';
+  $('hP').textContent=N?`${N} ex${N>1?'es':''} on file. Score ${r.total}/100. Add more to sharpen your diagnosis, or replay your story.`:'Tap through your exes in about a minute. Get a brutally funny diagnosis, a love score out of 100, and a story worth posting.';
+  $('how').hidden=!!N;$('rep').hidden=!N;
+  if(!N)return;
+  $('ring').style.setProperty('--p',r.total);$('scN').textContent=r.total;
+  $('sumT').textContent=`${S.profile.alias}’s X-ray`;
+  $('sumP').textContent=`${r.g}. Diagnosed with ${ds[0].n}.`;
+  const xs=sorted();
+  $('tl').innerHTML=tlHTML(0);
+  const a=Math.min(...xs.map(st)),b=Math.max(...xs.map(en),a+12),y0=Math.floor(a/12),y1=Math.floor(b/12),stp=Math.max(1,Math.ceil((y1-y0)/4)),ys=[];
+  for(let y=y0;y<=y1;y+=stp)ys.push(y);if(ys[ys.length-1]!==y1)ys.push(y1);
+  $('axis').innerHTML=ys.map(y=>`<span>${y}</span>`).join('');
+  $('toneChips').innerHTML=O.tone.map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${S.profile.tone===v}">${v}</button>`).join('');
+  $('dxT').textContent=`${ds[0].n}${ds[1]?` with a side of ${ds[1].n}`:''}`;
+  $('dxS').textContent=`${N} ex${N>1?'es':''}, ${fmtM(totalM())} of romance, ${cnt('feel','Chaos')} chaos era${cnt('feel','Chaos')===1?'':'s'}.`;
+  $('dxG').innerHTML=ds.map(d=>`<article class="card"><h3>${esc(d.n)}</h3><div class="lvl"><span>Severity</span><span>${d.s}%</span></div><div class="meter"><i style="width:${d.s}%"></i></div><p class="roast">${esc(d.r[tone])}</p><p class="real"><b>Real talk:</b> ${esc(d.t)}</p></article>`).join('');
+  const ob=obscurity();$('obsB').hidden=!ob;if(ob)$('obsB').innerHTML=`<span style="font-weight:700;opacity:.85">How obscure is your love life?</span><span class="n">${ob.score}/100</span><span class="t">${esc(ob.tier)}</span><div class="m"><i style="width:${ob.score}%"></i></div><span>${esc(ob.line)} Most obscure detail: <b>${esc(ob.detail)}</b>.</span><span class="note" style="opacity:.7">Based on how unusual your answers are. Just for fun, not real statistics.</span><button id="obsShare">Share my obscurity</button>`;
+  $('scT').textContent=`Your love score: ${r.total}`;
+  const tg=s=>s>=65?'<span class="tag ok">Working</span>':s<45?'<span class="tag bad">Needs work</span>':'<span class="tag mid">Okay</span>';
+  $('pil').innerHTML=r.P.map(p=>`<div class="hb"><div><span>${p.n}</span><span>${p.s}${tg(p.s)}</span></div><p><i style="width:${p.s}%"></i></p></div>`).join('');
+  const k=r.P.filter(p=>p.s>=65),f=r.P.filter(p=>p.s<65).sort((a,b)=>a.s-b.s);
+  $('keep').innerHTML=k.length?k.map(p=>`<li><b>${p.n}.</b> ${p.good}</li>`).join(''):'<li>Nothing is clearly working yet. Every area has room to grow, and that’s fine.</li>';
+  $('fix').innerHTML=f.length?f.map(p=>`<li><b>${p.n}.</b> ${p.bad}<small>Try: ${p.tip}</small></li>`).join(''):'<li>Nothing big. Keep doing what you’re doing.</li>';
+  const bars=(k,c,lim=5)=>{const t=tally(k).slice(0,lim);return t.length?t.map(([v,n])=>`<div class="hb ${c}"><div><span>${esc(v)}</span><span>${n}/${N}</span></div><p><i style="width:${n/N*100}%"></i></p></div>`).join(''):'<p class="note">Nothing picked yet.</p>'};
+  $('three').innerHTML=`<div><h3>You fall for</h3>${bars('vibe','')}<h3 style="margin-top:22px">Where you meet them</h3>${bars('met','k4',3)}</div><div><h3>What went right</h3>${bars('green','k2')}<h3 style="margin-top:22px">How it ends</h3>${bars('end','k4',3)}</div><div><h3>What went wrong</h3>${bars('red','k3',4)}<h3 style="margin-top:22px">Your part in it</h3>${bars('part','k4',4)}</div>`;
+  const nd=S.exes.filter(x=>!x.vibe.length&&!x.red.length&&!x.part.length).length;
+  $('patNote').textContent=nd?`${nd} ex${nd>1?'es have':' has'} no details yet. Tap them in your timeline to add their vibe and flags.`:'';
+  const w=r.P.slice().sort((a,b)=>a.s-b.s)[0];
+  $('lock').innerHTML=`<h3>Preview of your deep report</h3><p><b>Your core pattern:</b> <span class="bl">You chase what feels familiar and leave when it gets calm</span></p><p><b>Biggest lesson from ${esc(xs[xs.length-1].name)}:</b> <span class="bl">The signs were there in month one, you called it chemistry</span></p><p><b>Your next-date checklist:</b> <span class="bl">Consistency, curiosity about you, no label dodging</span></p><p><b>Week 1 of your reset:</b> working on ${esc(w.n.toLowerCase())} <span class="bl">start with one honest conversation</span></p><p class="note" style="margin:0">Sample preview. The real report will be written from your own timeline.</p>`;
+  $('jN').textContent=S.profile.alias;
+  drawPrice();
+  drawNow();
+  drawLB();
+}
+$('tl').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){const x=S.exes.find(z=>z.id===r.dataset.id);if(x)startFlow(x)}});
+$('toneChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;S.profile.tone=c.dataset.v;save();cardURL='';render()});
+const startNew=()=>{if(F&&F.edit)F=null;startFlow()};
+$('go').onclick=()=>{if(F&&!F.edit&&F.steps[F.i]!=='saved'&&(F.i>0||F.ex.name)){F=null;saveF()}startNew()};
+$('resume').onclick=()=>startFlow();
+$('talk').onclick=()=>{startFlow(null,1);track('voice_start');startRec()};
+$('replay').onclick=()=>openStory();$('sReplay').onclick=()=>openStory();$('rewB').onclick=()=>openStory('rewind');$('sRew').onclick=()=>openStory('rewind');
+$('navGo').onclick=()=>S.exes.length?$('sum').scrollIntoView({behavior:'smooth'}):startNew();
+$('obsB').addEventListener('click',e=>{if(e.target.id==='obsShare'){SHM={k:'obscure'};cardURL='';track('obscure_share');openClip()}});
+$('sAdd').onclick=startNew;$('sShare').onclick=()=>{SHM={k:'xray'};openClip()};$('sChal').onclick=challenge;
+$('dxs').innerHTML=['Red Flag Colorblindness','Fixer-Upper Syndrome','Situationship Frequent Flyer','Ghost Magnet','Rebound Relay','Love-Bomb Junkie','Escape Artist','Main Character Syndrome','Chronic Overstayer','Suspiciously Healthy'].map(d=>`<span>${d}</span>`).join('');
+
+/* ---------- data ---------- */
+const backup=()=>JSON.stringify({app:'ex-ray',v:2,saved:new Date().toLocaleDateString(),profile:S.profile,exes:S.exes});
+$('exp').onclick=async()=>{$('dataNote').textContent=await copyT(backup())?'Backup copied. Paste it somewhere safe.':'Couldn’t copy. Try Download file.'};
+$('dl').onclick=()=>{
+  const data=backup(),filename='ex-ray-backup.json';
+  if(dlr){dlr.save({filename,data}).then(()=>$('dataNote').textContent='Backup saved.',()=>$('dataNote').textContent='Download cancelled. Copy backup works too.');return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();$('dataNote').textContent='If nothing downloaded, use Copy backup.'}catch(e){$('dataNote').textContent='Downloads are blocked here. Use Copy backup.'}
+};
+function load(txt){
+  try{const d=JSON.parse(txt);if(!d||!Array.isArray(d.exes))throw 0;
+    const p=d.profile||{};S={v:2,profile:{alias:String(p.alias||'').slice(0,30)||genAlias(),age:pick(p.age,O.age),tone:pick(p.tone,O.tone)||'Gentle'},exes:d.exes.slice(0,60).map(cleanEx),seen:true};
+    save();cardURL='';render();$('dataNote').textContent=`Loaded ${S.exes.length} ex${S.exes.length===1?'':'es'}.`;$('imt').value='';
+  }catch(e){$('dataNote').textContent='That doesn’t look like an Ex-Ray backup.'}
+}
+$('iml').onclick=()=>load($('imt').value);
+$('imf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(load);e.target.value=''};
+let armed=0;
+$('wipe').onclick=()=>{if(!armed){armed=1;$('wipe').textContent='Tap again to clear';setTimeout(()=>{armed=0;$('wipe').textContent='Clear everything'},3000);return}
+  S=fresh();F=null;save();saveF();cardURL='';armed=0;$('wipe').textContent='Clear everything';render();scrollTo(0,0)};
+
+/* ---------- leaderboard ---------- */
+const COUNTRIES=['India','United States','United Kingdom','Canada','Australia','Germany','France','Spain','Italy','Netherlands','Ireland','Poland','Turkey','Russia','Brazil','Mexico','Argentina','Colombia','Philippines','Indonesia','Malaysia','Singapore','Thailand','Vietnam','Japan','South Korea','China','Pakistan','Bangladesh','Sri Lanka','Nepal','United Arab Emirates','Saudi Arabia','Egypt','Nigeria','Kenya','South Africa','New Zealand','Other'];
+const SAMPLE=[
+  ['Red Flag Ranger 27','India','Pune','25–34',6,41,'Red Flag Colorblindness','Emotionally unavailable',58,3.2],
+  ['Chaotic Comet 64','United States','Austin','25–34',9,33,'Situationship Frequent Flyer','Hot & confusing',31,2.6],
+  ['Golden Otter 12','United Kingdom','','35–44',3,82,'Suspiciously Healthy','Golden retriever',140,0.7],
+  ['Overthinking Panda 88','India','Mumbai','18–24',4,47,'Fixer-Upper Syndrome','Creative / artsy',22,2.1],
+  ['Ghosted Detective 35','Canada','Toronto','25–34',5,52,'Ghost Magnet','Mysterious',27,1.8],
+  ['Rebound Llama 70','Brazil','','18–24',7,38,'Rebound Relay','Gym rat',35,2.4],
+  ['Healing Phoenix 53','Australia','Sydney','55+',4,74,'Chronic Overstayer','Older',310,1.1],
+  ['Spicy Mango 41','Philippines','Manila','35–44',5,44,'Love-Bomb Junkie','Love-bomber',49,2.9]
+].map(([nick,country,city,age,exes,score,dx,type,months,red],i)=>({id:'s'+i,nick,country,city,age,exes,score,dx,type,months,red}));
+let db=null,uid=null,owner=false,canW=null,rows=SAMPLE,mode='sample',cat='score',busy=false;
+const cleanR=(id,d)=>d?{id,nick:String(d.nick||'Anonymous').slice(0,30),country:String(d.country||'Other').slice(0,40),city:String(d.city||'').slice(0,30),age:String(d.age||'').slice(0,12),exes:cN(d.exes,0,99),score:cN(d.score,0,100),dx:String(d.dx||'').slice(0,50),type:String(d.type||'').slice(0,40),months:cN(d.months,0,1200),red:cN(d.red,0,12)}:null;
+const share=(k,v,list)=>list.filter(r=>r[k]===v).length/list.length;
+const obsc=(r,list)=>{if(list.length<2)return 0;const combo=list.filter(x=>x.dx===r.dx&&x.type===r.type).length/list.length;return clamp(100-(share('dx',r.dx,list)+share('type',r.type,list)+combo)/3*100)};
+const CATS=[
+  {k:'score',l:'Healthiest',v:r=>r.score,f:r=>r.score,u:'score'},
+  {k:'chaos',l:'Chaos champions',v:r=>-r.score,f:r=>r.score,u:'score'},
+  {k:'exes',l:'Most exes',v:r=>r.exes,f:r=>r.exes,u:'exes'},
+  {k:'long',l:'Longest in love',v:r=>r.months,f:r=>fmtM(r.months),u:'in total'},
+  {k:'red',l:'Red flag collectors',v:r=>r.red,f:r=>r.red.toFixed(1),u:'per ex'},
+  {k:'rare',l:'Most obscure',v:(r,l)=>obsc(r,l),f:(r,l)=>obsc(r,l),u:'obscurity'}
+];
+$('tabs').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.k}" aria-pressed="${c.k===cat}">${c.l}</button>`).join('');
+$('fA').innerHTML='<option value="">All ages</option>'+O.age.map(a=>`<option>${a}</option>`).join('');
+$('jA').innerHTML=O.age.map(a=>`<option${a===S.profile.age?' selected':''}>${a}</option>`).join('');
+$('jC').innerHTML='<option value="">Pick a country</option>'+COUNTRIES.map(c=>`<option>${c}</option>`).join('');
+$('jC').value=COUNTRIES.includes(CNAME[region])?CNAME[region]:'';
+function drawLB(){
+  const fc=$('fC').value,cs=[...new Set(rows.map(r=>r.country))].sort();
+  $('fC').innerHTML='<option value="">Everywhere</option>'+cs.map(c=>`<option${c===fc?' selected':''}>${esc(c)}</option>`).join('');
+  const fa=$('fA').value,list=rows.filter(r=>(!fc||r.country===fc)&&(!fa||r.age===fa)),C=CATS.find(c=>c.k===cat);
+  const ranked=list.map(r=>({r,v:C.v(r,rows)})).sort((a,b)=>b.v-a.v);
+  const topO=new Set(rows.map(r=>({id:r.id,o:obsc(r,rows)})).sort((a,b)=>b.o-a.o).slice(0,3).filter(x=>x.o>=70).map(x=>x.id));
+  $('lbNote').textContent={sample:HOSTED?'Sample board. The live leaderboard is coming soon.':'Sample board. The live board lights up for people who can post.',loading:'Loading the live board…',slow:'The live board can’t be reached yet.',error:'The live board isn’t available right now.',live:`${rows.length} X-ray${rows.length===1?'':'s'} posted${fc||fa?` · showing ${list.length}`:''}`}[mode];
+  $('lbl').innerHTML=ranked.length?ranked.slice(0,25).map(({r},i)=>`<div class="lr${r.id===uid?' me':''}"><span class="rk">${i+1}</span><span><b>${esc(r.nick)}${topO.has(r.id)&&rows.length>4?'<span class="obs">Obscure</span>':''}</b><small>${esc(r.city?r.city+', ':'')}${esc(r.country)} · ${esc(r.age||'age hidden')} · ${r.exes} ex${r.exes===1?'':'es'}</small><small>${esc(r.dx)} · falls for ${esc(r.type||'a mystery')}</small></span><span class="v">${esc(C.f(r,rows))}<small>${C.u}</small>${owner&&mode==='live'?`<br><button class="x" data-del="${esc(r.id)}">Remove</button>`:''}</span></div>`).join('')
+    :`<div class="empty">${mode==='loading'||mode==='slow'?'Waiting for the live board…':mode==='live'&&!rows.length?'Nobody’s posted yet. Be the first X-ray on the board.':'No one matches these filters yet.'}</div>`;
+  const mine=rows.find(r=>r.id===uid);
+  $('jDel').hidden=!mine;$('jGo').textContent=mine?'Update my X-ray':'Post my X-ray';
+  if(mine){const p=CATS.map(c=>{const rk=rows.map(r=>c.v(r,rows)).sort((a,b)=>b-a).indexOf(c.v(mine,rows))+1;return `#${rk} ${c.l.toLowerCase()}`});$('mine').textContent=`You’re ${p[0]}, ${p[2]} and ${p[5]} out of ${rows.length}.`}else $('mine').textContent='';
+  const ok=mode==='live'&&uid&&canW!==false;
+  $('jGo').disabled=!ok;
+  if(!ok)$('jNote').textContent=mode==='sample'&&HOSTED?'The live leaderboard is coming soon. Share your story card meanwhile.':mode==='sample'||mode==='loading'?'Posting opens once the live board connects.':canW===false?'You can view this board, but posting needs Contributor access from the owner.':'Posting isn’t available right now.';
+  else if(!busy&&!mine)$('jNote').textContent='Anyone who opens this page can see what you post.';
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLB()});
+$('fC').onchange=drawLB;$('fA').onchange=drawLB;
+$('jShuf').onclick=()=>{S.profile.alias=genAlias();save();cardURL='';render()};
+$('lbl').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id||!db)return;db.doc('board/'+id).delete().catch(()=>{$('lbNote').textContent='Couldn’t remove that entry.'})});
+$('jGo').onclick=async()=>{
+  if(busy||!db||!uid)return;
+  if(!S.exes.length){$('jNote').textContent='Add your exes first.';return}
+  if(!$('jC').value){$('jNote').textContent='Pick a country first.';return}
+  const r=score(),ds=diagnose(),tp=tally('vibe')[0];S.profile.age=$('jA').value;save();
+  const e={nick:S.profile.alias,country:$('jC').value,city:$('jCity').value.trim().slice(0,30),age:$('jA').value,exes:S.exes.length,score:r.total,dx:ds[0].n,type:tp?tp[0]:'',months:Math.round(totalM()),red:Math.round(S.exes.reduce((t,x)=>t+(x.red||[]).length,0)/S.exes.length*10)/10,at:Date.now()};
+  busy=true;$('jNote').textContent='Posting…';
+  try{await db.doc('board/'+uid).set(e);$('jNote').textContent='You’re on the board. Anyone who opens this page can see it.';track('leaderboard_post')}
+  catch(err){if(err&&err.code==='invalid_argument'){canW=false;drawLB()}else $('jNote').textContent='Couldn’t post. Try again in a moment.'}
+  busy=false;
+};
+$('jDel').onclick=async()=>{if(busy||!db||!uid)return;busy=true;try{await db.doc('board/'+uid).delete();$('jNote').textContent='Removed from the board.'}catch(e){$('jNote').textContent='Couldn’t remove you. Try again.'}busy=false};
+
+/* ---------- boot ---------- */
+render();
+(async()=>{try{
+  const use=window.claude&&window.claude.use;if(!use)return;
+  use('downloads').then(n=>{dlr=n},()=>{});
+  const [d,u]=await Promise.all([use('db'),use('user')]);
+  if(u){try{uid=await u.id()}catch(e){}try{owner=!!(await u.isOwner())}catch(e){}try{canW=await u.can('data.write')}catch(e){}}
+  if(!d)return;
+  db=d;mode='loading';rows=[];drawLB();
+  const t=setTimeout(()=>{if(mode==='loading'){mode='slow';drawLB()}},10000);
+  db.collection('board').limit(1000).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);rows=s.docs.map(x=>cleanR(x.id,x.data())).filter(Boolean);mode='live';drawLB()},()=>{clearTimeout(t);mode='error';drawLB()});
+}catch(e){}})();
+const h=window.claude&&window.claude.hot;
+if(h){h.snapshot(()=>({S,F,fo:!$('flow').hidden}));h.ready(d=>{if(d&&d.S&&Array.isArray(d.S.exes)){S=d.S;F=d.F||null;save();saveF();render();if(d.fo&&F){$('flow').hidden=false;document.body.style.overflow='hidden';drawF()}}})}
+if(CH)track('challenge_open');
+}
+</script>
+</body>
+</html>
